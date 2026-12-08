@@ -2143,3 +2143,195 @@
   careers_url: https://www.fca.org.uk/careers
   active: true
   notes: "Workday site FCA_Careers linked from fca.org.uk/careers (London, Edinburgh, Leeds; all job families). Early-careers programmes are described on fca.org.uk/careers/early-careers."
+
+# ---- Evening routine 2026-12-08: backlog batch
+- name: Fieldfisher
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.fieldfisher.com/en/careers
+  active: true
+  notes: "fieldfisher.com answers 403 (bot protection) to plain HTTP clients on every page tried (/en/careers, /en-gb/careers), so no portal could be identified. London, Luxembourg and Milan offices."
+
+- name: Mishcon de Reya
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - "https://fsr.cvmailuk.com/mishcon/main.cfm?page=jobBoard&fo=1"
+    index_item_regex: '<a href="(?P<url>main\.cfm\?page=jobSpecific&jobId=\d+[^"]*)" class="jobMoreDetailCaptionStyle">\s*(?P<title>[^<]+?)\s*</a>\s*</td>\s*<td[^>]*>(?P<department>[^<]*)</td>\s*<td[^>]*>(?P<location>[^<]*)</td>'
+    fetch_pages: false
+    job_url_pattern: "fsr\\.cvmailuk\\.com/mishcon/main\\.cfm\\?page=jobSpecific&jobId=\\d+"
+  careers_url: https://www.mishcon.com/careers
+  active: true
+  notes: "cvMail job board (fsr.cvmailuk.com/mishcon), one server-rendered table (42 roles on 2026-12-08, London / Cambridge / Oxford / Hong Kong); title, department and office read from the table, no posting date. London only; no Luxembourg or Milan office. Same cvMail kind as Bird & Bird."
+
+- name: Bryan Cave Leighton Paisner (BCLP)
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.bclplaw.com/en-US/careers.html
+  active: true
+  notes: "Vacancies are on a viRecruit self-apply portal (bclplaw-careers.viglobalcloud.com/viRecruitSelfApply/RecDefault.aspx): an ASP.NET grid whose rows are __doPostBack buttons with no per-job URL. Needs a postback-capable listing reader. BCLP has a London office; no Luxembourg or Milan office."
+
+- name: Mayer Brown
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_url_pattern: "https://globalcareers-mayerbrown.icims.com/jobs/search?pr={offset}&in_iframe=1"
+    index_step: 1
+    index_max_pages: 10
+    job_url_pattern: "mayerbrown\\.icims\\.com/jobs/\\d+/[^/]+/job"
+    max_new_pages: 80
+  careers_url: https://www.mayerbrown.com/en/careers/experienced-lawyers
+  active: true
+  notes: "iCIMS classic board (globalcareers-mayerbrown.icims.com), worldwide (3 pages of 20 on 2026-12-08), read like Stephenson Harwood's: server-rendered with in_iframe=1, JSON-LD on job pages. London office only among the three cities."
+
+- name: Reed Smith
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.reedsmith.com/
+  active: true
+  notes: "Vacancies are on careers.reedsmith.com, which answers HTTP 202 with an empty body to plain HTTP clients (bot challenge); reedsmith.com/join-us only links to it. London office."
+
+- name: Jones Day
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.jonesday.com/en/careers/positions
+  active: true
+  notes: "jonesday.com/en/careers/positions has sub-pages (experienced lawyers, trainees, staff) but no job list and no ATS link in the served HTML; applications go through a separate 'Application Portal' not linked in plain HTML. London and Milan offices."
+
+- name: Squire Patton Boggs
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - "https://fsr.cvmailuk.com/spb/main.cfm?page=jobBoard&fo=1"
+    index_item_regex: '<a href="(?P<url>main\.cfm\?page=jobSpecific&jobId=\d+[^"]*)" class="jobMoreDetailCaptionStyle">\s*(?P<title>[^<]+?)\s*</a>\s*</td>\s*<td[^>]*>(?P<location>[^<]*)</td>\s*<td[^>]*>(?P<department>[^<]*)</td>'
+    fetch_pages: false
+    job_url_pattern: "fsr\\.cvmailuk\\.com/spb/main\\.cfm\\?page=jobSpecific&jobId=\\d+"
+  careers_url: https://www.squirepattonboggs.com/join-us/
+  active: true
+  notes: "cvMail job board (fsr.cvmailuk.com/spb), worldwide table (30 roles on 2026-12-08, mostly US); the columns are office then practice (the reverse of Mishcon's). Covers London and Milan offices; no posting date."
+
+- name: Sidley Austin
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: sidley
+    wd: wd501
+    site: intl
+  careers_url: https://www.sidley.com/en/careers/laterals-and-experienced-lawyers-london
+  active: true
+  notes: "Workday site 'intl' (sidley.wd501.myworkdayjobs.com/intl) linked from the London laterals page; 12 roles on 2026-12-08 across London and Asia (Singapore ...). North America has a separate portal at sidleycareers.com, not covered."
+
+- name: DSM Avocats à la Cour
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.dsm.legal/
+  active: true
+  notes: "dsm.legal presents a TLS certificate chain that does not verify (unable to get local issuer certificate); verification is not switched off. Roles are also announced as PDFs on the Luxembourg Bar's site (barreau.lu), applications by e-mail. Luxembourg."
+
+- name: Wildgen
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.wildgen.lu/
+  active: true
+  notes: "wildgen.lu could not be reached: connection reset / proxy 502 (unreachable) on every attempt on wildgen.lu and www.wildgen.lu; no careers page seen. Luxembourg (and London)."
+
+- name: Luther (Luxembourg)
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.luther-lawfirm.com/en/luther-karriere
+  active: true
+  notes: "Luther runs one German job portal (jobs.luther-lawfirm.com/jobportal/luther), whose listing page answers 401 to plain HTTP clients; the job pages seen are German offices. No Luxembourg-specific list found."
+
+- name: GSK Stockmann (Luxembourg)
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://gsk-lux.com/en/
+  active: true
+  notes: "gsk-lux.com (WordPress, REST API open) has no careers page linked from the home page and /careers answers 404; no job list found. Luxembourg."
+
+- name: LCA Studio Legale
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.lcalex.it/lavora-con-noi/
+  active: true
+  notes: "lavora-con-noi is a spontaneous-application form (avvocati, praticanti, stagisti); no job list. The /en/careers URL answers 403. Milan."
+
+- name: Orsingher Ortu
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.orsingher.com/careers/
+  active: true
+  notes: "orsingher.com resolves but the server closes the connection (HTTP/2 PROTOCOL_ERROR, empty reply over HTTP/1.1) on every attempt; orsingherortu.com is not reachable. Careers page not seen. Milan."
+
+- name: Portolano Cavallo
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://portolano.it/jobs/lavora-con-noi
+  active: true
+  notes: "portolano.it/jobs/lavora-con-noi describes selection and the stage programme; no job list or ATS, applications by form. Milan (and Rome, Turin)."
+
+- name: Carne Group
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://www.carnegroup.com/careers/
+  active: true
+  notes: "carnegroup.com/careers is a Nuxt (JavaScript) page; no job list or ATS link in the served HTML and no sitemap.xml (404). Luxembourg and Dublin offices."
+
+- name: Universal Investment Luxembourg
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://www.universal-investment.com/
+  active: true
+  notes: "universal-investment.com redirects careers URLs tried to a country-selection page; no job portal or ATS found without a browser. Luxembourg."
+
+- name: EQT
+  priority: 2
+  group: asset_manager
+  ats: greenhouse
+  config:
+    board: eqtpartners
+  careers_url: https://eqtgroup.com/about/careers
+  active: true
+  notes: "Greenhouse board eqtpartners (job-boards.eu.greenhouse.io/eqtpartners), linked from eqtgroup.com/about/careers; 18 roles worldwide on 2026-12-08 (Stockholm, London, Warsaw ...). Not to be confused with EQT Corporation (US energy, board eqtcorporation)."
+
+- name: ArcelorMittal
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://corporate.arcelormittal.com/careers
+  active: true
+  notes: "corporate.arcelormittal.com answers 403 to plain HTTP clients (bot protection); portal not identified. Luxembourg HQ."
+
+- name: Bank of England
+  priority: 2
+  group: bank
+  ats: custom
+  config:
+    kind: oracle
+    host: eoff.fa.em1.ukg.oraclecloud.com
+    site: CX_1001
+  careers_url: https://www.bankofengland.co.uk/careers
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (eoff.fa.em1.ukg.oraclecloud.com, CX_1001) linked from bankofengland.co.uk/careers; covers the Bank and the PRA (London)."

@@ -309,3 +309,37 @@ Manual:
 Seen on the way and not acted on: the cvMail and iCIMS classic boards read above are the
 same kinds that keep Travers Smith, Kirkland & Ellis, Ashurst and Latham & Watkins on
 `manual`; the same kind of `sitemap` config may work for them (not tried).
+
+## Added on 2026-12-08 (evening routine)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Mishcon de Reya | sitemap (listing only) | cvMail board fsr.cvmailuk.com/mishcon, table read by regex | 42 | 15 | London / Cambridge / Oxford / Hong Kong. Kept rows include non-legal ones (see report). No posting date. |
+| Mayer Brown | sitemap (paginated index) | iCIMS classic globalcareers-mayerbrown.icims.com, `in_iframe=1` | 53 | 4 | Worldwide board; London roles kept. Same recipe as Stephenson Harwood. |
+| Squire Patton Boggs | sitemap (listing only) | cvMail board fsr.cvmailuk.com/spb; columns are office then practice | 30 | 0 | Mostly US roles; the one London role is a legal secretary. |
+| Sidley Austin | workday | `sidley` / wd501 / `intl` | 12 | 1 | London and Asia; one London role kept (Legal Cashier). North America is on sidleycareers.com, not covered. |
+| EQT | greenhouse | board `eqtpartners` (EU Greenhouse) | 18 | 0 | Stockholm, London, Warsaw ...; no legal role in the three cities that day. |
+| Bank of England | custom `oracle` | host eoff.fa.em1.ukg.oraclecloud.com, site `CX_1001` | 17 | 0 | Bank and PRA; no legal role in scope that day. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Fieldfisher | fieldfisher.com answers 403 to plain HTTP clients. | Hard (needs a browser). |
+| Bryan Cave Leighton Paisner (BCLP) | viRecruit self-apply portal (bclplaw-careers.viglobalcloud.com): ASP.NET grid with `__doPostBack` rows, no per-job URL. Same kind as the US portal noted for Winston Taylor. | Medium: needs a postback-capable listing reader. |
+| Reed Smith | careers.reedsmith.com answers an empty HTTP 202 (bot challenge). | Hard (needs a browser). |
+| Jones Day | Positions pages with no job list or ATS link in the served HTML. | Unknown. |
+| DSM Avocats à la Cour | TLS certificate chain of dsm.legal does not verify; roles also posted as PDFs on barreau.lu. | Retry when the certificate is fixed. |
+| Wildgen | wildgen.lu unreachable (connection reset / proxy 502) on every attempt. | Unknown; retry later. |
+| Luther (Luxembourg) | German job portal jobs.luther-lawfirm.com; listing answers 401. | Hard. |
+| GSK Stockmann (Luxembourg) | No careers page or job list on gsk-lux.com. | Not possible today. |
+| LCA Studio Legale | Spontaneous-application form only. | Not possible. |
+| Orsingher Ortu | orsingher.com closes the connection (HTTP/2 error, empty reply on HTTP/1.1). | Unknown; retry later. |
+| Portolano Cavallo | Selection description and form, no job list. | Not possible. |
+| Carne Group | Nuxt (JavaScript) careers page, no ATS link, no sitemap. | Hard (needs a browser). |
+| Universal Investment Luxembourg | No job portal found; careers URLs redirect to a country picker. | Unknown. |
+| ArcelorMittal | corporate.arcelormittal.com answers 403. | Hard (needs a browser). |
+
+FundRock was already covered: its careers page lists Apex Group vacancies, and Apex Group is in the registry (Workday).
+
+Seen on the way and not acted on: the cvMail and iCIMS classic boards read tonight are the same kinds that keep Travers Smith, Kirkland & Ellis, Ashurst and Latham & Watkins on `manual`; the same sitemap recipes (Bird & Bird, Mishcon, Stephenson Harwood, Mayer Brown) may work for them.

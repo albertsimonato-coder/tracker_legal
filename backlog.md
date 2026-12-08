@@ -27,14 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Fieldfisher | law_firm | 1 | London, Luxembourg, Milan |
-| Mishcon de Reya | law_firm | 1 |  |
-| Bryan Cave Leighton Paisner (BCLP) | law_firm | 1 |  |
-| Mayer Brown | law_firm | 1 |  |
-| Reed Smith | law_firm | 1 |  |
-| Jones Day | law_firm | 1 | London, Milan |
-| Squire Patton Boggs | law_firm | 1 | London, Milan |
-| Sidley Austin | law_firm | 1 |  |
 | Weil, Gotshal & Manges | law_firm | 1 |  |
 | Simpson Thacher & Bartlett | law_firm | 1 | London, Luxembourg |
 | Sullivan & Cromwell | law_firm | 1 |  |
@@ -195,10 +187,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| DSM Avocats à la Cour | law_firm | 1 |  |
-| Wildgen | law_firm | 1 |  |
-| Luther (Luxembourg) | law_firm | 1 |  |
-| GSK Stockmann (Luxembourg) | law_firm | 1 |  |
 | Bonn & Schmitt | law_firm | 1 |  |
 | Brucher Thieltgen & Partners | law_firm | 1 |  |
 | Elvinger Dessoy Marx | law_firm | 1 |  |
@@ -226,9 +214,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| LCA Studio Legale | law_firm | 1 |  |
-| Orsingher Ortu | law_firm | 1 |  |
-| Portolano Cavallo | law_firm | 1 |  |
 | Giovannelli e Associati | law_firm | 1 |  |
 | Molinari Agostinelli | law_firm | 1 |  |
 | Cappelli RCCD | law_firm | 1 |  |
@@ -288,9 +273,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Carne Group | corporate | 1 | management company; London, Luxembourg |
-| FundRock | corporate | 1 | Luxembourg management company |
-| Universal Investment Luxembourg | corporate | 1 |  |
 | Gen II Fund Services | corporate | 1 | Luxembourg |
 | Trustmoore | corporate | 1 | Luxembourg |
 | Zedra | corporate | 1 | London, Luxembourg |
@@ -336,7 +318,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| EQT | asset_manager | 2 | London, Luxembourg |
 | Permira | asset_manager | 2 | London, Luxembourg, Milan |
 | Apax Partners | asset_manager | 2 |  |
 | Cinven | asset_manager | 2 | London, Luxembourg, Milan |
@@ -440,7 +421,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| ArcelorMittal | corporate | 2 | Luxembourg HQ; London |
 | SES | corporate | 2 | Luxembourg |
 | RTL Group | corporate | 2 | Luxembourg |
 | Ferrero | corporate | 2 | Luxembourg HQ |
@@ -505,7 +485,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Bank of England | bank | 2 | includes the PRA |
 | Competition and Markets Authority | corporate | 2 | London |
 | Government Legal Department | corporate | 2 | trainee and paralegal schemes |
 | Serious Fraud Office | corporate | 2 |  |
@@ -566,3 +545,24 @@ registry" means it was there before.
 | Amazon | 2026-12-08 | manual (JSON search endpoint only, no adapter reads it) |
 | Financial Conduct Authority | 2026-12-08 | live (workday, 12 postings, 0 in scope) |
 | Winston & Strawn | 2026-12-08 | already in registry (Winston Taylor, the firm formed with Taylor Wessing's UK offices) |
+| Fieldfisher | 2026-12-08 | manual (fieldfisher.com answers 403 to plain HTTP clients) |
+| Mishcon de Reya | 2026-12-08 | live (sitemap over the cvMail board, 42 postings, 15 in scope) |
+| Bryan Cave Leighton Paisner (BCLP) | 2026-12-08 | manual (viRecruit portal, rows are postbacks without job URLs) |
+| Mayer Brown | 2026-12-08 | live (sitemap over the iCIMS board, 53 postings, 4 in scope) |
+| Reed Smith | 2026-12-08 | manual (careers.reedsmith.com answers an empty 202 bot challenge) |
+| Jones Day | 2026-12-08 | manual (no job list or ATS link in the served pages) |
+| Squire Patton Boggs | 2026-12-08 | live (sitemap over the cvMail board, 30 postings, 0 in scope) |
+| Sidley Austin | 2026-12-08 | live (workday, 12 postings, 1 in scope) |
+| DSM Avocats à la Cour | 2026-12-08 | manual (TLS certificate chain does not verify) |
+| Wildgen | 2026-12-08 | manual (site unreachable: connection reset / proxy 502) |
+| Luther (Luxembourg) | 2026-12-08 | manual (German job portal, listing answers 401) |
+| GSK Stockmann (Luxembourg) | 2026-12-08 | manual (no careers page or job list found) |
+| LCA Studio Legale | 2026-12-08 | manual (spontaneous-application form only) |
+| Orsingher Ortu | 2026-12-08 | manual (server closes connections: HTTP/2 error, empty reply) |
+| Portolano Cavallo | 2026-12-08 | manual (no job list, form only) |
+| Carne Group | 2026-12-08 | manual (JavaScript-only careers page) |
+| FundRock | 2026-12-08 | already in registry (careers page lists Apex Group's vacancies; covered by the Apex Group entry) |
+| Universal Investment Luxembourg | 2026-12-08 | manual (no job portal found without a browser) |
+| EQT | 2026-12-08 | live (greenhouse board eqtpartners, 18 postings, 0 in scope) |
+| ArcelorMittal | 2026-12-08 | manual (corporate.arcelormittal.com answers 403) |
+| Bank of England | 2026-12-08 | live (custom oracle, 17 postings, 0 in scope) |
