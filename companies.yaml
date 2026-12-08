@@ -2335,3 +2335,180 @@
   careers_url: https://www.bankofengland.co.uk/careers
   active: true
   notes: "Oracle HCM Cloud recruiting site (eoff.fa.em1.ukg.oraclecloud.com, CX_1001) linked from bankofengland.co.uk/careers; covers the Bank and the PRA (London)."
+
+# ---- Evening routine 2026-12-08: backlog batch 2 (London US firms, Luxembourg, Milan, in-house)
+- name: Weil Gotshal & Manges
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.weil.com/careers/career-europe/career-london
+  active: true
+  notes: "Backlog row \"Weil, Gotshal & Manges\" (comma dropped so --only works). London roles are on a Workday site (wd1.myworkdaysite.com/recruiting/weil/weillondon, linked from the London careers page): its jobs API and siteMap.xml answered zero postings on 2026-12-08, so the sitemap adapter has nothing to match; switch to sitemap (job_url_pattern myworkdaysite.com/recruiting/weil/weillondon/job/) once a vacancy appears. US and other offices use careers.weil.com (no job list, e-mail applications)."
+
+- name: Simpson Thacher & Bartlett
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: stblaw
+    wd: wd1
+    site: careers
+  careers_url: https://stblaw.wd1.myworkdayjobs.com/careers
+  active: true
+  notes: "Workday site stblaw/wd1/careers, linked from stblaw.com/your-career/. On 2026-12-08 the board held 58 roles, all in the US (New York, Houston, Chicago, Washington, Los Angeles), none in London or Luxembourg, so nothing is kept yet. UK trainee schemes are on ukearlycareers.stblaw.com (training contracts and vacation schemes, no job list) and the London and Luxembourg office pages give no separate portal."
+
+- name: Sullivan & Cromwell
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.sullcrom.com/Careers/Associates-U.S.-Law-Practitioners
+  active: true
+  notes: "Applications go through Flo Recruit (florecruit.com/v2/app/sullcrom/jobs), a JavaScript app whose API answers 401 without a session; sullcrom.com has no job list or sitemap of vacancies. Not readable by plain HTTP."
+
+- name: Davis Polk & Wardwell
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.davispolk.com/careers
+  active: true
+  notes: "davispolk.com answers 403 to plain HTTP clients. Per web search the London trainee programme (applications open 1 Oct to 30 Nov) and laterals are handled by e-mail to the London recruiting team; no ATS host surfaced."
+
+- name: Cleary Gottlieb Steen & Hamilton
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.clearygottlieb.com/legal-recruiting
+  active: true
+  notes: "Read the careers pages (legal recruiting, London / Milan paralegal and administrative pages) and sitemap.xml: no job list or ATS link anywhere; applications are sent by e-mail to the recruiting contacts and trainee/summer programmes are described only."
+
+- name: Debevoise & Plimpton
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.debevoise.com/careers
+  active: true
+  notes: "London and Luxembourg pages describe the firm only; the lateral and trainee application is a viRecruit self-apply form (lr.debevoise.com/selfapply) with no public job list."
+
+- name: Paul, Weiss
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.paulweiss.com/careers
+  active: true
+  notes: "Lawyer applications go through Flo Recruit (florecruit.com/v2/app/paulweiss, JavaScript app, API needs a session); business-professional roles are on a Taleo career section (paulweiss.taleo.net/careersection/ex, search results are loaded by POST). London trainee programme is described on paulweiss.com only. Taleo would need a custom adapter."
+
+- name: Milbank
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.milbank.com/en/careers/london/index.html
+  active: true
+  notes: "London page links to AllHires (apply4law.com/milbank/), which lists only vacation-scheme / open-day deadlines (4 spring schemes closing 11/12/2026) with no per-job URLs; no experienced-hire list found on milbank.com. Could be read with the sitemap index options if a stable listing markup appears."
+
+- name: Brucher Thieltgen & Partners
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.btplawyers.lu/en/join-us/
+    index_item_split: '<div class="grid-elements">'
+    index_item_regex: '<h3 class="offer-title">(?P<title>[^<]+)</h3>\s*<a target="_blank" href="(?P<url>[^"]+\.pdf)"'
+    fetch_pages: false
+    job_url_pattern: "btplawyers\\.lu/wp-content/uploads/"
+  careers_url: https://www.btplawyers.lu/en/join-us/
+  active: true
+  notes: "WordPress site (btplawyers.lu, formerly brucherlaw.lu), no ATS; the 'Our offers' grid lists vacancies as title plus a PDF announcement (4 avocat roles on 2026-12-08). Single-office firm: the listing carries no location (default_location is not applied to listing-only entries), so rows have an unknown city. No posting date."
+
+- name: CASTEGNARO-Ius Laboris Luxembourg
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://castegnaro.lu/en/carriere/
+  active: true
+  notes: "WordPress site with no job list: the Career page is text only and one static page (castegnaro.lu/en/jobdescription/) advertises a single employment-law lawyer role; no ATS or job post type in wp-json. Needs a manual look."
+
+- name: Vandenbulke
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.vdblaw.com/careers/
+  active: true
+  notes: "vdblaw.com (the firm's site, vandenbulke.lu does not resolve) has a text-only Careers page with no vacancies or ATS; applications are spontaneous."
+
+- name: Giovannelli e Associati
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.galaw.it/it/lavora-con-noi-ita/
+  active: true
+  notes: "galaw.it Lavora con noi page is text only: send the CV to the firm's info address; no vacancies list or ATS."
+
+- name: Molinari Agostinelli
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.molinarilex.it/lavora-con-noi
+  active: true
+  notes: "molinarilex.it Lavora con noi page: spontaneous applications by e-mail, no vacancies list or ATS."
+
+- name: Cappelli RCCD
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.crccdlex.com/lavora-con-noi/
+  active: true
+  notes: "crccdlex.com Lavora con noi page: spontaneous application form, no vacancies list or ATS."
+
+- name: Gen II Fund Services
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://gen2fund.com/careers
+  active: true
+  notes: "Roles are on UKG Pro Recruiting (recruiting.ultipro.com/GEN1035GENFU/JobBoard/...); the board is a JavaScript app over a POST JSON search (LoadSearchResults) that no adapter reads. Would need a small custom kind for UKG job boards (Luxembourg and London offices)."
+
+- name: Trustmoore
+  priority: 1
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://careers.trustmoore.com/jobs
+    job_url_pattern: "careers\\.trustmoore\\.com/jobs/\\d+"
+  careers_url: https://careers.trustmoore.com/jobs
+  active: true
+  notes: "Teamtailor career site; the /jobs listing is harvested for job links and each job page is read for its JSON-LD (location). 14 roles on 2026-12-08 across Luxembourg, London, Amsterdam, Sofia and Singapore (jobs.rss gives no usable location)."
+
+- name: Permira
+  priority: 2
+  group: asset_manager
+  ats: greenhouse
+  config:
+    board: permiraexternalprivate
+  careers_url: https://job-boards.eu.greenhouse.io/permiraexternalprivate
+  active: true
+  notes: "Greenhouse board permiraexternalprivate (EU job-boards host), found through the apply links of Permira postings; permira.com has no careers page of its own."
+
+- name: SES
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.ses.com/sitemap.xml
+    job_url_pattern: "careers\\.ses\\.com/job/(Betzdorf|Luxembourg|London|Milan)-"
+    max_new_pages: 60
+    url_location_regex: "/job/([A-Za-z]+)-"
+  careers_url: https://careers.ses.com/
+  active: true
+  notes: "SuccessFactors career site (careers.ses.com); the sitemap lists ~114 jobs worldwide whose URL starts with the city, so only Betzdorf (the Luxembourg HQ), Luxembourg, London and Milan pages are opened (56 read on 2026-12-08). Job pages give the location as just \"Betzdorf\", which normalize.py does not map to Luxembourg, so the one legal role (Associate Legal Counsel, Betzdorf) is dropped as out of scope until \"betzdorf\" is added to the city table."
+
+- name: Competition and Markets Authority
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.gov.uk/government/organisations/competition-and-markets-authority/about/recruitment
+  active: true
+  notes: "Vacancies are on Civil Service Jobs (civilservicejobs.service.gov.uk, session-based CGI search) and the Civil Service Careers CMA hub; the gov.uk recruitment page carries no job list. No feed to read."

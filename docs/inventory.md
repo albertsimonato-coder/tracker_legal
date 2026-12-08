@@ -343,3 +343,36 @@ Manual:
 FundRock was already covered: its careers page lists Apex Group vacancies, and Apex Group is in the registry (Workday).
 
 Seen on the way and not acted on: the cvMail and iCIMS classic boards read tonight are the same kinds that keep Travers Smith, Kirkland & Ellis, Ashurst and Latham & Watkins on `manual`; the same sitemap recipes (Bird & Bird, Mishcon, Stephenson Harwood, Mayer Brown) may work for them.
+
+## Added on 2026-12-08 (evening routine, second batch)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Simpson Thacher & Bartlett | workday | `stblaw` / wd1 / `careers` | 58 | 0 | Board held US roles only that day (New York, Houston, Chicago ...). UK trainee schemes: ukearlycareers.stblaw.com, no job list. |
+| Brucher Thieltgen & Partners | sitemap (listing only) | btplawyers.lu/en/join-us, offer grid with PDF announcements | 4 | 4 | Four avocat roles. No location in the listing, so city is unknown; no posting date. |
+| Trustmoore | sitemap (listing + JSON-LD) | Teamtailor board careers.trustmoore.com/jobs | 14 | 1 | Worldwide board; the Luxembourg Junior Fund Legal Officer is kept. jobs.rss was tried first and gives no usable location. |
+| Permira | greenhouse | board `permiraexternalprivate` (EU host) | 8 | 0 | Madrid, London and Luxembourg finance and operations roles, no legal role that day. |
+| SES | sitemap | SuccessFactors sitemap, job URLs starting Betzdorf / Luxembourg / London / Milan | 56 | 0 | Associate Legal Counsel (Betzdorf) is dropped because "Betzdorf" is not mapped to Luxembourg in normalize.py. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Weil Gotshal & Manges | London Workday site (wd1.myworkdaysite.com/recruiting/weil/weillondon): API total 0 and empty siteMap.xml on the day; the sitemap adapter errors on an empty sitemap. | Easy once a vacancy exists (sitemap entry is ready in the notes). |
+| Sullivan & Cromwell | Flo Recruit app (florecruit.com/v2/app/sullcrom/jobs), JavaScript, API answers 401. | Hard. |
+| Davis Polk & Wardwell | davispolk.com answers 403; applications by e-mail per the careers text. | Hard (needs a browser). |
+| Cleary Gottlieb Steen & Hamilton | No job list or ATS on clearygottlieb.com or its sitemap; e-mail applications. | Not possible. |
+| Debevoise & Plimpton | viRecruit self-apply form (lr.debevoise.com/selfapply), no list. | Not possible. |
+| Paul, Weiss | Flo Recruit (lawyers) and Taleo career section paulweiss.taleo.net (business professionals, search by POST). | Medium for Taleo: needs an adapter. |
+| Milbank | AllHires apply4law.com/milbank lists vacation-scheme deadlines only. | Medium: index options on that page could read it. |
+| CASTEGNARO-Ius Laboris Luxembourg | One static vacancy page (/en/jobdescription/), no list, no ATS. | Not possible as a feed. |
+| Vandenbulke | vdblaw.com careers page is text only. | Not possible. |
+| Giovannelli e Associati | galaw.it: CV by e-mail. | Not possible. |
+| Molinari Agostinelli | molinarilex.it: CV by e-mail. | Not possible. |
+| Cappelli RCCD | crccdlex.com: application form only. | Not possible. |
+| Gen II Fund Services | UKG Pro Recruiting board (recruiting.ultipro.com/GEN1035GENFU), POST JSON search behind JavaScript. | Medium: a small custom kind. |
+| Competition and Markets Authority | Civil Service Jobs (session CGI search); gov.uk page has no list. | Hard. |
+
+Not entered: Bonn & Schmitt (bonnschmitt.net resets TLS connections from the sandbox; moved to "Retry from another network" in `backlog.md`). Elvinger Dessoy Marx: no firm of that name exists in the sources checked; Elvinger Hoss Prussen is already in the registry.
+
+Seen on the way and not acted on: Flo Recruit (Sullivan & Cromwell, Paul Weiss, and Skadden already on manual) and Taleo are boards several firms use; a Flo Recruit or Taleo adapter would unlock more than one entry.

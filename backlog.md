@@ -27,14 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Weil, Gotshal & Manges | law_firm | 1 |  |
-| Simpson Thacher & Bartlett | law_firm | 1 | London, Luxembourg |
-| Sullivan & Cromwell | law_firm | 1 |  |
-| Davis Polk & Wardwell | law_firm | 1 |  |
-| Cleary Gottlieb Steen & Hamilton | law_firm | 1 | London, Milan |
-| Debevoise & Plimpton | law_firm | 1 | London, Luxembourg |
-| Paul, Weiss | law_firm | 1 |  |
-| Milbank | law_firm | 1 |  |
 | Ropes & Gray | law_firm | 1 |  |
 | Gibson Dunn | law_firm | 1 |  |
 | Dechert | law_firm | 1 | London, Luxembourg |
@@ -187,11 +179,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Bonn & Schmitt | law_firm | 1 |  |
-| Brucher Thieltgen & Partners | law_firm | 1 |  |
-| Elvinger Dessoy Marx | law_firm | 1 |  |
-| CASTEGNARO-Ius Laboris Luxembourg | law_firm | 1 | employment law |
-| Vandenbulke | law_firm | 1 |  |
 | CMS Luxembourg | law_firm | 1 | separate portal from CMS (UK) |
 | Zeidler Legal Services | law_firm | 1 | funds; London and Luxembourg |
 | Collin Maréchal (CM Law) | law_firm | 1 |  |
@@ -214,9 +201,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Giovannelli e Associati | law_firm | 1 |  |
-| Molinari Agostinelli | law_firm | 1 |  |
-| Cappelli RCCD | law_firm | 1 |  |
 | Gitti and Partners | law_firm | 1 |  |
 | Greco Vitali Associati | law_firm | 1 |  |
 | Russo De Rosa Associati | law_firm | 1 |  |
@@ -273,8 +257,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Gen II Fund Services | corporate | 1 | Luxembourg |
-| Trustmoore | corporate | 1 | Luxembourg |
 | Zedra | corporate | 1 | London, Luxembourg |
 | Hawksford | corporate | 1 |  |
 | Saltgate | corporate | 1 | London, Luxembourg |
@@ -318,7 +300,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Permira | asset_manager | 2 | London, Luxembourg, Milan |
 | Apax Partners | asset_manager | 2 |  |
 | Cinven | asset_manager | 2 | London, Luxembourg, Milan |
 | BC Partners | asset_manager | 2 |  |
@@ -421,7 +402,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| SES | corporate | 2 | Luxembourg |
 | RTL Group | corporate | 2 | Luxembourg |
 | Ferrero | corporate | 2 | Luxembourg HQ |
 | Millicom | corporate | 2 | Luxembourg |
@@ -485,7 +465,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Competition and Markets Authority | corporate | 2 | London |
 | Government Legal Department | corporate | 2 | trainee and paralegal schemes |
 | Serious Fraud Office | corporate | 2 |  |
 | Financial Ombudsman Service | corporate | 2 |  |
@@ -515,6 +494,14 @@ what it actually finds.
 | Deloitte Luxembourg | advisory | 2 |  |
 | PwC Luxembourg | advisory | 2 | PwC Legal |
 | KPMG Luxembourg | advisory | 2 |  |
+
+## Retry from another network
+
+Rows whose site could not be reached from the sandbox (connection reset, proxy error). They say nothing about the employer.
+
+| Company | Group | Priority | Date | What failed |
+|---|---|---|---|---|
+| Bonn & Schmitt | law_firm | 1 | 2026-12-08 | bonnschmitt.net (found via Chambers) resets the TLS connection on every attempt; no careers page seen |
 
 ## Processed
 
@@ -566,3 +553,23 @@ registry" means it was there before.
 | EQT | 2026-12-08 | live (greenhouse board eqtpartners, 18 postings, 0 in scope) |
 | ArcelorMittal | 2026-12-08 | manual (corporate.arcelormittal.com answers 403) |
 | Bank of England | 2026-12-08 | live (custom oracle, 17 postings, 0 in scope) |
+| Weil, Gotshal & Manges | 2026-12-08 | manual (London Workday site weillondon is empty today and its sitemap matches nothing; entered as Weil Gotshal & Manges) |
+| Simpson Thacher & Bartlett | 2026-12-08 | live (workday stblaw/wd1/careers, 58 postings, 0 in scope: all US) |
+| Sullivan & Cromwell | 2026-12-08 | manual (Flo Recruit JavaScript app, API needs a session) |
+| Davis Polk & Wardwell | 2026-12-08 | manual (davispolk.com answers 403) |
+| Cleary Gottlieb Steen & Hamilton | 2026-12-08 | manual (no job list or ATS, applications by e-mail) |
+| Debevoise & Plimpton | 2026-12-08 | manual (viRecruit self-apply form, no job list) |
+| Paul, Weiss | 2026-12-08 | manual (Flo Recruit app plus Taleo career section loaded by POST) |
+| Milbank | 2026-12-08 | manual (AllHires page lists only vacation-scheme deadlines, no job URLs) |
+| Brucher Thieltgen & Partners | 2026-12-08 | live (sitemap listing over btplawyers.lu/en/join-us, 4 postings, 4 in scope) |
+| Elvinger Dessoy Marx | 2026-12-08 | already in registry (no firm of this name found; most likely Elvinger Hoss Prussen, which is in the registry) |
+| CASTEGNARO-Ius Laboris Luxembourg | 2026-12-08 | manual (text-only career page, one static vacancy page, no list) |
+| Vandenbulke | 2026-12-08 | manual (vdblaw.com careers page has no vacancies or ATS) |
+| Giovannelli e Associati | 2026-12-08 | manual (e-mail applications only) |
+| Molinari Agostinelli | 2026-12-08 | manual (e-mail applications only) |
+| Cappelli RCCD | 2026-12-08 | manual (spontaneous application form only) |
+| Gen II Fund Services | 2026-12-08 | manual (UKG Pro Recruiting job board, needs a custom adapter) |
+| Trustmoore | 2026-12-08 | live (sitemap over the Teamtailor board, 14 postings, 1 in scope) |
+| Permira | 2026-12-08 | live (greenhouse permiraexternalprivate, 8 postings, 0 in scope) |
+| SES | 2026-12-08 | live (sitemap / SuccessFactors, 56 postings read, 0 in scope: Betzdorf is not mapped to Luxembourg) |
+| Competition and Markets Authority | 2026-12-08 | manual (Civil Service Jobs, session-based search) |
