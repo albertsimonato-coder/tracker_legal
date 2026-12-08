@@ -27,14 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Addleshaw Goddard | law_firm | 1 | London; also a Luxembourg office |
-| Eversheds Sutherland | law_firm | 1 | London, Luxembourg, Milan |
-| Pinsent Masons | law_firm | 1 | London, Luxembourg |
-| Bird & Bird | law_firm | 1 | London, Luxembourg, Milan |
-| Taylor Wessing | law_firm | 1 |  |
-| Osborne Clarke | law_firm | 1 | London, Milan |
-| Stephenson Harwood | law_firm | 1 |  |
-| Charles Russell Speechlys | law_firm | 1 | London, Luxembourg |
 | Fieldfisher | law_firm | 1 | London, Luxembourg, Milan |
 | Mishcon de Reya | law_firm | 1 |  |
 | Bryan Cave Leighton Paisner (BCLP) | law_firm | 1 |  |
@@ -204,10 +196,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| AKD | law_firm | 1 | Luxembourg office of the Benelux firm |
-| Van Campen Liem | law_firm | 1 |  |
-| Molitor Avocats à la Cour | law_firm | 1 |  |
-| Kleyr Grasso | law_firm | 1 |  |
 | DSM Avocats à la Cour | law_firm | 1 |  |
 | Wildgen | law_firm | 1 |  |
 | Luther (Luxembourg) | law_firm | 1 |  |
@@ -239,9 +227,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Grimaldi Alliance | law_firm | 1 |  |
-| Pirola Pennuto Zei & Associati | law_firm | 1 |  |
-| Carnelutti Law Firm | law_firm | 1 |  |
 | LCA Studio Legale | law_firm | 1 |  |
 | Orsingher Ortu | law_firm | 1 |  |
 | Portolano Cavallo | law_firm | 1 |  |
@@ -304,8 +289,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| CSC (formerly Intertrust) | corporate | 1 | London, Luxembourg |
-| Waystone | corporate | 1 | management company; London, Luxembourg |
 | Carne Group | corporate | 1 | management company; London, Luxembourg |
 | FundRock | corporate | 1 | Luxembourg management company |
 | Universal Investment Luxembourg | corporate | 1 |  |
@@ -354,7 +337,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| CVC Capital Partners | asset_manager | 2 | London, Luxembourg |
 | EQT | asset_manager | 2 | London, Luxembourg |
 | Permira | asset_manager | 2 | London, Luxembourg, Milan |
 | Apax Partners | asset_manager | 2 |  |
@@ -459,7 +441,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Amazon | corporate | 2 | European HQ in Luxembourg; London, Milan |
 | ArcelorMittal | corporate | 2 | Luxembourg HQ; London |
 | SES | corporate | 2 | Luxembourg |
 | RTL Group | corporate | 2 | Luxembourg |
@@ -525,7 +506,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Financial Conduct Authority | corporate | 2 | London |
 | Bank of England | bank | 2 | includes the PRA |
 | Competition and Markets Authority | corporate | 2 | London |
 | Government Legal Department | corporate | 2 | trainee and paralegal schemes |
@@ -566,3 +546,23 @@ registry" means it was there before.
 
 | Company | Added on | Result |
 |---|---|---|
+| Addleshaw Goddard | 2026-12-08 | live (sitemap, 60 postings, 13 in scope) |
+| Eversheds Sutherland | 2026-12-08 | live (sitemap / SuccessFactors, 52 postings, 9 in scope) |
+| Pinsent Masons | 2026-12-08 | live (custom oracle, 49 postings, 7 in scope) |
+| Bird & Bird | 2026-12-08 | live (sitemap over the cvMail board, 19 postings, 10 in scope) |
+| Taylor Wessing | 2026-12-08 | live as Winston Taylor, the UK firm's new name (sitemap / SuccessFactors, 13 postings, 5 in scope) |
+| Osborne Clarke | 2026-12-08 | manual (Eploy portal: job pages give the London head office as location for every role, listing pages by postback) |
+| Stephenson Harwood | 2026-12-08 | live (sitemap over the iCIMS hub, 31 postings, 5 in scope) |
+| Charles Russell Speechlys | 2026-12-08 | manual (site answers 403 to plain HTTP clients) |
+| AKD | 2026-12-08 | live (sitemap + Recruitee JSON, 21 postings, 2 in scope) |
+| Van Campen Liem | 2026-12-08 | live (sitemap listing, 7 postings, 1 in scope) |
+| Molitor Avocats à la Cour | 2026-12-08 | live (sitemap index page, 3 postings, 3 in scope) |
+| Kleyr Grasso | 2026-12-08 | manual (openings are blocks on one page, no per-job URL or feed) |
+| Grimaldi Alliance | 2026-12-08 | manual (expired TLS certificate on grimaldialliance.com, grimaldilex.com timed out) |
+| Pirola Pennuto Zei & Associati | 2026-12-08 | live (sitemap listing, 31 postings, 9 in scope) |
+| Carnelutti Law Firm | 2026-12-08 | manual (no job list, application form and e-mail only) |
+| CSC (formerly Intertrust) | 2026-12-08 | live as CSC (custom oracle, 194 postings, 3 in scope) |
+| Waystone | 2026-12-08 | live (custom bamboohr, 72 postings, 4 in scope) |
+| CVC Capital Partners | 2026-12-08 | manual (no job list or ATS on cvc.com) |
+| Amazon | 2026-12-08 | manual (JSON search endpoint only, no adapter reads it) |
+| Financial Conduct Authority | 2026-12-08 | live (workday, 12 postings, 0 in scope) |

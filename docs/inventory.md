@@ -269,3 +269,43 @@ Manual:
 
 Already in the registry from the finance tracker and relevant here: Alter Domus, IQ-EQ, Apex
 Group, Aztec Group, Citco, Ocorian, JTC, European Investment Bank (manual).
+
+## Added on 2026-12-08 (evening routine)
+
+First run of the evening routine (`docs/routine-add-employers.md`): 20 rows from `backlog.md`
+(8 / 4 / 3 / 2 / 1 / 1 / 1 over tiers 1 to 7; `wishlist.md` was empty). Inventoried with plain
+HTTP requests. "Postings" is everything the source listed that day (all offices, all job
+families); "In scope" is what passed the legal / three-city filter on the verification run.
+13 live, 7 manual; the live sources listed 564 postings, 71 in scope.
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Addleshaw Goddard | sitemap | joinus.addleshawgoddard.com/sitemap.xml, `/jobs/` pages | 60 | 13 | JSON-LD on job pages. Training contracts / placement schemes are on earlycareers.addleshawgoddard.com (no job feed), though the two scheme postings on the main site were read. |
+| Eversheds Sutherland | sitemap | esi-vacancies.eversheds-sutherland.com/sitemap.xml, `/job/` URLs | 52 | 9 | SuccessFactors site of Eversheds Sutherland (International); London and Luxembourg rows. |
+| Pinsent Masons | custom `oracle` | host ehpy.fa.em5.oraclecloud.com, site `CX_1001` | 49 | 7 | Oracle HCM Cloud; lawyers, Vario and business operations. |
+| Bird & Bird | sitemap (listing only) | cvMail board fsr.cvmailuk.com/twobirds, `fetch_pages: false` | 19 | 10 | Title, practice group and office from the job-board table (London, Milan, Rome, Dublin, Hong Kong). No posting date; links carry a per-request token. |
+| Winston Taylor (backlog row "Taylor Wessing") | sitemap | careers.winstontaylor-emea.com/sitemap.xml, `/job/` URLs | 13 | 5 | Taylor Wessing's UK offices are now Winston Taylor (with Winston & Strawn); SuccessFactors. Also covers the backlog row "Winston & Strawn". |
+| Stephenson Harwood | sitemap (paginated index) | iCIMS hub stephenson-careers-shlegal.icims.com/jobs/search?pr=N&in_iframe=1 | 31 | 5 | iCIMS classic: server-rendered with `in_iframe=1`, JSON-LD on job pages. |
+| AKD | sitemap (listing only) | Recruitee: careers.akd.eu/sitemap.xml for the URLs + /api/offers/ JSON read by regex | 21 | 2 | Two Luxembourg roles, the rest Netherlands / Brussels. No posting date. |
+| Van Campen Liem | sitemap (listing only) | vancampenliem.com/vacancies/ | 7 | 1 | Office from the post category (Amsterdam / Luxembourg). No posting date. |
+| Molitor Avocats à la Cour | sitemap (index page) | molitorlegal.lu/careers/ + job pages, `default_location: Luxembourg` | 3 | 3 | No JSON-LD, no posting date. |
+| Pirola Pennuto Zei & Associati | sitemap (listing only) | careers.gruppopirola.com/job-offers/ | 31 | 9 | Office is the last part of the title. Four of the nine kept rows are tax trainee / associate roles. No posting date. |
+| CSC (backlog row "CSC (formerly Intertrust)") | custom `oracle` | host hczw.fa.us2.oraclecloud.com, site `CX_1001` | 194 | 3 | Worldwide board; three Luxembourg legal / corporate-secretarial roles. |
+| Waystone | custom `bamboohr` | subdomain `waystone` | 72 | 4 | Luxembourg (Senningerberg) legal and corporate-secretarial roles. No posting date. |
+| Financial Conduct Authority | workday | `fca` / wd3 / `FCA_Careers` | 12 | 0 | No legal role open on the day (supervision, policy, data roles). |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Osborne Clarke | Eploy portal (careers.osborneclarke.com, ~30 roles in live-jobs.xml, JSON-LD on job pages). The JSON-LD location is the London head office on every job, Bristol and Reading roles included; the true office is in the page title and in the listing, which pages through ASP.NET postbacks (first 12 only). | Easy: an option to take the location from the page title. |
+| Charles Russell Speechlys | Vacancies are pages of the firm's own site (/en/careers/current-roles/), which answers 403 (Cloudflare) to plain HTTP clients; applications go to Reach ATS. | Hard (needs a browser). |
+| Kleyr Grasso | Openings are expandable blocks with an inline form on kleyrgrasso.com/careers/ (7 blocks): no per-job URL, no feed. | Medium: needs a listing reader that works without job links. |
+| Grimaldi Alliance | grimaldialliance.com presents a TLS certificate that expired on 2026-05-15; grimaldilex.com timed out on every attempt. ATS not identified. | Unknown; retry when the certificate is renewed. |
+| Carnelutti Law Firm | No job list: a form for unsolicited applications and an e-mail address. | Not possible. |
+| CVC Capital Partners | No job list on cvc.com (Working at CVC page only; /careers/ is a 404). A dormant Workable account exists for CVC Credit Partners, not linked from the site. | Not possible today. |
+| Amazon | amazon.jobs is a JavaScript app over a public JSON endpoint (search.json: 15 legal roles in London and Luxembourg on the day). No adapter reads it. | Easy: a small custom kind for search.json. |
+
+Seen on the way and not acted on: the cvMail and iCIMS classic boards read above are the
+same kinds that keep Travers Smith, Kirkland & Ellis, Ashurst and Latham & Watkins on
+`manual`; the same kind of `sitemap` config may work for them (not tried).

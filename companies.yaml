@@ -1909,3 +1909,237 @@
   careers_url: https://tmf.avature.net/careersmarketplace
   active: true
   notes: "Avature portal (tmf.avature.net/careersmarketplace, 197 jobs worldwide, 6 per page, location filter is JavaScript-only). Read through the keyword search pages for Luxembourg / London / Milan (12 distinct jobs on 2026-12-08; extra offsets listed as headroom), then each JobDetail page (JSON-LD plus the Location field). The keyword search is full-text, so a few other offices come along and are dropped by the scope filter. curl with LibreSSL fails the TLS handshake on this host; httpx is fine. Existing fund administrators in the registry use group corporate."
+
+# ---- Evening routine 2026-12-08: backlog batch (law firms, corporate services, in-house, regulator)
+- name: Addleshaw Goddard
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://joinus.addleshawgoddard.com/sitemap.xml
+    job_url_pattern: "joinus\\.addleshawgoddard\\.com/jobs/(?!search)[^/?]+$"
+    max_new_pages: 80
+  careers_url: https://joinus.addleshawgoddard.com/jobs/search
+  active: true
+  notes: "Career site joinus.addleshawgoddard.com (qualified lawyers, paralegals, business services, all offices incl. Luxembourg); sitemap.xml lists every opening (60 on 2026-12-08) and job pages carry schema.org JobPosting JSON-LD. Training contracts, placement schemes and apprenticeships are on earlycareers.addleshawgoddard.com (programme pages and a separate application form, no job feed), not covered."
+
+- name: Eversheds Sutherland
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://esi-vacancies.eversheds-sutherland.com/sitemap.xml
+    job_url_pattern: "esi-vacancies\\.eversheds-sutherland\\.com/job/"
+    url_location_regex: "/job/([A-Za-z]+)-"
+    max_new_pages: 150
+  careers_url: https://esi-vacancies.eversheds-sutherland.com/search/
+  active: true
+  notes: "SuccessFactors career site of Eversheds Sutherland (International) (esi-vacancies.eversheds-sutherland.com): lawyers and business professionals in the UK, Ireland, Paris and other international offices, read through sitemap.xml and the job pages. Graduate and apprenticeship applications are described on the firm's site under students-and-recent-graduates, not covered."
+
+- name: Pinsent Masons
+  priority: 1
+  group: law_firm
+  ats: custom
+  config:
+    kind: oracle
+    host: ehpy.fa.em5.oraclecloud.com
+    site: CX_1001
+  careers_url: https://www.pinsentmasons.com/careers
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (ehpy.fa.em5.oraclecloud.com, site CX_1001) linked from pinsentmasons.com/careers, read through its public REST API; lawyers, Vario and business operations worldwide. Early-talent programmes are described on pinsentmasons.com/careers/early-talent, not covered."
+
+- name: Bird & Bird
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - "https://fsr.cvmailuk.com/twobirds/main.cfm?page=jobBoard&fo=1"
+    index_item_regex: '<a href="(?P<url>main\.cfm\?page=jobSpecific&jobId=\d+[^"]*)" class="jobMoreDetailCaptionStyle"> ?(?P<title>[^<]+?) ?</a> ?</td> ?<td[^>]*>(?P<department>[^<]*)</td> ?<td[^>]*>(?P<location>[^<]*)</td>'
+    fetch_pages: false
+    job_url_pattern: "fsr\\.cvmailuk\\.com/twobirds/main\\.cfm\\?page=jobSpecific&jobId=\\d+"
+  careers_url: https://www.twobirds.com/en/careers
+  active: true
+  notes: "cvMail job board (fsr.cvmailuk.com/twobirds), one server-rendered table for every office that uses it (19 roles on 2026-12-08: London, Milan, Rome, Dublin, Hong Kong); title, practice group and office are read from the table, job pages are not opened, no posting date. The links carry a per-request rcd token, so the stored URL changes between runs (an old one still opens the job). No Luxembourg careers page on twobirds.com."
+
+- name: Winston Taylor
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.winstontaylor-emea.com/sitemap.xml
+    job_url_pattern: "careers\\.winstontaylor-emea\\.com/[A-Za-z]+/job/"
+    url_location_regex: "/job/([A-Za-z]+)-"
+    max_new_pages: 60
+  careers_url: https://www.winstontaylor.com/careers
+  active: true
+  notes: "Backlog row \"Taylor Wessing\": its UK offices (London, Cambridge, Liverpool) are now Winston Taylor, the firm formed with Winston & Strawn (taylorwessing.com calls it a co-operation partner firm and no longer has UK careers pages; careers.taylorwessing.com no longer resolves). SuccessFactors career site careers.winstontaylor-emea.com (13 roles on 2026-12-08: London, Liverpool, Dublin, Dubai), read through sitemap.xml and the job pages. US roles are on a viRecruit portal (careers-winstontaylor-americas.viglobalcloud.com), not covered. This entry also covers the backlog row \"Winston & Strawn\"."
+
+- name: Osborne Clarke
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.osborneclarke.com/vacancies/vacancy-search-results.aspx
+  active: true
+  notes: "Eploy portal (careers.osborneclarke.com, about 30 UK roles in live-jobs.xml, JSON-LD on job pages). Not readable correctly by config: the JSON-LD jobLocation is the London head office on every job, also for Bristol and Reading roles (the true office is only in the page title, \"... in Bristol - Osborne Clarke\", and in the listing), and the listing pages through ASP.NET postbacks, so only the first 12 are reachable with plain GETs. Needs an adapter option to take the location from the page title. UK trainee applications are on osborneclarke.app.candidats.io / apply4law.com/osborneclarke; Osborne Clarke Italy has its own page (osborneclarke.com/careers/careers-italy), not inventoried."
+
+- name: Stephenson Harwood
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_url_pattern: "https://stephenson-careers-shlegal.icims.com/jobs/search?pr={offset}&in_iframe=1"
+    index_step: 1
+    index_max_pages: 10
+    job_url_pattern: "shlegal\\.icims\\.com/jobs/\\d+/[^/]+/job"
+    max_new_pages: 60
+  careers_url: https://www.shlegal.com/careers/opportunities/
+  active: true
+  notes: "iCIMS classic hub (stephenson-careers-shlegal.icims.com) over one portal per office and job family (London, Paris, Hong Kong, Singapore, Shanghai ...). The search pages are server-rendered when asked with in_iframe=1 (16 per page, pr=0,1,...) and the job pages carry JSON-LD with the office address, so the sitemap adapter reads it; the stored links are the in_iframe=1 pages. Trainee recruitment is described on shlegal.com/careers/early-careers, not covered."
+
+- name: Charles Russell Speechlys
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.charlesrussellspeechlys.com/en/careers/current-roles/
+  active: true
+  notes: "Vacancies are pages of the firm's own site (charlesrussellspeechlys.com/en/careers/current-roles/, London, Luxembourg and other offices), which answers 403 (Cloudflare) to plain HTTP clients on every careers URL tried. Applications go to a Reach ATS portal whose address could not be read for the same reason (charlesrussellspeechlys.reach-ats.com is not it)."
+
+- name: AKD
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.akd.eu/sitemap.xml
+    index_urls:
+      - https://careers.akd.eu/api/offers/
+    index_item_split: '\{"position":'
+    index_item_regex: '^(?=.*?"careers_url":"(?P<url>https://careers\.akd\.eu/o/[^"]+)")(?=.*?"city":"(?P<location>[^"]*)")(?=.*?"department":"(?P<department>[^"]*)")(?=.*?"title":"(?P<title>[^"]+)")'
+    fetch_pages: false
+    job_url_pattern: "careers\\.akd\\.eu/o/[^/?]+$"
+  careers_url: https://careers.akd.eu/vacancies
+  active: true
+  notes: "Recruitee career site (careers.akd.eu, 21 offers on 2026-12-08, two for the Luxembourg office, the rest Netherlands / Brussels). There is no Recruitee adapter: the offer URLs come from sitemap.xml and title, city and department are picked out of the public JSON at /api/offers/ with a regex, offer pages are not opened, no posting date. www.akd.eu itself serves an incomplete TLS chain and cannot be read by plain HTTP clients."
+
+- name: Van Campen Liem
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://vancampenliem.com/vacancies/
+    index_item_split: '<article class="elementor-post '
+    index_item_regex: '^[^"]*?category-vacancies-(?P<location>luxembourg|amsterdam(?![^"]*luxembourg))[^"]*".*?<h3 class="elementor-post__title"> ?<a href="(?P<url>https://vancampenliem\.com/[^"]+)" ?> ?(?P<title>[^<]+?) ?</a>'
+    fetch_pages: false
+    job_url_pattern: "vancampenliem\\.com/[a-z0-9-]+/$"
+  careers_url: https://vancampenliem.com/vacancies/
+  active: true
+  notes: "WordPress site, no ATS; vacancies are post cards on /vacancies/ (7 on 2026-12-08) whose category class says Amsterdam or Luxembourg (one Luxembourg role today, also tagged Amsterdam: Luxembourg wins). Title and office from the card, no posting date."
+
+- name: Molitor Avocats à la Cour
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://molitorlegal.lu/careers/
+    job_url_pattern: "molitorlegal\\.lu/careers/[^/]+/$"
+    default_location: Luxembourg
+  careers_url: https://molitorlegal.lu/careers/
+  active: true
+  notes: "WordPress site, no ATS; current vacancies are linked from the careers page (3 on 2026-12-08) and each job page is read for its title. No JSON-LD and no location field (single-office Luxembourg firm, hence default_location); no posting date."
+
+- name: Kleyr Grasso
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://kleyrgrasso.com/careers/
+  active: true
+  notes: "WordPress site, no ATS; the careers page lists a handful of openings (lawyers, internships / stage judiciaire, assistants; 7 blocks on 2026-12-08 incl. spontaneous applications) as expandable blocks with an inline application form - no per-job URL, no feed, and one block can cover several roles, so there is nothing for the sitemap adapter to link to."
+
+- name: Grimaldi Alliance
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.grimaldialliance.com/
+  active: true
+  notes: "Careers page not readable: www.grimaldialliance.com (and the bare domain) present a TLS certificate that expired on 2026-05-15, so plain HTTP clients refuse the connection, and the older domain grimaldilex.com did not answer (connection timed out on every attempt on 2026-12-08). ATS not identified; offices include Milan and London."
+
+- name: Pirola Pennuto Zei & Associati
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://careers.gruppopirola.com/job-offers/
+    index_item_split: '<div id="uc_post_grid_elementor_\w+_item\d+"'
+    index_item_regex: '<div class="uc_post_title"><a class="" href="(?P<url>https://careers\.gruppopirola\.com/application/[^"]+)"[^>]*><div class="ue_p_title">(?P<title>[^<]+?)(?: - (?P<location>[A-Z][a-z]+))?</div>(?:.*?Business Unit: (?P<department>[^<]+?) ?</div>)?'
+    fetch_pages: false
+    job_url_pattern: "careers\\.gruppopirola\\.com/application/"
+  careers_url: https://careers.gruppopirola.com/job-offers/
+  active: true
+  notes: "Gruppo Pirola careers site (WordPress, careers.gruppopirola.com; applications continue on SuccessFactors, company studiopiro). All openings are cards on /job-offers/ (31 on 2026-12-08: tax, legal, audit, accounting, internal functions; Milan, Rome, Turin, Bologna, Parma ...). Title, office (the last part of the title) and business unit are read from the card; job pages are not opened, no posting date."
+
+- name: Carnelutti Law Firm
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.carnelutti.com/careers/
+  active: true
+  notes: "No job list: the careers page only has a form for unsolicited applications and an e-mail address for positions advertised elsewhere."
+
+- name: CSC
+  priority: 1
+  group: corporate
+  ats: custom
+  config:
+    kind: oracle
+    host: hczw.fa.us2.oraclecloud.com
+    site: CX_1001
+  careers_url: https://www.cscglobal.com/service/careers/
+  active: true
+  notes: "CSC (Corporation Service Company), which absorbed Intertrust Group. Oracle HCM Cloud recruiting site (hczw.fa.us2.oraclecloud.com, site CX_1001) linked from cscglobal.com/service/careers, read through its public REST API; worldwide board."
+
+- name: Waystone
+  priority: 1
+  group: corporate
+  ats: custom
+  config:
+    kind: bamboohr
+    subdomain: waystone
+  careers_url: https://www.waystone.com/careers/
+  active: true
+  notes: "BambooHR hosted careers (waystone.bamboohr.com), linked job by job from waystone.com/careers; worldwide board (Ireland, Luxembourg, UK, Cayman, US ...)."
+
+- name: CVC Capital Partners
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.cvc.com/about/working-at-cvc/
+  active: true
+  notes: "No job list on cvc.com: the Working at CVC page describes the firm and links no vacancies or ATS (cvc.com/careers/ is a 404). A Workable account for CVC Credit Partners exists (apply.workable.com/cvc-credit-partners) but is not linked from cvc.com and looks dormant."
+
+- name: Amazon
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.amazon.jobs/en/job_categories/legal
+  active: true
+  notes: "amazon.jobs is a JavaScript app over a public JSON search endpoint (amazon.jobs/en/search.json?category[]=legal&normalized_country_code[]=GBR&normalized_country_code[]=LUX&normalized_country_code[]=ITA returned 15 legal roles in London and Luxembourg on 2026-12-08, with title, city, posted date and job_path). No adapter reads it: the sitemap adapter needs HTML links or a sitemap (robots.txt names none, search.rss answers 406). Needs a small custom kind."
+
+- name: Financial Conduct Authority
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: fca
+    wd: wd3
+    site: FCA_Careers
+  careers_url: https://www.fca.org.uk/careers
+  active: true
+  notes: "Workday site FCA_Careers linked from fca.org.uk/careers (London, Edinburgh, Leeds; all job families). Early-careers programmes are described on fca.org.uk/careers/early-careers."
