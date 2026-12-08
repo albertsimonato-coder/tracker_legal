@@ -31,8 +31,10 @@ you found, and push to `main`.
    the shares down in the same proportions if wishlist rows took some of the 20). Within a tier
    take rows in the order they appear; do not cherry-pick easy ones. When a tier is empty, its
    share goes to the first tier that still has rows.
-3. A name that is already in `companies.yaml` (same employer under any spelling) counts as
-   processed with the result "already in registry" and does not use up one of the 20 slots.
+3. A name that is already in `companies.yaml` (same employer under any spelling; search the
+   `name` and the `notes` fields, since merged or renamed firms are entered under their current
+   name) counts as processed with the result "already in registry" and does not use up one of
+   the 20 slots.
 4. Exactly 20 are processed per run, whether they end up live or manual. If the queue holds
    fewer than 20, process what is there. If the queue and the wishlist are both empty, say so
    and stop without committing.
@@ -46,7 +48,10 @@ at most one request per second to the same host, 20 s timeout):
    level of job-ish links for `myworkdayjobs.com`, `greenhouse.io`, `lever.co`,
    `smartrecruiters.com`, `ashbyhq.com`, `workable.com`, `oraclecloud.com`, `successfactors`,
    `avature`, `eightfold`, `tal.net`, `taleo`, `icims`, `phenom`, `bamboohr`, `allhires`,
-   `vacancy-filler`, `peoplehr`, `teamtailor`, `recruitee`, `personio`, `wp-json`.
+   `vacancy-filler`, `peoplehr`, `teamtailor`, `recruitee`, `personio`, `wp-json`, `cvmail`,
+   `eploy`, `reach-ats`, `viglobalcloud`, `myworkdaysite.com`, `sapsf`, `candidats.io`,
+   `apply4law`. The Hint column of the backlog usually lists offices, not a URL, so expect to
+   look the portal up.
 2. Pick the adapter from the README table (`greenhouse`, `lever`, `smartrecruiters`, `ashby`,
    `workable`, `workday`, `sitemap`, or `custom` with an existing `kind`). Greenhouse, Lever,
    Ashby, SmartRecruiters and Workable boards can be probed directly by slug. For Workday the
@@ -62,39 +67,54 @@ at most one request per second to the same host, 20 s timeout):
    international firm gets one entry covering all its offices in the three cities, not one per
    city. For a single-office firm whose postings state no location, set the `sitemap` option
    `default_location`.
-4. Add the entry to `companies.yaml` in the matching section, with `name`, `priority` and
+4. Add the entry to `companies.yaml` under one new comment header at the end of the file for
+   tonight's batch (`# ---- Evening routine YYYY-MM-DD: backlog batch`), with `name`, `priority` and
    `group` from the backlog row (wishlist rows: priority 1 unless stated, group as stated or
    your best guess; `law_firm` for any law firm), `ats`, `config`, `careers_url`,
    `active: true`, and a short `notes` line saying what the portal is. If no feed can be read
    without a browser, add the entry anyway with `ats: manual` and a `notes` line stating what
    was found and why (403, JavaScript-only portal, no careers page, ...). If the employer has
-   merged, changed name or has no office in the three cities, record that in `notes` (use the
-   current name). Never delete or rewrite existing entries.
+   merged or changed name, enter it under its current name in `name`, say in `notes` which
+   backlog row it was, and write the Processed row under the backlog's name as "live as
+   <current name>"; if another backlog row is the other half of the same merger, move that
+   row to Processed as "already in registry". If the employer has no office in the three
+   cities, say so in `notes`. Never delete or rewrite existing entries.
 5. Verify: `python -m radar check`, then
    `python -m radar run --all --no-llm --only "Name One,Name Two"` for the batch (one run for
    all tonight's live entries is fine; use `-v` to debug one). A live entry must return
    postings without errors; note the posting count and how many rows survived the scope filter
-   (the run log prints both). Look at the kept rows of each new source: if they are not legal
-   roles in London, Luxembourg or Milan, the entry is wrong (fix the config; do not loosen
-   `profile.yaml`). If the adapter errors or returns zero postings for a board that visibly has
+   (the run log prints one line per source, `Name: K kept of N read`). Look at the kept rows
+   of each new source (`sqlite3 data/radar.sqlite "select title, city from openings where
+   company_name = '...'"`). Rows in the wrong city or with a broken title mean the entry is
+   wrong: fix the config. Rows that are in the right city but are not legal roles (a law
+   firm's HR, communications or finance jobs) come from the classifier, not from your entry:
+   leave them, do not edit `profile.yaml`, and list their titles in your final report so the
+   keyword lists can be tightened. If the adapter errors or returns zero postings for a board that visibly has
    jobs, fix the config or fall back to `manual`. The run updates `data/radar.sqlite`,
    `docs/index.html` and `docs/new.html`; keep those changes.
 6. Network trouble is not a verdict on a site. If a request fails with a timeout, DNS error or
    "network is unreachable", wait a minute and retry (up to three times), and re-run at the end
    any source that failed for that reason. Only mark an employer `manual` for what the site
-   itself answers.
+   itself answers. These are the site's own answers, not network trouble: one hostname that
+   has no DNS record while other hosts resolve, an expired or otherwise invalid TLS
+   certificate, a 403 or a bot-challenge page. Never switch off certificate verification
+   (`curl -k`, `verify=False`); such a site is `manual` with the reason.
 7. Adapter code: only if an ATS kind appears for two or more employers tonight and none of the
    existing adapters fits, you may add a small `kind` to `src/radar/adapters/custom.py`
    following the existing ones, with a recorded fixture in `tests/fixtures/` and a test in
    `tests/test_adapters_more.py`. Keep it under ~80 lines, run `pytest -q` and
    `ruff check src tests`. Do not touch `profile.yaml`, `render.py`, `score.py`, `classify.py`
-   or the workflow file.
+   or the workflow file. An employer that would be readable with adapter work you may not do
+   tonight (a JSON search endpoint, a paginated postback listing) is `manual`; say exactly
+   what would be needed in its `notes`. If a board kind you read tonight is the same kind that
+   keeps an existing entry on `manual`, do not rewrite that entry: name it in the inventory
+   section and in your final report.
 
 ## Record what you did
 
 1. Append a section `## Added on YYYY-MM-DD (evening routine)` to `docs/inventory.md` with the
-   same table columns as the latest section (Company, ATS, Config, Postings, In scope, Notes)
-   and a "Manual" table below it (Company, What was found, Difficulty).
+   exactly these table columns: Company, ATS, Config, Postings, In scope, Notes; and a
+   "Manual" table below it with the columns Company, What was found, Difficulty.
 2. `backlog.md`: delete each processed row from its tier table and append it to the
    "Processed" table at the bottom as `| Company | YYYY-MM-DD | live (...) or manual (...) or
    already in registry |`.

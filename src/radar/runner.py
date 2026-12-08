@@ -336,7 +336,13 @@ def run(
             company.slug, company.name, company.ats, result.run_id, len(seen)
         )
         result.sources_ok += 1
-        log.info("%s: %d postings (%s)", company.name, len(seen), company.ats)
+        log.info(
+            "%s: %d kept of %d read (%s)",
+            company.name,
+            len(seen),
+            len(postings) + len(still_skipped),
+            company.ats,
+        )
 
     # Sitemap-style sources need to know what is already stored before they fetch; read that on
     # the main thread, then fan the network work out to `workers` threads (one employer each,
@@ -406,13 +412,14 @@ def rescore(
     """Apply the current profile.yaml to the stored openings without scanning anything.
 
     Rows classified by the rules get their level and practice area again; every row gets a
-    new fit score. What is in scope is not revisited here (the next scan does that).
-    Returns the number of rows whose level or practice area changed."""
+    new fit score, and rows the scope no longer keeps (no longer a legal role, say) are
+    removed. Returns the number of rows whose level or practice area changed."""
     now = now or now_utc()
     profile = load_profile(profile_path)
     classifier = RuleClassifier(profile)
     scorer = Scorer(profile)
     store = Store(db_path)
+    scope = profile.get("scope") or {}
     changed = 0
     for o in store.all_openings():
         if o.classified_by == "rules":
@@ -426,6 +433,9 @@ def rescore(
             if (et, fn) != (o.employment_type, o.function):
                 changed += 1
                 o.employment_type, o.function = et, fn  # type: ignore[assignment]
+        if not in_scope(o, scope):
+            store.delete(o.dedup_key)
+            continue
         o.score_breakdown = scorer.score(o, now=now)
         o.fit_score = o.score_breakdown.total
         store.upsert(o)

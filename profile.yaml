@@ -112,6 +112,11 @@ keywords_penalty:
   - mid-level
   - mid level
   - supervising
+  - apprentice             # school-leaver route, not for a graduate
+  - apprenticeship
+  - apprenticeships
+  - insight evening
+  - open day
   - managing associate
   - secretary              # legal secretary / PA roles; "company secretary" also takes the hit
 
@@ -213,6 +218,10 @@ legal_rules:
     - ebilling
     - e-billing
     - receptionist*
+    - resourcing
+    - internal communications
+    - corporate communications
+    - ufficio amministrazione
   law_firm_titles:          # only for employers with `group: law_firm`: fee-earner titles
     - associate*
     - trainee*

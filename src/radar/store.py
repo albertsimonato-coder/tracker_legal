@@ -175,6 +175,9 @@ class Store:
             [d[c] for c in cols],
         )
 
+    def delete(self, dedup_key: str) -> None:
+        self.conn.execute("DELETE FROM openings WHERE dedup_key = ?", (dedup_key,))
+
     def commit(self) -> None:
         self.conn.commit()
 

@@ -293,3 +293,26 @@ def test_rescore_applies_a_profile_change_without_scanning(tmp_path, monkeypatch
     assert all(before[k][0] == "non_legal" for k in traders)
     assert all(after[k][0] != "non_legal" and after[k][1] > before[k][1] for k in traders)
     assert (tmp_path / "docs" / "index.html").exists()
+
+
+def test_rescore_removes_rows_the_scope_no_longer_keeps(tmp_path, monkeypatch, unscoped_profile):
+    import yaml
+
+    _registry(tmp_path)
+    _point_fixtures(monkeypatch, runner.FIXTURES)
+    now = datetime(2026, 10, 23, tzinfo=UTC)
+    _run(tmp_path, None, now)
+    db = tmp_path / "radar.sqlite"
+    store = Store(db)
+    assert any(o.function == "non_legal" for o in store.all_openings())
+    store.close()
+
+    profile = yaml.safe_load((tmp_path / "profile.yaml").read_text())
+    profile["scope"] = {"enabled": True, "exclude_functions": ["non_legal"]}
+    (tmp_path / "profile.yaml").write_text(yaml.safe_dump(profile, allow_unicode=True))
+    runner.rescore(
+        db_path=db, profile_path=tmp_path / "profile.yaml", docs_dir=tmp_path / "docs", now=now
+    )
+    store = Store(db)
+    assert not any(o.function == "non_legal" for o in store.all_openings())
+    store.close()

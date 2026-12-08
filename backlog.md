@@ -60,7 +60,6 @@ what it actually finds.
 | Fried Frank | law_firm | 1 |  |
 | Cadwalader, Wickersham & Taft | law_firm | 1 |  |
 | Cravath, Swaine & Moore | law_firm | 1 |  |
-| Winston & Strawn | law_firm | 1 |  |
 | K&L Gates | law_firm | 1 | London, Milan |
 | Greenberg Traurig | law_firm | 1 | London, Milan |
 | Morgan Lewis | law_firm | 1 |  |
@@ -566,3 +565,4 @@ registry" means it was there before.
 | CVC Capital Partners | 2026-12-08 | manual (no job list or ATS on cvc.com) |
 | Amazon | 2026-12-08 | manual (JSON search endpoint only, no adapter reads it) |
 | Financial Conduct Authority | 2026-12-08 | live (workday, 12 postings, 0 in scope) |
+| Winston & Strawn | 2026-12-08 | already in registry (Winston Taylor, the firm formed with Taylor Wessing's UK offices) |
