@@ -123,7 +123,8 @@ def test_levels(c):
 
 def test_pqe_ranges(c):
     assert pqe_level("corporate associate (nq-2 pqe)") == "junior"
-    assert pqe_level("banking lawyer, 2-4 pqe") == "junior"
+    assert pqe_level("banking lawyer, 1-3 pqe") == "junior"
+    assert pqe_level("banking lawyer, 2-4 pqe") == "counsel"
     assert pqe_level("funds associate 3+ pqe") == "counsel"
     assert pqe_level("legal counsel - 4 to 6 years pqe") == "counsel"
     assert pqe_level("m&a lawyer 6+ pqe") == "senior"

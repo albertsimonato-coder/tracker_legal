@@ -101,12 +101,12 @@ PQE = re.compile(
 
 
 def pqe_level(title: str) -> str | None:
-    """Level from the lower bound of a PQE range: NQ-2 junior, 3-5 counsel, 6+ senior."""
+    """Level from the lower bound of a PQE range: NQ-1 junior, 2-5 counsel, 6+ senior."""
     m = PQE.search(title.lower())
     if not m:
         return None
     low = 0 if m.group(1) else int(m.group(2))
-    return "junior" if low <= 2 else "counsel" if low <= 5 else "senior"
+    return "junior" if low <= 1 else "counsel" if low <= 5 else "senior"
 
 
 class RuleClassifier:

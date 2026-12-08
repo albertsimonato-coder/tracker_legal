@@ -395,6 +395,47 @@ def run(
     return result
 
 
+def rescore(
+    *,
+    db_path: str | Path = DEFAULT_DB,
+    profile_path: str | Path = DEFAULT_PROFILE,
+    docs_dir: str | Path = DEFAULT_DOCS,
+    render: bool = True,
+    now: datetime | None = None,
+) -> int:
+    """Apply the current profile.yaml to the stored openings without scanning anything.
+
+    Rows classified by the rules get their level and practice area again; every row gets a
+    new fit score. What is in scope is not revisited here (the next scan does that).
+    Returns the number of rows whose level or practice area changed."""
+    now = now or now_utc()
+    profile = load_profile(profile_path)
+    classifier = RuleClassifier(profile)
+    scorer = Scorer(profile)
+    store = Store(db_path)
+    changed = 0
+    for o in store.all_openings():
+        if o.classified_by == "rules":
+            et, fn = classifier.classify(
+                o.title,
+                o.department,
+                o.description_snippet,
+                o.employment_type_raw,
+                law_firm=o.group == "law_firm",
+            )
+            if (et, fn) != (o.employment_type, o.function):
+                changed += 1
+                o.employment_type, o.function = et, fn  # type: ignore[assignment]
+        o.score_breakdown = scorer.score(o, now=now)
+        o.fit_score = o.score_breakdown.total
+        store.upsert(o)
+    store.commit()
+    if render:
+        render_pages(store, profile, docs_dir)
+    store.close()
+    return changed
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="radar", description="Legal Radar Scanner")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -422,6 +463,12 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--db", default=str(DEFAULT_DB))
     r.add_argument("--profile", default=str(DEFAULT_PROFILE))
     r.add_argument("--docs", default=str(DEFAULT_DOCS))
+    s = sub.add_parser(
+        "rescore", help="apply profile.yaml to the stored openings (level, area, fit) and render"
+    )
+    s.add_argument("--db", default=str(DEFAULT_DB))
+    s.add_argument("--profile", default=str(DEFAULT_PROFILE))
+    s.add_argument("--docs", default=str(DEFAULT_DOCS))
     d = sub.add_parser("digest", help="write the morning digest (new since last run, by fit)")
     d.add_argument("--db", default=str(DEFAULT_DB))
     d.add_argument("--profile", default=str(DEFAULT_PROFILE))
@@ -462,6 +509,10 @@ def main(argv: list[str] | None = None) -> int:
         )
         for slug, err in res.errors.items():
             print(f"SOURCE ERROR {slug}: {err}", file=sys.stderr)
+        return 0
+    if args.cmd == "rescore":
+        n = rescore(db_path=args.db, profile_path=args.profile, docs_dir=args.docs)
+        print(f"re-scored; {n} openings changed level or practice area")
         return 0
     if args.cmd == "render":
         store = Store(args.db)

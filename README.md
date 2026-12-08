@@ -51,6 +51,7 @@ python -m radar run --all               # scan every active source, update DB, r
 python -m radar run --tier daily        # what the scheduler runs (priority 1; priority 2 on Mondays)
 python -m radar run --all --only "Optiver,Gunvor"   # a subset, by name or slug
 python -m radar run --all --dry-run     # fixtures instead of live sites
+python -m radar rescore                 # re-classify and re-score the stored openings after a profile.yaml change
 python -m radar render                  # re-render pages from the DB without scanning
 open docs/index.html
 ```
@@ -153,7 +154,7 @@ Classification is rule-based, with every keyword list in `profile.yaml`:
 - **Level** (`employment_type_rules`): trainee (training contract, praticante, avocat
   stagiaire), internship (vacation scheme, stage), paralegal, junior, counsel / associate,
   senior. Rule order is priority, a junior word next to a senior one is senior ("Senior Legal
-  Analyst"), and a PQE range in the title overrides: NQ-2 junior, 3-5 counsel, 6+ senior.
+  Analyst"), and a PQE range in the title overrides: NQ-1 junior, 2-5 counsel, 6+ senior.
 - **Practice area** (`function_rules`): corporate / M&A, banking & finance, funds, governance
   / company secretarial, commercial, regulatory, disputes, employment, tax, IP / tech / data,
   real estate, or general. Single words are matched on the title and the department only;
@@ -162,8 +163,11 @@ Classification is rule-based, with every keyword list in `profile.yaml`:
 The optional Claude pass refines what the rules left undecided. The fit score (0-100) is a
 weighted sum of city, level, practice area, keyword hits and recency (20/25/30/10/15 by default,
 recency halving every 14 days so fresh postings rank first); the breakdown is stored and shown
-on hover over the score. The defaults favour corporate / M&A, funds and banking & finance at
-junior-to-mid level: change `employment_types` and `functions` in `profile.yaml` to taste.
+on hover over the score. The weights are set for a recent graduate with no legal work
+experience yet: junior, trainee and paralegal roles in corporate / M&A, funds and banking &
+finance rank first, internships below them, and roles that ask for years of qualified practice
+last. Change `employment_types` and `functions` in `profile.yaml` to taste, then run
+`python -m radar rescore` to apply the change to the stored openings without a new scan.
 
 ## Saved applications checklist
 

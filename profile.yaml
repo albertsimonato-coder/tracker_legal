@@ -35,14 +35,17 @@ countries_bonus:            # small bonus if city unknown but country matches
   LU: 0.9                   # Luxembourg the country is, in practice, Luxembourg the city
   IT: 0.5
 
-employment_types:           # weight 0..1 -- tune to the level you are applying at
+# Weight 0..1 per level. Set for a recent law graduate with no legal work experience yet:
+# entry routes first (junior, trainee, paralegal), internships as a second choice, and roles
+# that need years of qualified practice (counsel / associate, senior) at the bottom.
+employment_types:
   junior: 1.0
-  trainee: 0.9
-  counsel: 0.85
-  paralegal: 0.7
+  trainee: 1.0
+  paralegal: 0.85
   internship: 0.6
-  senior: 0.4
-  other: 0.6
+  other: 0.5
+  counsel: 0.3
+  senior: 0.05
 
 functions:                  # practice area, weight 0..1 -- corporate first
   corporate_ma: 1.0
@@ -80,10 +83,14 @@ keywords_boost:
   - corporate law
   - corporate governance
   - joint venture
-  - newly qualified
-  - nq
   - junior
   - trainee
+  - graduate
+  - entry level
+  - entry-level
+  - neolaureato
+  - neolaureati
+  - no experience required
   - italian
   - italiano
   - french
@@ -100,6 +107,12 @@ keywords_penalty:
   - "10+ years"
   - "8+ years"
   - "7+ years"
+  - pqe                    # asks for years of post-qualification experience
+  - experienced
+  - mid-level
+  - mid level
+  - supervising
+  - managing associate
   - secretary              # legal secretary / PA roles; "company secretary" also takes the hit
 
 # ---------------------------------------------------------------------------
@@ -276,7 +289,7 @@ legal_rules:
 # Level. Lists are matched (case-insensitive, whole words) against the title first, then the
 # department, then multi-word phrases against the description snippet. Order of the lists =
 # priority when several match; a "junior" title that also carries a senior word is senior
-# ("Senior Legal Analyst"). A PQE range in the title overrides: NQ-2 junior, 3-5 counsel, 6+ senior.
+# ("Senior Legal Analyst"). A PQE range in the title overrides: NQ-1 junior, 2-5 counsel, 6+ senior.
 # ---------------------------------------------------------------------------
 employment_type_rules:
   trainee:

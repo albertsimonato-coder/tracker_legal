@@ -262,3 +262,34 @@ def test_render_html_includes_saved_checklist():
     }
     html = render_html(payload, mode="all")
     assert "legalradar.saved.v1" in html and 'id="nav-saved"' in html and "__DATA__" not in html
+
+
+def test_rescore_applies_a_profile_change_without_scanning(tmp_path, monkeypatch, unscoped_profile):
+    import yaml
+
+    _registry(tmp_path)
+    _point_fixtures(monkeypatch, runner.FIXTURES)
+    now = datetime(2026, 10, 23, tzinfo=UTC)
+    _run(tmp_path, None, now)
+    db = tmp_path / "radar.sqlite"
+    store = Store(db)
+    before = {o.dedup_key: (o.function, o.fit_score) for o in store.all_openings()}
+    store.close()
+    assert before
+
+    # the profile now calls traders lawyers, and prizes them
+    profile = yaml.safe_load((tmp_path / "profile.yaml").read_text())
+    profile["legal_rules"]["include"].append("trader*")
+    profile["functions"]["general"] = 1.0
+    (tmp_path / "profile.yaml").write_text(yaml.safe_dump(profile, allow_unicode=True))
+    changed = runner.rescore(
+        db_path=db, profile_path=tmp_path / "profile.yaml", docs_dir=tmp_path / "docs", now=now
+    )
+    store = Store(db)
+    after = {o.dedup_key: (o.function, o.fit_score, o.title) for o in store.all_openings()}
+    store.close()
+    traders = [k for k, v in after.items() if "trader" in v[2].lower()]
+    assert traders and changed >= len(traders)
+    assert all(before[k][0] == "non_legal" for k in traders)
+    assert all(after[k][0] != "non_legal" and after[k][1] > before[k][1] for k in traders)
+    assert (tmp_path / "docs" / "index.html").exists()
