@@ -1,0 +1,271 @@
+# Source inventory
+
+Which applicant tracking system each employer uses, and how it was verified. The banks, funds,
+trading houses and advisers below were inventoried for the finance tracker this project started
+from (their legal teams are what matters here); the posting counts are whole-board totals on
+the day of the inventory, not legal roles. Law firms and other legal employers are in the
+sections dated 2026-12-08 at the end.
+
+Live inventory taken on 2026-10-23 with plain HTTP requests (no browser). "Live" means the
+adapter was verified end to end against the real endpoint; the posting count is what the
+endpoint reported that day.
+
+## Live sources (55)
+
+| Company | ATS | Config | Postings | Notes |
+|---|---|---|---|---|
+| Bank of America | workday | `ghr` / wd1 / `Lateral-EMEA` | 74 | US lateral site is `Lateral-US` (~2000). Campus roles are on campus.bankofamerica.com, not Workday. |
+| Barclays | workday | `barclays` / wd3 / `External_Career_Site_Barclays` | 717 | |
+| BP Trading | workday | `bpinternational` / wd3 / `bpCareers` | 292 | Whole-of-BP board. |
+| Citi | workday | `citi` / wd5 / `2` | 2000 (capped) | Workday stops counting at 2000; add `applied_facets` by country if this becomes a problem. |
+| Deutsche Bank | workday | `db` / wd3 / `DBWebsite` | 1145 | |
+| Euronext | workday | `hrhub` / wd3 / `Euronext_Career_Page` | 150 | Shared tenant. |
+| Flow Traders | greenhouse | board `flowtraders` | 47 | Fixture source for the tests. |
+| Gunvor | workday | `gunvor` / wd3 / `Gunvor_Careers` | 35 | Rebranding to Centalion. Fixture source for the tests. |
+| IMC | greenhouse | board `imc` | 168 | |
+| Jane Street | greenhouse | board `janestreet` | 220 | |
+| Julius Baer | workday | `juliusbaer` / wd3 / `External` | 179 | |
+| Lombard Odier | workday | `lombardodier` / wd3 / `Lombard_Odier_Careers` | 65 | |
+| LSEG | workday | `lseg` / wd3 / `Careers` | 670 | |
+| Man Group | greenhouse | board `mangroup` | 61 | |
+| Moelis | workday | `moelis` / wd1 / `Experienced-Hires` | 36 | Campus hiring is on moelis-careers.tal.net. |
+| Optiver | greenhouse | board `optiverus` | 169 | The `optiver` board exists but is empty. |
+| PJT Partners | workday | `pjtpartners` / wd1 / `Careers` | 55 | |
+| Point72 | greenhouse | board `point72` | 212 | |
+| Shell Trading | workday | `shell` / wd3 / `ShellCareers` | 139 | |
+| TP ICAP | workday | `tp` / wd107 / `TP-ICAP` | 110 | |
+| Trafigura | workday | `trafigura` / wd3 / `TrafiguraCareerSite` | 71 | |
+| Vitol | smartrecruiters | company `Vitol` | 35 | |
+| Mediobanca | custom (`intervieweb`) | feed discovered from mediobanca.com/it/lavora-con-noi/posizioni-aperte.html | 23 | In-recruiting (Intervieweb) JSON feed; Milan, Madrid, Paris, London roles. |
+| Intesa Sanpaolo | sitemap (RSS) | jobs.intesasanpaolo.com/sitemap.xml (an RSS feed) | 322 | SuccessFactors; title, link and location straight from the feed, no page fetches. |
+| UniCredit | sitemap (paginated index) | careers.unicredit.eu/en_GB/jobsuche/SearchJobs/?jobOffset=N | ~560 | BeeSite portal; 15 per page, JSON-LD on job pages, backfilled 150 per run. |
+| Banca Sella | workday | `sellagroup` / wd3 / `ID01` | 38 | Found via join.sellagroup.eu. |
+| Macquarie Group | sitemap (listing only) | recruitment.macquarie.com/en_US/careers/SearchJobs | ~580 | Avature; title, office, date, category read from the listing pages (`fetch_pages: false`), job pages never opened. |
+| Pemberton Asset Management | ashby | board `pemberton` | 3 | |
+| Fasanara Capital | workable | account `fasanara` | 8 | |
+| MUFG | workday | `mufgub` / wd3 / `MUFG-Careers` + `Country` facet | 68 | Global board ~680. |
+| TD Securities | workday | `td` / wd3 / `TD_Bank_Careers` + `jobFamilyGroup` (TD Securities) + country facet | 10 | Whole-of-TD board ~1800. |
+| Standard Chartered | sitemap | jobs.standardchartered.com/sitemap.xml, city-prefixed URLs only | ~40 of 1200 | SuccessFactors; JSON-LD on job pages. |
+| Wells Fargo | sitemap (job XML feed) | wellsfargojobs.com/en/jobs/xml/ | ~1600 (11 in scope) | One 15 MB request per run. |
+| Onyx Capital Group | workable | account `onyx-capital-group` | 7 | Graduate Trader / Graduate Quant Analyst roles. |
+| Trading 212 | ashby | board `trading212` | 53 | Mostly Sofia; London roles classified by rules. |
+| Glencore | custom (`glencore`) | JSON API behind glencore.com/en/careers/jobs | 353 | Workday feed re-published by Glencore's own site. |
+| Nomura | sitemap | careers.nomura.com/sitemap.xml, 507 job pages | 507 | SuccessFactors; no JSON-LD, title/location from page metadata. Campus on nomuracampus.tal.net stays manual. |
+| Société Générale | sitemap | careers.societegenerale.com/sitemap.xml | ~660 | JSON-LD on every job page, includes 2027 programmes. |
+| Marex | sitemap (index page) | marex.com/careers/career-opportunities | 85 | Server-rendered listing; title/location from meta description. |
+| Cargill | sitemap | careers.cargill.com/sitemap.xml | ~1300 | JSON-LD; worldwide, backfilled 150 pages per run. |
+| Eurex / Deutsche Börse | sitemap | careers.deutsche-boerse.com/sitemap.xml | 181 | JSON-LD; covers Clearstream. |
+| Jump Trading | greenhouse | board `jumptrading` | 95 | Added 2026-10-23. |
+| Qube Research & Technologies | greenhouse | board `quberesearchandtechnologies` | 194 | Added 2026-10-23. London/Paris heavy, 2027 graduate roles. |
+| Squarepoint Capital | greenhouse | board `squarepointcapital` | 92 | Added 2026-10-23. |
+| DRW | greenhouse | board `drweng` | 163 | Added 2026-10-23. |
+| Tower Research Capital | greenhouse | board `towerresearchcapital` | 101 | Added 2026-10-23. |
+| Virtu Financial | greenhouse | board `virtu` | 48 | Added 2026-10-23. |
+| Akuna Capital | greenhouse | board `akunacapital` | 39 | Added 2026-10-23. |
+| Mako | greenhouse | board `mako` | 4 | Added 2026-10-23. |
+| GSA Capital | greenhouse | board `gsacapital` | 13 | Added 2026-10-23. |
+| Schonfeld | greenhouse | board `schonfeld` | 68 | Added 2026-10-23. |
+| AQR | greenhouse | board `aqr` | 57 | Added 2026-10-23. |
+| TransMarket Group | greenhouse | board `transmarketgroup` | 18 | Added 2026-10-23. |
+| Keyrock | ashby | board `keyrock` | 8 | Added 2026-10-23. |
+| Quadrature Capital | greenhouse | board `quadraturecapital` | 3 | Added 2026-10-23. |
+
+## Identified, adapter not built yet (set `active: false`)
+
+| Company | ATS | Plan |
+|---|---|---|
+| EY | SAP SuccessFactors (careers.ey.com) | 9,000+ job pages worldwide without JSON-LD; needs a title/URL filter before it is worth crawling. |
+| Pictet | Old-style SuccessFactors portal (career012.successfactors.eu, company `banquepict`), JavaScript only | Needs browser |
+| ExxonMobil | SAP SuccessFactors (jobs.exxonmobil.com) | Sitemap empty. |
+
+## Manual (blocked, bespoke, or portal not identified)
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| UBS | jobs.ubs.com and ubs.com/careers return 403 to non-browser clients | Needs browser |
+| Jefferies | Both experienced and campus hiring run on jefferies.tal.net (the Workday tenant is not used publicly) | Medium: tal.net board scrape |
+| HSBC | mycareer.hsbc.com (Avature); per-locale sitemaps exist but list no job pages | Hard |
+| Goldman Sachs | higher.gs.com, bespoke JS portal | Hard |
+| JPMorgan | Oracle Recruiting Cloud (jpmc.fa.oraclecloud.com) | Medium: Oracle has a JSON API, could be a later adapter |
+| Morgan Stanley | Eightfold | Medium: Eightfold has a JSON API |
+| Millennium | Eightfold (mlp.eightfold.ai) | Medium |
+| BNP Paribas, BGL BNP Paribas | group.bnpparibas returns 403; BGL careers URLs 404 | Needs browser |
+| Natixis CIB | recrutement.natixis.com is a JavaScript app with no feed or sitemap | Needs browser |
+| Crédit Agricole CIB | Talentsoft/Cegid (jobs.ca-cib.com) | Medium: try sitemap |
+| Banca Monte dei Paschi di Siena | Taleo career section (lavoraconnoi.mps.it); the list is loaded by Taleo's internal joblist.ajax POST, ~20 openings | Medium: replicate the AJAX call |
+| EIB, EIF | PeopleSoft eRecruitment | Hard |
+| Banque de Luxembourg | Portal not identified | Unknown |
+| Peel Hunt, Citadel, Citadel Securities, StoneX | 403 to non-browser clients (Citadel's job pages are also blocked; their sitemap only lists articles) | Needs browser |
+| Bregal Milestone | No careers page on the site | n/a |
+| ADM, Centerview, Rothschild & Co | JS-rendered careers pages, ATS not visible in the source; sitemaps hold no job pages | Unknown |
+| Dare, Vela Trading, Mercuria | Connection/TLS errors from this client | Retry from GitHub runner |
+| Louis Dreyfus | `ldc.wd3.myworkdayjobs.com` answers 401 on guessed sites | Medium |
+| Evercore | `evercore.wd1.myworkdayjobs.com` answers 401; campus on tal.net | Medium |
+| Houlihan Lokey | `hl.wd1` / `External` answers but lists one role; main site unknown | Medium |
+| Lazard | Oracle Recruiting Cloud (professionals) + lazard-careers.tal.net (campus) | Medium |
+| Perella Weinberg | tal.net job board | Medium |
+| ICE | iCIMS/Jibe front end (careers.ice.com); sitemap.xml answers AccessDenied | Medium |
+| TotalEnergies Trading | Avature | Hard |
+
+## How the inventory was done
+
+1. Guessed Greenhouse boards straight against `boards-api.greenhouse.io`.
+2. Fetched each careers page (and one level of job-ish links) and grepped the source for
+   `myworkdayjobs.com`, `greenhouse.io`, `lever.co`, `smartrecruiters.com`, `ashbyhq.com`,
+   `oraclecloud.com`, `successfactors`, `avature`, `eightfold`, `tal.net`, `taleo`, `workable`.
+3. For every Workday hit, called the CXS `jobs` endpoint to confirm it answers 200 with a
+   `jobPostings` array. Workday returns 422 for a wrong site name and 406 for the bare tenant
+   root, so a site name must come from the employer's own page.
+
+## Added on 2026-10-23 (second phase)
+
+- Adapters: Lever, SmartRecruiters, Ashby, Workable, sitemap + JSON-LD (with HTML index pages
+  and a metadata fallback), and a `custom` adapter for Glencore's JSON API.
+- Lever: none of the seed or extra finance employers probed use Lever; the test fixture is a
+  generic public board (Palantir) so the adapter stays covered.
+- The extra employers were found by probing public Greenhouse/Ashby boards for market makers,
+  prop shops and quant funds with London or European desks. Remove any you do not want from
+  `companies.yaml`.
+
+## Added on 2026-10-23 (Italian banks)
+
+Mediobanca, Intesa Sanpaolo, UniCredit and Banca Sella are live (see table). Monte dei Paschi
+stays manual (Taleo). New adapter features for them: RSS feeds (`rss_url`), offset-paginated
+listing pages (`index_url_pattern`), and the `intervieweb` custom kind.
+
+## Added on 2026-10-25 (wishlist batch)
+
+Live check with plain HTTP requests; "in scope" = rows kept after the profile scope filter on
+the day of adding (GB/IT/LU/CH/FR/IE, no experienced, no summer internships).
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| PIMCO | workday | `pimco` / wd1 / `pimco-careers` | 182 | 7 | |
+| Blackstone | workday | `blackstone` / wd1 / `Blackstone_Careers` | 147 | 5 | Experienced hires. |
+| Blackstone Campus | workday | `blackstone` / wd1 / `Blackstone_Campus_Careers` | 26 | 2 | Internships / analyst programmes. |
+| BlackRock | workday | `blackrock` / wd1 / `BlackRock_Professional` | 291 | 10 | Campus hiring is on careers.blackrock.com (Radancy), not on this board. |
+| Apollo | workday | `athene` / wd5 / `apollo_careers` | 54 | 9 | Shared Athene tenant. |
+| The Carlyle Group | workday | `carlyle` / wd1 / `Carlyle` | 72 | 5 | |
+| Ardian | workday | `ardian` / wd103 / `ardiancareers` | 67 | 5 | Many stages (summer-type internships) dropped by scope. |
+| Castleton Commodities International | workday | `osv-cci` / wd1 / `ccicareers`, `cxs_tenant: osv_cci` | 12 | 3 | The API path uses an underscore while the host uses a hyphen. |
+| ICE | custom `jibe` | host careers.ice.com | 341 | 9 | iCIMS Jibe: `/api/jobs` only answers after the `/jobs` page set the session cookie. |
+| Susquehanna (SIG) | custom `jibe` | host careers.sig.com | 286 | 54 | Dublin office. |
+| RBC | custom `phenom` | jobs.rbc.com, en_ca/ca, country filter | 26 | 8 | Phenom `/widgets` refineSearch API, countries filtered server-side. |
+| Brevan Howard | custom `phenom` | careers.brevanhoward.com, en_gb/gb | 27 | 1 | |
+| Mizuho EMEA | sitemap | careers.mizuhoemea.com/sitemap.xml | 32 | 6 | SuccessFactors. Mizuho Americas is Workday `mizuho` / wd1 / `MizuhoAmericas` (119), out of geography. |
+| ExxonMobil | sitemap (rss_url) | jobs.exxonmobil.com/sitemap.xml | 508 | 27 | The file is a Google-Jobs RSS feed (6 MB); priority 2. |
+| Capgemini | custom `capgemini` | wp-json/llm/v1/jobs, 8 country codes | ~600 | 0 | Almost everything is IT and dropped by scope; priority 2. |
+| Chevron | manual | careers.chevron.com (Eightfold) | | | Eightfold JSON API answers 404 for this tenant. |
+| Capula | manual | careers.capula.com (Hireserve) | | | AWS WAF browser challenge. |
+
+## Added on 2026-10-26 (wishlist batch: banks, boutiques, valuation firms, fund administrators)
+
+Inventory with plain HTTP requests (no browser available that day). "Postings" is what the
+source returned; "In scope" is what survived the country / function / employment-type filter.
+Three new custom kinds were added for this batch: `bamboohr`, `oracle` (Oracle HCM Cloud
+recruiting sites) and `wordpress` (jobs published as a WordPress post type over the REST API).
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Lloyds Banking Group | workday | `lbg` / wd3 / `LBG_Careers` | 70 | 18 | Experienced hires only; campus programmes are elsewhere. |
+| Santander CIB | workday | `santander` / wd3 / `SantanderCareers` | 1078 | 487 | Group-wide board (retail, all countries); 6 London rows. |
+| BBVA | workday | `bbva` / wd3 / `BBVA` | 618 | 396 | Mostly Mexico and Spain; unknown-country rows are kept by the scope rule. |
+| ING | sitemap | careers.ing.com/sitemap.xml, target-city `/en/job/<city>/` URLs | ~700 (9 in target cities) | 9 | Radancy; JSON-LD with datePosted. |
+| Nordea | sitemap | careers.nordea.com/sitemap.xml, target cities + the four Nordic head offices | 159 (38 opened) | 0 | SuccessFactors; no London role today. The head-office cities keep the pattern matching something, otherwise the adapter reports an error. |
+| Koch Minerals & Trading | sitemap (listing only) | koch.avature.net SearchJobs/Minerals, `fetch_pages: false` | 8 | 0 | Wishlist name "Koch Supply & Trading". London roles today are trade support, middle office and IT, all dropped by the function filter. |
+| LionTree | greenhouse | board `liontree` | 3 | 0 | US roles only today. |
+| Guggenheim Securities | workday | `guggenheim` / wd1 / `Guggenheim_Partners` | 5 | 1 | US board; Guggenheim Investments is `guggenheiminvestment` / wd5 / `External` (24). |
+| Panmure Liberum | custom `bamboohr` | subdomain `panmure` | 3 | 2 | Incl. the entry-level expression of interest. No posting date. |
+| Kroll | sitemap | careers.kroll.com/en/sitemap.xml, target-city `/en/job/<city>/` URLs | 350 (34 in target cities) | 8 | Valuation / portfolio-valuation analyst roles in London, Milan, Paris, Luxembourg. JSON-LD without datePosted (backfilled over the next runs). |
+| BDO | sitemap | careers.bdo.co.uk/sitemap.xml, London URLs only | 199 (91 London) | 4 so far | Radancy; 60 pages per run, the rest follows tomorrow. |
+| Forvis Mazars | workday | `forvismazarsuk` / wd107 / `FM_1`, locale en-GB | 188 | 43 | UK board; treasury advisory, valuations, deals. |
+| S&P Global | workday | `spgi` / wd5 / `SPGI_Careers` | 321 | 33 | Wishlist name "S&P Global Portfolio Valuations"; whole group. |
+| Lincoln International | greenhouse | board `lincolninternational` | 5 | 5 | M&A analyst/associate roles; apply links go to lincolninternational.com/greenhouse/. |
+| Aztec Group | workday | `aztecgroup` / wd103 / `External` | 28 | 10 | |
+| Langham Hall | sitemap (listing only) | langhamhall.com/apply/current-vacancies, `fetch_pages: false` | 7 | 0 | Hong Kong, Singapore, New York today. No posting date. |
+| Alter Domus | sitemap | careers.alterdomus.com/sitemap.xml, target-city URLs | 221 (37 in target cities) | 7 | Radancy; JSON-LD. |
+| IQ-EQ | custom `wordpress` | iqeq.com/careers/wp-json/wp/v2, type `vacancy`, taxonomies `vacancy_location` / `department` | 110 | 4 | Location is country-level (United Kingdom, Luxembourg...), so the city stays empty. |
+| Apex Group | workday | `theapexgroup` / wd3 / `apexgroupcareers` | 1085 | 11 | |
+| Citco | custom `oracle` | host fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com, site `CX_1` | 536 | 20 | Dublin and London fund-services roles; some requisitions have no location. |
+| Ocorian | sitemap | ocorian.com/sitemap.xml, `/job/` URLs | 53 | 2 | Drupal; JSON-LD. |
+| JTC | custom `wordpress` | jtcgroup.com/wp-json/wp/v2, type `job`, taxonomies `location` / `job_department` | 56 | 9 | Office names like "Jersey - St Helier" are not target cities; applications go to a Cornerstone portal. |
+
+Manual (no feed reachable without a browser):
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| ENEL | Avature portal; the SearchJobs page is an empty client-rendered shell, no sitemap, no feed. | Needs a browser or the Avature XHR endpoint. |
+| NatWest Markets | jobs.natwestgroup.com answers 403 to every non-browser request. | Bot protection. |
+| Rabobank | rabobank.jobs answered 403 "Tijdelijk niet beschikbaar" all day. | Retry the inventory. |
+| Alvarez & Marsal | alvarezandmarsal.com answers 403; no Workday/iCIMS tenant found by guessing. | Needs a browser to see the job-search XHR. |
+| Grant Thornton (UK) | Job pages carry JSON-LD but are not in the sitemap; the job search is a JavaScript app with no visible API. | Needs a browser. |
+| RSM UK | AEM site, job search rendered client-side. | Needs a browser. |
+| Crowe UK | crowe.com answers 403. | Bot protection. |
+| Valuation Research Corporation | ADP Workforce Now portal. | JavaScript only; tiny London office. |
+| Robey Warshaw, Zaoui & Co, Ondra Partners | No careers page or job feed (Robey Warshaw and Ondra sites did not answer). | Headhunter-driven hiring. |
+
+## Added on 2026-12-08: law firms and legal employers
+
+Inventoried with plain HTTP requests on 2026-12-08. "Postings" is everything the source listed
+that day (all offices, all job families); "Kept" is what passed the legal / three-city filter
+on the verification run, before later tuning of the filter.
+
+### London-centred international firms
+
+| Firm | ATS | Config | Postings | Kept | Notes |
+|---|---|---|---|---|---|
+| Clifford Chance | sitemap | jobs.cliffordchance.com/vacanciessitemap.xml, `/job/` URLs | 182 | 25 | Attrax site, JSON-LD on job pages. UK trainee / vacation-scheme applications are on a separate portal, not covered. |
+| Linklaters | workday | `linklaters` / wd3 / `Linklaters` | 196 | 23 | One site for lawyers and business teams. UK training contracts are on apply.candidats.io, not covered. |
+| A&O Shearman | sitemap | careers.aoshearman.com/sitemap.xml, `/en/job/` URLs | 243 | 38 | Radancy TalentBrew, JSON-LD; early careers included. |
+| Freshfields | workday | `freshfields` / wd3 / `FBD_101` | 181 | 28 | UK trainee programme is on freshfields.app.candidats.io, not covered. |
+| Herbert Smith Freehills Kramer | custom `phenom` | host careers.hsfkramer.com, `en_global` / `global` | 110 | 7 | Includes the Graduates category. |
+| Hogan Lovells | workday | `hoganlovells` / wd3 / `Search` | 234 | 37 | Now Hogan Lovells Cadwalader (hlc.com). UK graduate recruitment is on a separate site. |
+| Norton Rose Fulbright | workday | `nrf` / wd3 / `External` | 110 | 7 | |
+| Baker McKenzie | sitemap (listing only) | Avature, careers.bakermckenzie.com, 6 per page, `fetch_pages: false` | 192 | 20 | Title, city and function from the listing. |
+| CMS (UK) | workday | `cmno` / wd3 / `CMS_Career_Site` | 56 | 13 | UK LLP only; CMS Italy and Luxembourg recruit separately. |
+| Simmons & Simmons | workday | `simmonssimmons` / wd3 / `SimmonsSimmonsExternal` | 75 | 37 | Many rows are Simmons Adaptive interim lawyers. |
+| Macfarlanes | sitemap | macfarlanes.com/sitemap.xml, `/join-us/vacancies/` pages | 13 | 6 | No location on the page: `default_location: London`. Trainee recruitment is separate. |
+| Dentons | sitemap | careers.dentons.com/sitemap.xml, `/job/` URLs | 113 | 11 | SuccessFactors. A Workable board (`dentons-europe`) lists the same Italian roles; left out to avoid duplicates. |
+
+Manual (no feed reachable with plain HTTP):
+
+| Firm | What was found |
+|---|---|
+| Slaughter and May | engage\|ats (Havas People) portal; job links are button data attributes, paging is JavaScript, no sitemap. |
+| Ashurst | Now Ashurst Perkins Coie. Non-US vacancies are on cvMail; the linked Workday site lists US offices only. |
+| DLA Piper | Bespoke site over SuccessFactors; pages after the first load through a JSON POST, no sitemap, no JSON-LD. |
+| White & Case | whitecase.com answers 403 to non-browser clients; portal not identified. |
+| Latham & Watkins | iCIMS classic portals, one per region (not Jibe). |
+| Travers Smith | cvMail. |
+| Kirkland & Ellis | UK vacancies on cvMail; graduates on ukgraduate.kirkland.com. |
+| Skadden | JavaScript list linking straight to Flo Recruit / AllHires forms. |
+
+### Luxembourg and Milan firms, corporate services
+
+| Employer | ATS | Config | Postings | Kept | Notes |
+|---|---|---|---|---|---|
+| Arendt & Medernach | sitemap | Workday siteMap.xml (`arendt` / wd3 / `Jobopportunities`) + JSON-LD | 64 | 26 | Law firm plus Arendt Investor Services. |
+| Elvinger Hoss Prussen | sitemap (listing only) | elvingerhoss.lu/join-us/opportunities | 9 | 5 | Title, category and office from the listing. No posting date. |
+| Loyens & Loeff | custom `wordpress` | loyensloeffcareers.com, type `vacancy-lux` | 9 | 9 | Luxembourg post type only. |
+| Bonn Steichen & Partners (BSP) | sitemap (listing only) | bsp.lu/lu/careers | 4 | 3 | Single office. No posting date. |
+| Ogier | sitemap | careers.ogier.com/sitemap.xml (Pinpoint, JSON-LD) | 38 | 2 | Mostly Cayman / Jersey / Guernsey / BVI / Hong Kong. Luxembourg rows have the country but no city. |
+| Stibbe | sitemap (listing only) | stibbe.com/careers/luxembourg/vacancies | 1 | 0 | Luxembourg vacancies only. |
+| Legance | sitemap (listing only) | legance.com/join-our-team (3 pages) | 9 | 7 | Office from the card. No posting date. |
+| PedersoliGattai | sitemap (listing only) | pglex.it/lavora-con-noi | 7 | 7 | The office is only on the detail page: unknown location on every row. |
+| Gatti Pavesi Bianchi Ludovici | sitemap (`rss_url`) | gpblex.it/en/job/feed/ | 2 | 2 | No office in the feed: unknown location. |
+| ADVANT Nctm | sitemap (listing only) | advant-nctm.com/lavora-con-noi/posizioni-aperte | 7 | 6 | Unknown location on every row; no posting date. |
+| Vistra | sitemap (`rss_url`) | careers.vistra.com RSS with a Luxembourg / London / Milan keyword filter | 9 | 0 | Feed capped at about 20 items. |
+| TMF Group | sitemap | Avature keyword pages for the three cities + job pages, `location_regex` | 12 | 2 | |
+
+Manual:
+
+| Firm | What was found |
+|---|---|
+| NautaDutilh | Job list comes from an XHR endpoint that needs an `X-Requested-With` header; the sitemap is a stale copy. |
+| Maples Group | Symphony Talent portal behind a Cloudflare challenge (403). |
+| BonelliErede | Legacy portal with standing application channels only, no per-job pages. |
+| Chiomenti | SuccessFactors legacy portal; its XML feed has no links or locations. |
+| Gianni & Origoni | No job list; the recruiting page only gives e-mail addresses. |
+
+Already in the registry from the finance tracker and relevant here: Alter Domus, IQ-EQ, Apex
+Group, Aztec Group, Citco, Ocorian, JTC, European Investment Bank (manual).

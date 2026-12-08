@@ -1,0 +1,1911 @@
+# Legal Radar employer registry.
+# priority: 1 = scanned daily, 2 = scanned on Mondays (or always with --all)
+# group:    law_firm | bank | boutique | asset_manager | commodities | exchange | prop_trading | advisory | corporate
+#           (law_firm also tells the classifier that "Associate" / "Trainee" there is a legal role)
+# ats:      greenhouse | lever | smartrecruiters | ashby | workday | workable | sitemap | custom | manual
+# active:   false = known ATS but adapter not built yet, or site blocked. See docs/inventory.md.
+
+# ---- Banks -----------------------------------------------------------------
+- name: UBS
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://www.ubs.com/global/en/careers.html
+  active: true
+  notes: jobs.ubs.com returns 403 to non-browser clients; bespoke portal. Needs browser or sitemap work.
+
+- name: Nomura
+  priority: 1
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.nomura.com/sitemap.xml
+    job_url_pattern: "careers\\.nomura\\.com/Nomura/job/"
+    max_new_pages: 120
+  careers_url: https://careers.nomura.com/
+  active: true
+  notes: SuccessFactors site (no JSON-LD, title/location from page metadata). Campus programmes are on nomuracampus.tal.net.
+
+- name: Mediobanca
+  priority: 1
+  group: bank
+  ats: custom
+  config:
+    kind: intervieweb
+    page_url: https://www.mediobanca.com/it/lavora-con-noi/posizioni-aperte.html
+  careers_url: https://www.mediobanca.com/it/lavora-con-noi/posizioni-aperte.html
+  active: true
+  notes: In-recruiting (Intervieweb) feed embedded in the Italian careers page.
+
+- name: Crédit Agricole CIB
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://jobs.ca-cib.com/
+  active: true
+  notes: Talentsoft (Cegid) portal; candidate for the sitemap adapter.
+
+- name: Intesa Sanpaolo
+  priority: 1
+  group: bank
+  ats: sitemap
+  config:
+    rss_url: https://jobs.intesasanpaolo.com/sitemap.xml
+    job_url_pattern: "jobs\\.intesasanpaolo\\.com/job/"
+  careers_url: https://jobs.intesasanpaolo.com/
+  active: true
+  notes: SuccessFactors; its sitemap.xml is actually an RSS feed of all openings (title, link, location), read directly.
+
+- name: UniCredit
+  priority: 1
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_url_pattern: "https://careers.unicredit.eu/en_GB/jobsuche/SearchJobs/?jobRecordsPerPage=15&jobOffset={offset}"
+    index_step: 15
+    index_max_pages: 45
+    job_url_pattern: "careers\\.unicredit\\.eu/en_GB/jobsuche/JobDetail/"
+    index_item_regex: 'href="(?P<url>https://careers\.unicredit\.eu/en_GB/jobsuche/JobDetail/[^"]+)">[^<]*</a>.*?job-info-icon_world"> ?(?P<location>[^<]*?) ?</span>(?:.*?job-info-icon_function"> ?(?P<department>[^<]*?) ?</span>)?(?:.*?job-info-icon_work"> ?(?P<employment_type>[^<]*?) ?</span>)?'
+    index_item_split: '<h3 class=\"article__header__text__title'
+    max_new_pages: 150
+  careers_url: https://careers.unicredit.eu/en_GB/jobsuche
+  active: true
+  notes: Avature portal; paginated listing walked by offset, JSON-LD on job pages (no location there, so country/function come from the listing). ~560 openings group-wide, backfilled 150 per run.
+
+- name: Banca Monte dei Paschi di Siena
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://lavoraconnoi.mps.it/careersection/ex/joblist.ftl?lang=it
+  active: true
+  notes: Taleo career section; the list loads through Taleo's internal joblist.ajax POST.
+
+- name: Banca Sella
+  priority: 2
+  group: bank
+  ats: workday
+  config:
+    tenant: sellagroup
+    wd: wd3
+    site: ID01
+  careers_url: https://join.sellagroup.eu/
+  active: true
+
+- name: Bank of America
+  priority: 1
+  group: bank
+  ats: workday
+  config:
+    tenant: ghr
+    wd: wd1
+    site: Lateral-EMEA
+  careers_url: https://careers.bankofamerica.com/en-us/job-search
+  active: true
+  notes: EMEA lateral site (~75). US site is Lateral-US (~2000). Campus roles live on campus.bankofamerica.com (not Workday).
+
+- name: Jefferies
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://www.jefferies.com/careers/
+  active: true
+  notes: Experienced on jefferies.wd1.myworkdayjobs.com (site unknown, 422 on guesses); campus via jefferies.tal.net.
+
+- name: HSBC
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://mycareer.hsbc.com/en_GB/external
+  active: true
+  notes: Bespoke portal (mycareer.hsbc.com), JS-rendered.
+
+- name: Goldman Sachs
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://higher.gs.com/roles
+  active: true
+  notes: Bespoke portal (higher.gs.com), JS-rendered.
+
+- name: JPMorgan
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://careers.jpmorgan.com/global/en/home
+  active: true
+  notes: Oracle Recruiting Cloud (jpmc.fa.oraclecloud.com). Candidate for an Oracle adapter later.
+
+- name: Morgan Stanley
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://morganstanley.eightfold.ai/careers
+  active: true
+  notes: Eightfold.
+
+- name: Citi
+  priority: 1
+  group: bank
+  ats: workday
+  config:
+    tenant: citi
+    wd: wd5
+    site: "2"
+    applied_facets:
+      Country_and_Jurisdiction: [29247e57dbaf46fb855b224e03170bc7, 8cd04a563fd94da7b06857a79faaf815, 328b82f597514643a7683a78fc67c3f1, 187134fccb084a0ea9b4b95f23890dbe, 54c5b6971ffb4bf0b116fe7651ec789a, 04a05835925f45b3a59406a2a6b72c8a]   # GB, IT, LU, CH, FR, IE
+  careers_url: https://jobs.citi.com/
+  active: true
+  notes: Country facet keeps it to the target countries (~220 instead of 2000+).
+
+- name: Barclays
+  priority: 1
+  group: bank
+  ats: workday
+  config:
+    tenant: barclays
+    wd: wd3
+    site: External_Career_Site_Barclays
+  careers_url: https://search.jobs.barclays/
+  active: true
+
+- name: Deutsche Bank
+  priority: 1
+  group: bank
+  ats: workday
+  config:
+    tenant: db
+    wd: wd3
+    site: DBWebsite
+    applied_facets:
+      Country: [29247e57dbaf46fb855b224e03170bc7, 8cd04a563fd94da7b06857a79faaf815, 328b82f597514643a7683a78fc67c3f1, 187134fccb084a0ea9b4b95f23890dbe, 54c5b6971ffb4bf0b116fe7651ec789a, 04a05835925f45b3a59406a2a6b72c8a]   # GB, IT, LU, CH, FR, IE
+  careers_url: https://careers.db.com/
+  active: true
+
+- name: BNP Paribas
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://group.bnpparibas/en/careers
+  active: true
+  notes: group.bnpparibas returns 403 to non-browser clients.
+
+- name: Société Générale
+  priority: 1
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.societegenerale.com/sitemap.xml
+    job_url_pattern: "careers\\.societegenerale\\.com/en/job-offers/"
+    max_new_pages: 150
+    title_strip: " - (?:(?! - ).)+ - (?:(?! - ).)+$"
+  careers_url: https://careers.societegenerale.com/en
+  active: true
+  notes: Bespoke site with schema.org JobPosting on every job page; Taleo only for the application form. Titles end with " - <job family> - <city, country>", stripped so that the "Legal / Tax / Insurance" family label does not make every compliance or tax job look legal.
+
+- name: Natixis
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://recrutement.natixis.com/en/
+  active: true
+  notes: Natixis CIB (wishlist 2026-10-24). recrutement.natixis.com is a JavaScript app with no public feed or sitemap; needs a browser.
+
+- name: European Investment Bank
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.eib.org/en/about/careers/index.htm
+  active: true
+  notes: PeopleSoft eRecruitment (erecruitment.eib.org).
+
+- name: European Investment Fund
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.eif.org/work-with-us/careers
+  active: true
+  notes: Shares the EIB PeopleSoft portal.
+
+- name: Banque de Luxembourg
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.banquedeluxembourg.com/en/bank/bl/careers
+  active: true
+  notes: Portal not identified.
+
+- name: BGL BNP Paribas
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.bgl.lu/en/careers
+  active: true
+  notes: Careers URLs 404; part of BNP Paribas group recruitment.
+
+# ---- Brokers / boutiques ---------------------------------------------------
+- name: Peel Hunt
+  priority: 1
+  group: boutique
+  ats: manual
+  careers_url: https://www.peelhunt.com/careers/
+  active: true
+  notes: 403 to non-browser clients.
+
+- name: Trading 212
+  priority: 1
+  group: corporate
+  ats: ashby
+  config:
+    board: trading212
+  careers_url: https://jobs.ashbyhq.com/trading212
+  active: true
+
+- name: Marex
+  priority: 1
+  group: commodities
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.marex.com/careers/career-opportunities
+    job_url_pattern: "marex\\.com/careers/career-opportunities/[a-z0-9]+-"
+    title_strip: " - Marex Careers$"
+    location_regex: "\\bin ([^.]+?)\\. "
+  careers_url: https://www.marex.com/careers/career-opportunities
+  active: true
+  notes: Server-rendered listing page; job pages have no JSON-LD so title/location come from page metadata.
+
+- name: StoneX
+  priority: 2
+  group: commodities
+  ats: manual
+  careers_url: https://www.stonex.com/en/careers/
+  active: true
+  notes: 403 to non-browser clients; stonex.wd1 guesses failed.
+
+- name: TP ICAP
+  priority: 2
+  group: exchange
+  ats: workday
+  config:
+    tenant: tp
+    wd: wd107
+    site: TP-ICAP
+  careers_url: https://tpicap.com/tpicap/careers/opportunities
+  active: true
+
+# ---- Commodities -----------------------------------------------------------
+- name: Dare
+  priority: 1
+  group: commodities
+  ats: manual
+  careers_url: https://dare.com/
+  active: true
+  notes: Site drops non-browser connections.
+
+- name: Onyx Capital Group
+  priority: 1
+  group: commodities
+  ats: workable
+  config:
+    account: onyx-capital-group
+  careers_url: https://apply.workable.com/onyx-capital-group/
+  active: true
+
+- name: ADM
+  priority: 2
+  group: commodities
+  ats: manual
+  careers_url: https://www.adm.com/en-us/culture-and-careers/
+  active: true
+  notes: jobs.adm.com does not resolve; ATS not identified.
+
+- name: Glencore
+  priority: 1
+  group: commodities
+  ats: custom
+  config:
+    kind: glencore
+  careers_url: https://www.glencore.com/en/careers/jobs
+  active: true
+  notes: Bespoke JSON API behind the careers page (Workday feed re-published by Glencore).
+
+- name: ExxonMobil
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    rss_url: https://jobs.exxonmobil.com/sitemap.xml
+    job_url_pattern: "jobs\\.exxonmobil\\.com/job/"
+  careers_url: https://jobs.exxonmobil.com/
+  active: true
+  notes: SAP SuccessFactors; the "sitemap.xml" is really a Google-Jobs RSS feed (~500 items, 6 MB, one request) with g:location per item. ~30 UK roles (London trading, Fawley).
+
+- name: Vitol
+  priority: 1
+  group: commodities
+  ats: smartrecruiters
+  config:
+    company: Vitol
+  careers_url: https://www.vitol.com/careers/
+  active: true
+
+- name: Trafigura
+  priority: 1
+  group: commodities
+  ats: workday
+  config:
+    tenant: trafigura
+    wd: wd3
+    site: TrafiguraCareerSite
+    applied_facets:
+      locationCountry: [29247e57dbaf46fb855b224e03170bc7, 8cd04a563fd94da7b06857a79faaf815, 328b82f597514643a7683a78fc67c3f1, 187134fccb084a0ea9b4b95f23890dbe, 54c5b6971ffb4bf0b116fe7651ec789a, 04a05835925f45b3a59406a2a6b72c8a]   # GB, IT, LU, CH, FR, IE
+  careers_url: https://www.trafigura.com/careers/
+  active: true
+
+- name: Mercuria
+  priority: 1
+  group: commodities
+  ats: manual
+  careers_url: https://www.mercuria.com/careers
+  active: true
+  notes: TLS certificate error from this client; revisit.
+
+- name: Gunvor
+  priority: 1
+  group: commodities
+  ats: workday
+  config:
+    tenant: gunvor
+    wd: wd3
+    site: Gunvor_Careers
+  careers_url: https://centalion.com/careers/
+  active: true
+  notes: Rebranding to Centalion; Workday tenant still "gunvor".
+
+- name: Cargill
+  priority: 2
+  group: commodities
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.cargill.com/sitemap.xml
+    job_url_pattern: "careers\\.cargill\\.com/en/job/"
+    max_new_pages: 150
+  careers_url: https://careers.cargill.com/en
+  active: true
+  notes: ~1300 job pages worldwide with JSON-LD; backfills 150 pages per run.
+
+- name: Louis Dreyfus
+  priority: 2
+  group: commodities
+  ats: manual
+  careers_url: https://www.ldc.com/careers/
+  active: true
+  notes: ldc.wd3.myworkdayjobs.com answers 401 on guessed sites; job list page 403.
+
+- name: BP Trading
+  priority: 1
+  group: commodities
+  ats: workday
+  config:
+    tenant: bpinternational
+    wd: wd3
+    site: bpCareers
+    applied_facets:
+      locationCountry: [29247e57dbaf46fb855b224e03170bc7, 8cd04a563fd94da7b06857a79faaf815, 328b82f597514643a7683a78fc67c3f1, 187134fccb084a0ea9b4b95f23890dbe, 54c5b6971ffb4bf0b116fe7651ec789a, 04a05835925f45b3a59406a2a6b72c8a]   # GB, IT, LU, CH, FR, IE
+  careers_url: https://careers.bp.com/listing
+  active: true
+  notes: Whole-of-BP board; trading roles are classified by the keyword rules.
+
+- name: Shell Trading
+  priority: 1
+  group: commodities
+  ats: workday
+  config:
+    tenant: shell
+    wd: wd3
+    site: ShellCareers
+    applied_facets:
+      locationCountry: [29247e57dbaf46fb855b224e03170bc7, 8cd04a563fd94da7b06857a79faaf815, 328b82f597514643a7683a78fc67c3f1, 187134fccb084a0ea9b4b95f23890dbe, 54c5b6971ffb4bf0b116fe7651ec789a, 04a05835925f45b3a59406a2a6b72c8a]   # GB, IT, LU, CH, FR, IE
+  careers_url: https://shell.wd3.myworkdayjobs.com/ShellCareers
+  active: true
+
+- name: TotalEnergies Trading
+  priority: 2
+  group: commodities
+  ats: manual
+  careers_url: https://careers.totalenergies.com/en
+  active: true
+  notes: Avature portal.
+
+# ---- Prop trading / market making -----------------------------------------
+- name: Optiver
+  priority: 1
+  group: prop_trading
+  ats: greenhouse
+  config:
+    board: optiverus
+  careers_url: https://optiver.com/working-at-optiver/career-opportunities/
+  active: true
+  notes: Board "optiverus" is the global board (169 jobs); "optiver" is empty.
+
+- name: IMC
+  priority: 1
+  group: prop_trading
+  ats: greenhouse
+  config:
+    board: imc
+  careers_url: https://www.imc.com/eu/careers
+  active: true
+
+- name: Flow Traders
+  priority: 1
+  group: prop_trading
+  ats: greenhouse
+  config:
+    board: flowtraders
+  careers_url: https://www.flowtraders.com/careers
+  active: true
+
+- name: Jane Street
+  priority: 1
+  group: prop_trading
+  ats: greenhouse
+  config:
+    board: janestreet
+  careers_url: https://www.janestreet.com/join-jane-street/open-roles/
+  active: true
+
+- name: Vela Trading
+  priority: 2
+  group: prop_trading
+  ats: manual
+  careers_url: https://www.velatrading.com/
+  active: true
+  notes: TLS SNI error from this client.
+
+- name: Citadel Securities
+  priority: 1
+  group: prop_trading
+  ats: manual
+  careers_url: https://www.citadelsecurities.com/careers/open-opportunities/
+  active: true
+  notes: 403 to non-browser clients.
+
+# ---- Hedge funds / asset managers -----------------------------------------
+- name: Citadel
+  priority: 1
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.citadel.com/careers/open-opportunities/
+  active: true
+  notes: 403 to non-browser clients.
+
+- name: Millennium
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.mlp.com/careers/
+  active: true
+  notes: Eightfold (mlp.eightfold.ai).
+
+- name: Point72
+  priority: 1
+  group: asset_manager
+  ats: greenhouse
+  config:
+    board: point72
+  careers_url: https://careers.point72.com/
+  active: true
+
+- name: Man Group
+  priority: 2
+  group: asset_manager
+  ats: greenhouse
+  config:
+    board: mangroup
+  careers_url: https://www.man.com/careers
+  active: true
+
+- name: Pictet
+  priority: 1
+  group: asset_manager
+  ats: sitemap
+  config:
+    sitemap_url: https://www.pictet.com/sitemap.xml
+    job_url_pattern: "career.*banquepict"
+  careers_url: https://career012.successfactors.eu/career?company=banquepict
+  active: false
+  notes: Re-checked 2026-10-24 (wishlist). Old-style SuccessFactors portal rendered by JavaScript, no sitemap or feed; stays manual.
+
+- name: Lombard Odier
+  priority: 1
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: lombardodier
+    wd: wd3
+    site: Lombard_Odier_Careers
+  careers_url: https://www.lombardodier.com/home/careers.html
+  active: true
+
+- name: Julius Baer
+  priority: 1
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: juliusbaer
+    wd: wd3
+    site: External
+  careers_url: https://www.juliusbaer.com/en/careers/
+  active: true
+
+# ---- Advisory --------------------------------------------------------------
+- name: Rothschild & Co
+  priority: 2
+  group: advisory
+  ats: manual
+  careers_url: https://www.rothschildandco.com/en/careers/
+  active: true
+  notes: ATS not identified (jobs.rothschildandco.com does not resolve).
+
+- name: Lazard
+  priority: 2
+  group: advisory
+  ats: manual
+  careers_url: https://www.lazard.com/careers/
+  active: true
+  notes: Oracle Recruiting Cloud for professionals; lazard-careers.tal.net for campus.
+
+- name: Evercore
+  priority: 2
+  group: advisory
+  ats: manual
+  careers_url: https://www.evercore.com/careers/
+  active: true
+  notes: evercore.wd1 answers 401; campus via tal.net.
+
+- name: PJT Partners
+  priority: 2
+  group: advisory
+  ats: workday
+  config:
+    tenant: pjtpartners
+    wd: wd1
+    site: Careers
+  careers_url: https://www.pjtpartners.com/careers
+  active: true
+
+- name: Moelis
+  priority: 2
+  group: advisory
+  ats: workday
+  config:
+    tenant: moelis
+    wd: wd1
+    site: Experienced-Hires
+  careers_url: https://www.moelis.com/careers/
+  active: true
+  notes: Workday site is experienced hires only; campus via moelis-careers.tal.net.
+
+- name: Perella Weinberg
+  priority: 2
+  group: advisory
+  ats: manual
+  careers_url: https://pwpartners.com/careers/
+  active: true
+  notes: tal.net job board.
+
+- name: Centerview
+  priority: 2
+  group: advisory
+  ats: manual
+  careers_url: https://www.centerviewpartners.com/careers
+  active: true
+  notes: ATS not identified.
+
+- name: Houlihan Lokey
+  priority: 2
+  group: advisory
+  ats: manual
+  careers_url: https://hl.com/careers/
+  active: true
+  notes: hl.wd1/External answers but lists 1 role; main site name unknown.
+
+- name: EY
+  priority: 2
+  group: advisory
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.ey.com/sitemap.xml
+    job_url_pattern: "careers\\.ey\\.com/job/"
+  careers_url: https://careers.ey.com/
+  active: false
+  notes: SAP SuccessFactors. Enable once the sitemap adapter exists.
+
+# ---- Exchanges / market infrastructure ------------------------------------
+- name: ICE
+  priority: 1
+  group: exchange
+  ats: custom
+  config:
+    kind: jibe
+    host: careers.ice.com
+  careers_url: https://careers.ice.com/jobs
+  active: true
+  notes: iCIMS/Jibe front end; the /api/jobs JSON answers once the /jobs page has set its session cookie (~340 roles worldwide).
+
+- name: LSEG
+  priority: 1
+  group: exchange
+  ats: workday
+  config:
+    tenant: lseg
+    wd: wd3
+    site: Careers
+    applied_facets:
+      locationCountry: [29247e57dbaf46fb855b224e03170bc7, 8cd04a563fd94da7b06857a79faaf815, 328b82f597514643a7683a78fc67c3f1, 187134fccb084a0ea9b4b95f23890dbe, 54c5b6971ffb4bf0b116fe7651ec789a, 04a05835925f45b3a59406a2a6b72c8a]   # GB, IT, LU, CH, FR, IE
+  careers_url: https://www.lseg.com/en/careers
+  active: true
+
+- name: Euronext
+  priority: 1
+  group: exchange
+  ats: workday
+  config:
+    tenant: hrhub
+    wd: wd3
+    site: Euronext_Career_Page
+  careers_url: https://www.euronext.com/en/about/careers
+  active: true
+  notes: Shared "hrhub" tenant.
+
+- name: Eurex / Deutsche Börse
+  priority: 2
+  group: exchange
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.deutsche-boerse.com/sitemap.xml
+    job_url_pattern: "careers\\.deutsche-boerse\\.com/(?:offer|jobs)/"
+    max_new_pages: 150
+  careers_url: https://careers.deutsche-boerse.com/
+  active: true
+  notes: Covers Eurex and Clearstream; job pages carry JSON-LD. Job URLs moved from /offer/ to /jobs/ (seen 2026-12-08).
+
+- name: Clearstream
+  priority: 2
+  group: exchange
+  ats: manual
+  careers_url: https://careers.deutsche-boerse.com/
+  active: true
+  notes: Hiring runs through the Deutsche Börse SuccessFactors site above.
+
+# ---- Added 2026-10-23: market makers, prop shops and quant funds found on public boards ----
+- name: Jump Trading
+  priority: 1
+  group: prop_trading
+  ats: greenhouse
+  config:
+    board: jumptrading
+  careers_url: https://www.jumptrading.com/careers/
+  active: true
+
+- name: Qube Research & Technologies
+  priority: 1
+  group: asset_manager
+  ats: greenhouse
+  config:
+    board: quberesearchandtechnologies
+  careers_url: https://www.qube-rt.com/careers
+  active: true
+
+- name: Squarepoint Capital
+  priority: 1
+  group: asset_manager
+  ats: greenhouse
+  config:
+    board: squarepointcapital
+  careers_url: https://www.squarepoint-capital.com/careers
+  active: true
+
+- name: DRW
+  priority: 1
+  group: prop_trading
+  ats: greenhouse
+  config:
+    board: drweng
+  careers_url: https://www.drw.com/work-at-drw/
+  active: true
+
+- name: Tower Research Capital
+  priority: 2
+  group: prop_trading
+  ats: greenhouse
+  config:
+    board: towerresearchcapital
+  careers_url: https://www.tower-research.com/open-positions
+  active: true
+
+- name: Virtu Financial
+  priority: 2
+  group: prop_trading
+  ats: greenhouse
+  config:
+    board: virtu
+  careers_url: https://www.virtu.com/careers/
+  active: true
+
+- name: Akuna Capital
+  priority: 2
+  group: prop_trading
+  ats: greenhouse
+  config:
+    board: akunacapital
+  careers_url: https://akunacapital.com/careers
+  active: true
+
+- name: Mako
+  priority: 1
+  group: prop_trading
+  ats: greenhouse
+  config:
+    board: mako
+  careers_url: https://www.mako.com/careers
+  active: true
+
+- name: GSA Capital
+  priority: 2
+  group: asset_manager
+  ats: greenhouse
+  config:
+    board: gsacapital
+  careers_url: https://www.gsacapital.com/careers
+  active: true
+
+- name: Schonfeld
+  priority: 2
+  group: asset_manager
+  ats: greenhouse
+  config:
+    board: schonfeld
+  careers_url: https://www.schonfeld.com/careers
+  active: true
+
+- name: AQR
+  priority: 2
+  group: asset_manager
+  ats: greenhouse
+  config:
+    board: aqr
+  careers_url: https://www.aqr.com/Careers
+  active: true
+
+- name: TransMarket Group
+  priority: 2
+  group: prop_trading
+  ats: greenhouse
+  config:
+    board: transmarketgroup
+  careers_url: https://www.transmarketgroup.com/careers
+  active: true
+
+- name: Keyrock
+  priority: 2
+  group: prop_trading
+  ats: ashby
+  config:
+    board: keyrock
+  careers_url: https://jobs.ashbyhq.com/keyrock
+  active: true
+
+- name: Quadrature Capital
+  priority: 2
+  group: asset_manager
+  ats: greenhouse
+  config:
+    board: quadraturecapital
+  careers_url: https://www.quadrature.ai/careers
+  active: true
+
+# ---- Added 2026-10-24 from wishlist.md ----
+- name: Macquarie Group
+  priority: 1
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_url_pattern: "https://recruitment.macquarie.com/en_US/careers/SearchJobs/?jobRecordsPerPage=9&jobOffset={offset}"
+    index_step: 9
+    index_max_pages: 80
+    index_item_split: '<article class="article article--result'
+    index_item_regex: 'href="(?P<url>https://recruitment\.macquarie\.com/en_US/careers/JobDetail\?jobId=\d+)"> ?(?P<title>[^<]+?) ?</a>(?:.*?<p class="icon">ID</p> <p> ?(?P<id>\d+) ?</p>)?(?:.*?alt="Office Location:"[^>]*> <p> ?(?P<location>[^<]*?) ?</p>)?(?:.*?alt="Posted Date:"[^>]*> <p> ?(?P<posted>[^<]*?) ?</p>)?(?:.*?alt="Job Category:"[^>]*> <p> ?(?P<department>[^<]*?) ?</p>)?'
+    fetch_pages: false
+    job_url_pattern: "recruitment\\.macquarie\\.com/en_US/careers/JobDetail"
+  careers_url: https://recruitment.macquarie.com/en_US/careers
+  active: true
+  notes: Avature portal, ~580 openings worldwide; title, office, date and category read from the listing pages, job pages never opened.
+
+- name: Pemberton Asset Management
+  priority: 1
+  group: asset_manager
+  ats: ashby
+  config:
+    board: pemberton
+  careers_url: https://jobs.ashbyhq.com/Pemberton
+  active: true
+
+- name: Fasanara Capital
+  priority: 1
+  group: asset_manager
+  ats: workable
+  config:
+    account: fasanara
+  careers_url: https://apply.workable.com/fasanara/
+  active: true
+  notes: Listed as "Fusanara" in wishlist.md; assumed to be Fasanara Capital (London).
+
+- name: MUFG
+  priority: 1
+  group: bank
+  ats: workday
+  config:
+    tenant: mufgub
+    wd: wd3
+    site: MUFG-Careers
+    applied_facets:
+      Country: [29247e57dbaf46fb855b224e03170bc7, 8cd04a563fd94da7b06857a79faaf815, 328b82f597514643a7683a78fc67c3f1, 187134fccb084a0ea9b4b95f23890dbe, 54c5b6971ffb4bf0b116fe7651ec789a, 04a05835925f45b3a59406a2a6b72c8a]   # GB, IT, LU, CH, FR, IE
+  careers_url: https://www.mufgemea.com/careers/
+  active: true
+  notes: Global MUFG Bank board (~680); country facet keeps ~70. Americas hire separately on careers.mufgamericas.com.
+
+- name: TD Securities
+  priority: 1
+  group: bank
+  ats: workday
+  config:
+    tenant: td
+    wd: wd3
+    site: TD_Bank_Careers
+    applied_facets:
+      jobFamilyGroup: [de769652963501d54ac13db5070407ac]   # TD Securities family only
+      locationCountry: [29247e57dbaf46fb855b224e03170bc7, 8cd04a563fd94da7b06857a79faaf815, 328b82f597514643a7683a78fc67c3f1, 187134fccb084a0ea9b4b95f23890dbe, 54c5b6971ffb4bf0b116fe7651ec789a, 04a05835925f45b3a59406a2a6b72c8a]
+  careers_url: https://www.tdsecurities.com/ca/en/careers
+  active: true
+  notes: Whole-of-TD Workday board (~1800); TD Securities job family + country facet keep ~10.
+
+- name: Standard Chartered
+  priority: 1
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: https://jobs.standardchartered.com/sitemap.xml
+    job_url_pattern: "jobs\\.standardchartered\\.com/job/(London|Dublin|Milan|Paris|Luxembourg|Zurich|Geneva|Birmingham|Edinburgh|Glasgow|Belfast|Manchester)-"
+    posted_regex: "Posting Start Date:\\s*(\\d{2}/\\d{2}/\\d{4})"
+    max_new_pages: 60
+    url_location_regex: "/job/([A-Za-z]+)-"
+  careers_url: https://jobs.standardchartered.com/
+  active: true
+  notes: SuccessFactors sitemap (~1200 jobs worldwide); the URL slug starts with the city, so only target-city pages are opened. JSON-LD on job pages.
+
+- name: Wells Fargo
+  priority: 2
+  group: bank
+  ats: sitemap
+  config:
+    rss_url: https://www.wellsfargojobs.com/en/jobs/xml/
+    job_url_pattern: "wellsfargojobs\\.com/en/jobs/"
+  careers_url: https://www.wellsfargojobs.com/en/jobs/
+  active: true
+  notes: Job XML feed (~1600 jobs, 15 MB, one request); city/country per item, scope filter keeps the EMEA ones.
+
+- name: Bregal Milestone
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.bregalmilestone.com/
+  active: true
+  notes: No careers page on the site (small growth-equity firm); hires via LinkedIn/recruiters.
+
+# ---- Added 2026-10-25 from wishlist.md ---------------------------------------
+- name: PIMCO
+  priority: 1
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: pimco
+    wd: wd1
+    site: pimco-careers
+  careers_url: https://www.pimco.com/gbl/en/careers
+  active: true
+  notes: ~180 roles worldwide, ~30 in London/Dublin/Zurich/Milan.
+
+- name: Blackstone
+  priority: 1
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: blackstone
+    wd: wd1
+    site: Blackstone_Careers
+  careers_url: https://www.blackstone.com/careers/
+  active: true
+  notes: Experienced-hire site (~150). Campus programmes are on the separate site below.
+
+- name: Blackstone Campus
+  priority: 1
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: blackstone
+    wd: wd1
+    site: Blackstone_Campus_Careers
+  careers_url: https://blackstone.wd1.myworkdayjobs.com/Blackstone_Campus_Careers
+  active: true
+  notes: Internships and analyst programmes (~25).
+
+- name: BlackRock
+  priority: 1
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: blackrock
+    wd: wd1
+    site: BlackRock_Professional
+  careers_url: https://careers.blackrock.com/
+  active: true
+  notes: Experienced-hire board (~290 worldwide). Campus/graduate hiring runs through careers.blackrock.com (Radancy front end), not this board.
+
+- name: Apollo
+  priority: 1
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: athene
+    wd: wd5
+    site: apollo_careers
+  careers_url: https://www.apollo.com/careers
+  active: true
+  notes: Shares the Athene (Apollo's insurer) Workday tenant; ~55 roles.
+
+- name: The Carlyle Group
+  priority: 1
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: carlyle
+    wd: wd1
+    site: Carlyle
+  careers_url: https://www.carlyle.com/careers
+  active: true
+  notes: ~70 roles worldwide, ~13 in London/Dublin/Paris/Milan/Luxembourg.
+
+- name: Ardian
+  priority: 1
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: ardian
+    wd: wd103
+    site: ardiancareers
+  careers_url: https://www.ardian.com/join-us
+  active: true
+  notes: ~65 roles, two thirds in Paris/London/Luxembourg/Milan; many internships (stages).
+
+- name: Castleton Commodities International
+  priority: 1
+  group: commodities
+  ats: workday
+  config:
+    tenant: osv-cci
+    cxs_tenant: osv_cci
+    wd: wd1
+    site: ccicareers
+  careers_url: https://cci.com/careers
+  active: true
+  notes: Small board (~12) but London graduate scheduler / intern roles appear here. API tenant is spelled osv_cci.
+
+- name: Brevan Howard
+  priority: 1
+  group: asset_manager
+  ats: custom
+  config:
+    kind: phenom
+    host: careers.brevanhoward.com
+    lang: en_gb
+    country: gb
+  careers_url: https://careers.brevanhoward.com/gb/en/home
+  active: true
+  notes: Phenom People site over a Workday back end; ~27 roles incl. the 2027 trading internships.
+
+- name: RBC
+  priority: 1
+  group: bank
+  ats: custom
+  config:
+    kind: phenom
+    host: jobs.rbc.com
+    lang: en_ca
+    country: ca
+    selected_fields:
+      country: [United Kingdom, Luxembourg, France, Switzerland, Italy, Ireland]
+  careers_url: https://jobs.rbc.com/ca/en
+  active: true
+  notes: Phenom People site; the country filter is applied server-side (~25 European roles out of thousands in Canada).
+
+- name: Mizuho EMEA
+  priority: 1
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.mizuhoemea.com/sitemap.xml
+    job_url_pattern: "careers\\.mizuhoemea\\.com/job/"
+  careers_url: https://careers.mizuhoemea.com/
+  active: true
+  notes: SuccessFactors site (~30 London roles). Americas hiring is on Workday (mizuho / wd1 / MizuhoAmericas), out of geography.
+
+- name: Susquehanna (SIG)
+  priority: 1
+  group: prop_trading
+  ats: custom
+  config:
+    kind: jibe
+    host: careers.sig.com
+  careers_url: https://careers.sig.com/jobs
+  active: true
+  notes: iCIMS/Jibe front end like ICE (~290 roles worldwide; Dublin is the European hub).
+
+- name: Capgemini
+  priority: 2
+  group: advisory
+  ats: custom
+  config:
+    kind: capgemini
+    country_codes: [en-gb, it-it, fr-fr, en-ch, fr-ch, en-ie, en-lu, fr-lu]
+  careers_url: https://www.capgemini.com/careers/join-capgemini/job-search/
+  active: true
+  notes: Public JSON API filtered by country code (~600 roles in scope countries, mostly IT; the scope filter drops the technology ones).
+
+- name: Chevron
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://careers.chevron.com/
+  active: true
+  notes: Eightfold portal; the usual Eightfold JSON API answers 404 for this tenant. Few European finance roles anyway.
+
+- name: Capula
+  priority: 1
+  group: asset_manager
+  ats: manual
+  careers_url: https://capula.com/careers
+  active: true
+  notes: Hireserve portal (careers.capula.com) behind an AWS WAF browser challenge; not readable without a browser.
+
+# ---- Added 2026-10-26 from wishlist.md ---------------------------------------
+# Banks
+- name: Lloyds Banking Group
+  priority: 1
+  group: bank
+  ats: workday
+  config:
+    tenant: lbg
+    wd: wd3
+    site: LBG_Careers
+  careers_url: https://www.lloydsbankinggroup.com/careers.html
+  active: true
+  notes: Experienced-hire board (~70 roles); early-careers programmes are on a separate campus site.
+
+- name: Santander CIB
+  priority: 1
+  group: bank
+  ats: workday
+  config:
+    tenant: santander
+    wd: wd3
+    site: SantanderCareers
+  careers_url: https://www.santandercib.com/about-us/careers
+  active: true
+  notes: Group-wide Santander board (~1100 roles, all countries and retail); the scope filter keeps the London/Madrid CIB roles.
+
+- name: BBVA
+  priority: 1
+  group: bank
+  ats: workday
+  config:
+    tenant: bbva
+    wd: wd3
+    site: BBVA
+  careers_url: https://careers.bbva.com/
+  active: true
+  notes: Group-wide board (~620 roles, mostly Mexico and Spain); London CIB roles appear in the same feed.
+
+- name: ING
+  priority: 1
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.ing.com/sitemap.xml
+    job_url_pattern: "careers\\.ing\\.com/en/job/(london|dublin|milan|milano|paris|luxembourg|zurich|geneva)/"
+    url_location_regex: "/en/job/([a-z-]+)/"
+    max_new_pages: 60
+  careers_url: https://careers.ing.com/en
+  active: true
+  notes: Radancy site; sitemap lists ~700 jobs worldwide with the city in the URL, so only target-city pages are opened. JSON-LD with datePosted on job pages.
+
+- name: Rabobank
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://rabobank.jobs/en/vacancies
+  active: true
+  notes: rabobank.jobs answered 403 "Tijdelijk niet beschikbaar" (temporarily unavailable) on 2026-10-26; retry the inventory later.
+
+- name: Nordea
+  priority: 1
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.nordea.com/sitemap.xml
+    job_url_pattern: "careers\\.nordea\\.com/job/(London|Luxembourg|Dublin|Paris|Milan|Zurich|Geneva|Stockholm|Helsinki|Oslo|K%C3%B8benhavn|Copenhagen)-"
+    url_location_regex: "/job/([A-Za-z]+)-"
+    max_new_pages: 40
+  careers_url: https://www.nordea.com/en/careers/open-jobs
+  active: true
+  notes: SuccessFactors sitemap (~160 jobs, nearly all Nordic/Polish); the slug starts with the city, so only target-city pages (plus the four Nordic head offices, which keep the source alive when no target-city role exists) are opened. No London roles on 2026-10-26.
+
+- name: NatWest Markets
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://jobs.natwestgroup.com/
+  active: true
+  notes: jobs.natwestgroup.com answers 403 to non-browser clients (bot protection); no feed found.
+
+# Commodities
+- name: Koch Minerals & Trading
+  priority: 1
+  group: commodities
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_url_pattern: "https://koch.avature.net/en_US/careers/SearchJobs/Minerals?jobRecordsPerPage=15&jobOffset={offset}"
+    index_step: 15
+    index_max_pages: 10
+    index_item_split: '<article class="article article--result">'
+    index_item_regex: 'subtitle"> ?(?P<department>[^<]+?) ?</h5>.*?href="(?P<url>https://koch\.avature\.net/en_US/careers/JobDetail/[^"]+)"> ?(?P<title>[^<]+?) ?</a>(?:.*?Location: </div> <div class="article__content__field__value"> ?(?P<location>[^<]+?) ?</div>)?'
+    fetch_pages: false
+    job_url_pattern: "koch\\.avature\\.net/en_US/careers/JobDetail/"
+  careers_url: https://koch.avature.net/en_US/careers/SearchJobs/Minerals
+  active: true
+  notes: Listed as "Koch Supply & Trading" in wishlist.md; the trading arm is now Koch Minerals & Trading (London, Geneva, Singapore). Koch-wide Avature portal searched by keyword "Minerals"; title, company and office read from the listing. No posting date.
+
+# Boutiques
+- name: Robey Warshaw
+  priority: 2
+  group: boutique
+  ats: manual
+  careers_url: https://www.robeywarshaw.com/
+  active: true
+  notes: No careers page; the site did not answer on 2026-10-26. Hires through headhunters.
+
+- name: Zaoui & Co
+  priority: 2
+  group: boutique
+  ats: manual
+  careers_url: https://zaoui.com/
+  active: true
+  notes: No careers page or job feed.
+
+- name: Ondra Partners
+  priority: 2
+  group: boutique
+  ats: manual
+  careers_url: https://www.ondrapartners.com/
+  active: true
+  notes: Site unreachable on 2026-10-26; no known job feed.
+
+- name: LionTree
+  priority: 1
+  group: boutique
+  ats: greenhouse
+  config:
+    board: liontree
+  careers_url: https://job-boards.greenhouse.io/liontree
+  active: true
+  notes: 3 roles on 2026-10-26, all US (2028 summer analyst); London roles appear on the same board.
+
+- name: Guggenheim Securities
+  priority: 1
+  group: boutique
+  ats: workday
+  config:
+    tenant: guggenheim
+    wd: wd1
+    site: Guggenheim_Partners
+  careers_url: https://www.guggenheimpartners.com/firm/careers
+  active: true
+  notes: Guggenheim Partners board (5 roles, US) covers Guggenheim Securities. Guggenheim Investments is a separate tenant (guggenheiminvestment / wd5 / External, 24 roles, US).
+
+- name: Panmure Liberum
+  priority: 1
+  group: boutique
+  ats: custom
+  config:
+    kind: bamboohr
+    subdomain: panmure
+  careers_url: https://panmure.bamboohr.com/careers
+  active: true
+  notes: BambooHR careers page (3 London roles incl. an entry-level expression of interest). No posting date.
+
+# Valuation and advisory
+- name: Kroll
+  priority: 1
+  group: advisory
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.kroll.com/en/sitemap.xml
+    job_url_pattern: "careers\\.kroll\\.com/en/job/(london|dublin|milano|milan|paris|luxembourg|zurich|geneva|united-kingdom)/"
+    url_location_regex: "/en/job/([a-z-]+)/"
+    max_new_pages: 60
+  careers_url: https://careers.kroll.com/en
+  active: true
+  notes: Bespoke site with a sitemap of ~350 jobs worldwide; the city is in the URL, so only target-city pages are opened (19 London, 6 Milan, 5 Paris, 4 Dublin on 2026-10-26). JSON-LD on job pages; valuation and portfolio-valuation roles.
+
+- name: Alvarez & Marsal
+  priority: 1
+  group: advisory
+  ats: manual
+  careers_url: https://www.alvarezandmarsal.com/careers
+  active: true
+  notes: alvarezandmarsal.com answers 403 to non-browser clients; the ATS behind the job search could not be identified without a browser.
+
+- name: Grant Thornton
+  priority: 1
+  group: advisory
+  ats: manual
+  careers_url: https://www.grantthornton.co.uk/careers/job-search/
+  active: true
+  notes: Listed as "Gran Thornton" in wishlist.md. UK job search is a JavaScript app; job pages carry JSON-LD but are not in the sitemap and no listing API was found.
+
+- name: BDO
+  priority: 1
+  group: advisory
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.bdo.co.uk/sitemap.xml
+    job_url_pattern: "careers\\.bdo\\.co\\.uk/job/london/"
+    url_location_regex: "/job/([a-z-]+)/"
+    max_new_pages: 60
+  careers_url: https://careers.bdo.co.uk/
+  active: true
+  notes: BDO UK, Radancy site; sitemap of ~200 UK jobs, London ones only (~90). JSON-LD on job pages.
+
+- name: Forvis Mazars
+  priority: 1
+  group: advisory
+  ats: workday
+  config:
+    tenant: forvismazarsuk
+    wd: wd107
+    site: FM_1
+    locale: en-GB
+  careers_url: https://careers-uk.forvismazars.com/
+  active: true
+  notes: UK board (~190 roles) incl. treasury advisory, valuations and deal advisory.
+
+- name: RSM UK
+  priority: 1
+  group: advisory
+  ats: manual
+  careers_url: https://www.rsmuk.com/careers/jobs
+  active: true
+  notes: Job search is a JavaScript block on an AEM site; no feed or API found.
+
+- name: Crowe UK
+  priority: 2
+  group: advisory
+  ats: manual
+  careers_url: https://www.crowe.com/uk/careers/vacancies
+  active: true
+  notes: crowe.com answers 403 to non-browser clients.
+
+- name: Valuation Research Corporation
+  priority: 2
+  group: advisory
+  ats: manual
+  careers_url: https://www.valuationresearch.com/about/careers/
+  active: true
+  notes: ADP Workforce Now portal (JavaScript, no feed). Small London office.
+
+- name: S&P Global
+  priority: 1
+  group: advisory
+  ats: workday
+  config:
+    tenant: spgi
+    wd: wd5
+    site: SPGI_Careers
+  careers_url: https://careers.spglobal.com/jobs
+  active: true
+  notes: Listed as "S&P Global Portfolio Valuations" in wishlist.md; the Workday board covers the whole group (~320 roles), portfolio-valuation roles included.
+
+- name: Lincoln International
+  priority: 1
+  group: boutique
+  ats: greenhouse
+  config:
+    board: lincolninternational
+  careers_url: https://www.lincolninternational.com/careers-and-culture/careers/
+  active: true
+  notes: Greenhouse board embedded in the firm's site (job links point to lincolninternational.com/greenhouse/?gh_jid=...).
+
+# Fund administrators
+- name: Aztec Group
+  priority: 1
+  group: corporate
+  ats: workday
+  config:
+    tenant: aztecgroup
+    wd: wd103
+    site: External
+  careers_url: https://aztec.group/careers/
+  active: true
+  notes: ~30 roles (Jersey, Guernsey, Luxembourg, Southampton, London).
+
+- name: Langham Hall
+  priority: 1
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.langhamhall.com/apply/current-vacancies
+    index_item_regex: '<h4 class="heading-style-h5">(?P<title>[^<]+)</h4> ?<div class="text-size-regular hide-desktop">(?P<location>[^<]+)</div> ?<a [^>]*href="(?P<url>/job/[^"]+)"'
+    fetch_pages: false
+    job_url_pattern: "langhamhall\\.com/job/"
+  careers_url: https://www.langhamhall.com/apply/current-vacancies
+  active: true
+  notes: Webflow site; title and office read from the vacancies page (7 roles on 2026-10-26, Hong Kong / Singapore / New York). No posting date.
+
+- name: Alter Domus
+  priority: 1
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.alterdomus.com/sitemap.xml
+    job_url_pattern: "careers\\.alterdomus\\.com/en/job/(london|luxembourg|dublin|paris|milan|zurich|geneva)/"
+    url_location_regex: "/en/job/([a-z-]+)/"
+    max_new_pages: 60
+  careers_url: https://careers.alterdomus.com/en
+  active: true
+  notes: Radancy site; sitemap of ~220 jobs worldwide, target-city pages only (27 Luxembourg, 5 London, 4 Paris on 2026-10-26). JSON-LD on job pages.
+
+- name: IQ-EQ
+  priority: 1
+  group: corporate
+  ats: custom
+  config:
+    kind: wordpress
+    base: https://iqeq.com/careers/wp-json/wp/v2
+    type: vacancy
+    location_taxonomy: vacancy_location
+    department_taxonomy: department
+  careers_url: https://iqeq.com/careers/vacancies/
+  active: true
+  notes: Listed as "IQ -EQ" in wishlist.md. WordPress REST API (~110 vacancies); location is a country-level taxonomy (United Kingdom, Luxembourg, Ireland...).
+
+- name: Apex Group
+  priority: 1
+  group: corporate
+  ats: workday
+  config:
+    tenant: theapexgroup
+    wd: wd3
+    site: apexgroupcareers
+  careers_url: https://www.apexgroup.com/careers/
+  active: true
+  notes: ~1100 roles worldwide.
+
+- name: Citco
+  priority: 1
+  group: corporate
+  ats: custom
+  config:
+    kind: oracle
+    host: fa-euxc-saasfaprod1.fa.ocs.oraclecloud.com
+    site: CX_1
+  careers_url: https://www.citco.com/careers
+  active: true
+  notes: Oracle HCM Cloud recruiting site read through its public REST API (~540 roles worldwide).
+
+- name: Ocorian
+  priority: 1
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://www.ocorian.com/sitemap.xml
+    job_url_pattern: "ocorian\\.com/job/"
+    max_new_pages: 60
+    title_strip: " ?\\| Ocorian$"
+    ignore_department: true
+  careers_url: https://www.ocorian.com/careers
+  active: true
+  notes: Listed as "Ocarina" in wishlist.md. Drupal site; ~50 job pages in the sitemap with JSON-LD (datePosted, location). The JSON-LD title is just "| Ocorian" and its occupationalCategory says "Legal" on every job, so the title comes from the page title and the department is ignored.
+
+- name: JTC
+  priority: 1
+  group: corporate
+  ats: custom
+  config:
+    kind: wordpress
+    base: https://www.jtcgroup.com/wp-json/wp/v2
+    type: job
+    location_taxonomy: location
+    department_taxonomy: job_department
+  careers_url: https://www.jtcgroup.com/jtc-careers/
+  active: true
+  notes: WordPress REST API (~55 jobs) with office and department taxonomies; applications go to a Cornerstone portal.
+
+- name: ENEL
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://jobs.enel.com/en_US/careers/home
+  active: true
+  notes: Avature portal whose job search is rendered client-side (the SearchJobs page is an empty shell, no sitemap or feed); only a featured-jobs carousel is in the HTML.
+
+# ---- Law firms: London-centred international firms (added 2026-12-08) --------
+- name: Clifford Chance
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://jobs.cliffordchance.com/vacanciessitemap.xml
+    job_url_pattern: "jobs\\.cliffordchance\\.com/job/"
+    max_new_pages: 250
+  careers_url: https://jobs.cliffordchance.com/jobs
+  active: true
+  notes: Attrax career site (jobs.cliffordchance.com); vacanciessitemap.xml lists every opening (~180 worldwide) and each job page carries schema.org JobPosting JSON-LD. UK trainee / vacation-scheme applications are on a separate early-careers portal, not covered.
+
+- name: Linklaters
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: linklaters
+    wd: wd3
+    site: Linklaters
+  careers_url: https://www.linklaters.com/careers
+  active: true
+  notes: Workday, one site for lawyers and business teams worldwide (~200). UK training contracts / vacation schemes are applied for on apply.candidats.io, not covered.
+
+- name: A&O Shearman
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.aoshearman.com/sitemap.xml
+    job_url_pattern: "careers\\.aoshearman\\.com/en/job/"
+    max_new_pages: 300
+  careers_url: https://careers.aoshearman.com/en
+  active: true
+  notes: Radancy TalentBrew career site (careers.aoshearman.com); sitemap.xml lists every opening (~240 worldwide, early careers included) and job pages carry schema.org JobPosting JSON-LD.
+
+- name: Freshfields
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: freshfields
+    wd: wd3
+    site: FBD_101
+  careers_url: https://www.freshfields.com/en/your-career
+  active: true
+  notes: Workday, one site for lawyers and business teams worldwide (~180). UK trainee associate programme / vacation schemes are applied for on freshfields.app.candidats.io, not covered.
+
+- name: Slaughter and May
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.slaughterandmay.com/V2/Vacancy
+  active: true
+  notes: engage|ats (Havas People) portal at careers.slaughterandmay.com/V2/Vacancy; ~26 openings rendered server-side, but job links are button data attributes, paging is JavaScript and there is no sitemap or feed.
+
+- name: Herbert Smith Freehills Kramer
+  priority: 1
+  group: law_firm
+  ats: custom
+  config:
+    kind: phenom
+    host: careers.hsfkramer.com
+    lang: en_global
+    country: global
+  careers_url: https://careers.hsfkramer.com/global/en
+  active: true
+  notes: Phenom People site (careers.hsfkramer.com/global/en), ~110 roles worldwide across Legal Professionals, Graduates and Business Services.
+
+- name: Hogan Lovells
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: hoganlovells
+    wd: wd3
+    site: Search
+  careers_url: https://www.hlc.com/en/global-careers/careers-in-united-kingdom/careers-in-london
+  active: true
+  notes: Now trading as Hogan Lovells Cadwalader (hlc.com). Workday site "Search" covers lawyers and business services worldwide (~235). UK graduate recruitment is on a separate graduate site, not covered.
+
+- name: Norton Rose Fulbright
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: nrf
+    wd: wd3
+    site: External
+  careers_url: https://www.nortonrosefulbright.com/en-gb/careers
+  active: true
+  notes: Workday site "External" (~110 roles worldwide, lawyers and business services).
+
+- name: Ashurst
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.ashurstperkinscoie.com/en/careers/
+  active: true
+  notes: Now Ashurst Perkins Coie. Experienced-hire vacancies outside the US are on cvMail (fsr.cvmailuk.com/ashurstperkinscoiecareers), not supported. The Workday site linked from the same page (perkinscoie / wd115 / perkinscoieexternal, 79 roles) lists US offices only.
+
+- name: DLA Piper
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.dlapiper.com/jobs/
+  active: true
+  notes: Bespoke careers.dlapiper.com site (~108 roles, 12 per page) over SuccessFactors (career55.sapsf.eu, company dlapiperuk). No sitemap, no JobPosting JSON-LD; pages after the first load through a JSON POST (get-jobs.json), so only the first 12 are reachable with plain GETs.
+
+- name: Baker McKenzie
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_url_pattern: "https://careers.bakermckenzie.com/en_US/opportunities/SearchJobs/?jobRecordsPerPage=6&jobOffset={offset}"
+    index_step: 6
+    index_max_pages: 60
+    job_url_pattern: "careers\\.bakermckenzie\\.com/en_US/opportunities/JobDetail/"
+    index_item_split: '<article class="article article--result'
+    index_item_regex: 'href="(?P<url>https://careers\.bakermckenzie\.com/en_US/opportunities/JobDetail/[^"]+)"[^>]*> ?(?P<title>[^<]*?) ?</a>.*?list-item-location">(?P<location>[^<]*)</span>(?:.*?list-item-function">(?P<department>[^<]*)</span>)?'
+    fetch_pages: false
+  careers_url: https://careers.bakermckenzie.com/en_US/opportunities
+  active: true
+  notes: Avature portal (careers.bakermckenzie.com), ~190 openings worldwide, 6 per listing page whatever page size is asked. Title, city and function are read from the listing; job pages have no JSON-LD and are not opened. Listing dates (08-Dec-2026 style) are not parsed, so no posting date.
+
+- name: CMS (UK)
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: cmno
+    wd: wd3
+    site: CMS_Career_Site
+  careers_url: https://cms.law/en/gbr/cms-job-opportunities/uk-career-opportunities
+  active: true
+  notes: Workday site of CMS Cameron McKenna Nabarro Olswang (UK LLP and its offices, ~56 roles; lawyers, paralegals, business services). Other CMS member firms (e.g. CMS Italy, CMS Luxembourg) recruit separately and are not on this site.
+
+- name: Simmons & Simmons
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: simmonssimmons
+    wd: wd3
+    site: SimmonsSimmonsExternal
+  careers_url: https://www.simmons-simmons.com/en/about-us/careers
+  active: true
+  notes: Workday (the firm links wd3.myworkdaysite.com/recruiting/simmonssimmons/SimmonsSimmonsExternal; the same site answers on simmonssimmons.wd3.myworkdayjobs.com), ~77 roles incl. Simmons Adaptive interim lawyers. The site still links an older cvMail board (fsr.cvmailuk.com/simmonscareers) as well, not covered.
+
+- name: White & Case
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.whitecase.com/careers
+  active: true
+  notes: whitecase.com answers 403 to non-browser clients on every careers page tried, so the ATS behind "view the roles available and apply" could not be read; not confirmed. Needs a browser to identify the portal.
+
+- name: Latham & Watkins
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.lwcareers.com/en/
+  active: true
+  notes: iCIMS classic portals, one per region (ukcareers-lw.icims.com for the UK, eumecareers-lw.icims.com for Europe / Middle East, careers-lw.icims.com for the US); not a Jibe site, not supported.
+
+- name: Macfarlanes
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://www.macfarlanes.com/sitemap.xml
+    job_url_pattern: "macfarlanes\\.com/join-us/vacancies/[^/]+/?$"
+    default_location: London
+  careers_url: https://www.macfarlanes.com/join-us/vacancies/
+  active: true
+  notes: Vacancies are pages of the firm's own site (listed in sitemap.xml, ~13); applications go to Networx (macfarlanes.current-vacancies.com). No JSON-LD and no location on the page (the firm hires in London, hence default_location). Trainee recruitment is separate, not covered.
+
+- name: Travers Smith
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.traverssmith.com/join-us/vacancies
+  active: true
+  notes: cvMail job board (fsr.cvmailuk.com/traverssmithlateralhires), not supported.
+
+- name: Dentons
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.dentons.com/sitemap.xml
+    job_url_pattern: "careers\\.dentons\\.com/job/"
+    url_location_regex: "/job/([A-Za-z]+)-"
+    max_new_pages: 150
+  careers_url: https://careers.dentons.com/
+  active: true
+  notes: SuccessFactors career site (careers.dentons.com), ~120 openings in sitemap.xml incl. London, Milan, Rome, Amsterdam, Singapore, Australia, Canada. dentons.com also links a Workable board (apply.workable.com/dentons-europe, 85 roles, mostly Warsaw / CEE / Africa plus the same Italian roles), not added to avoid duplicates.
+
+- name: Kirkland & Ellis
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.kirkland.com/careers/europe/united-kingdom
+  active: true
+  notes: UK vacancies are on cvMail (fsr.cvmailuk.com/kirkland), not supported; UK trainee recruitment is on ukgraduate.kirkland.com.
+
+- name: Skadden
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.skadden.com/careers/attorneys/apply-and-connect/opportunities
+  active: true
+  notes: Attorney openings are a JavaScript-filtered list on skadden.com whose entries link straight to Flo Recruit (florecruit.com/v2/app/skadden) or AllHires (skadden.allhires.com) application forms; no feed or sitemap of job pages, not supported.
+
+# ---- Law firms: Luxembourg and Milan (added 2026-12-08) -----------------------
+- name: Arendt & Medernach
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://wd3.myworkdaysite.com/recruiting/arendt/Jobopportunities/siteMap.xml
+    job_url_pattern: "myworkdaysite\\.com/recruiting/arendt/Jobopportunities/job/"
+    max_new_pages: 80
+  careers_url: https://www.arendt.com/careers/job-opportunities/
+  active: true
+  notes: "Workday tenant arendt/wd3/Jobopportunities (64 roles on 2026-12-08, law firm plus Arendt Investor Services), read through the Workday siteMap.xml and the JSON-LD on each job page. The Workday list API works too (its bulletFields put the contract type before the requisition id, which the adapter now copes with), but the sitemap route is the one verified here and it also gives the description. City comes out as Luxembourg; titles keep a raw \"&amp;\"."
+
+- name: Elvinger Hoss Prussen
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://elvingerhoss.lu/join-us/opportunities
+    index_item_split: '<li class="py-8 '
+    index_item_regex: '<a href="(?P<url>/join-us/opportunities/[^"]+)"[^>]*>.*?<h3[^>]*>(?P<title>[^<]+)</h3>.*?(?:.*?<li class=" text-xs[^>]*> (?!for our )(?P<department>[^<]+?) </li>)?(?:.*?<li class=" text-xs[^>]*> for our (?P<location>[^<]+?) office </li>)?'
+    fetch_pages: false
+    job_url_pattern: "elvingerhoss\\.lu/join-us/opportunities/"
+  careers_url: https://elvingerhoss.lu/join-us/opportunities
+  active: true
+  notes: "Drupal site, no ATS; title, category and office read from the opportunities page (9 roles on 2026-12-08, one for Hong Kong). No posting date."
+
+- name: Loyens & Loeff
+  priority: 1
+  group: law_firm
+  ats: custom
+  config:
+    kind: wordpress
+    base: https://loyensloeffcareers.com/wp-json/wp/v2
+    type: vacancy-lux
+    location_taxonomy: vacancy_location
+    department_taxonomy: vacancy_level
+  careers_url: https://loyensloeffcareers.com/vacancies/
+  active: true
+  notes: "WordPress careers site with one post type per country; Luxembourg vacancies read through the REST API (type vacancy-lux, 9 on 2026-12-08). Other offices are vacancy-nl / vacancy-be / vacancy-ch (not tracked)."
+
+- name: Bonn Steichen & Partners (BSP)
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.bsp.lu/lu/careers
+    index_item_split: '<li class="col-12 col-lg-4">'
+    index_item_regex: '<a href="(?P<url>/lu/careers/our-vacant-positions/[^"]+)"> ?<h3[^>]*> ?(?P<title>[^<]+?) ?</h3>(?:.*?(?P<location>Luxembourg))?'
+    fetch_pages: false
+    job_url_pattern: "bsp\\.lu/lu/careers/our-vacant-positions/"
+  careers_url: https://www.bsp.lu/lu/careers
+  active: true
+  notes: "Drupal site, no ATS; vacancies are teasers on the careers page (4 on 2026-12-08). Single-office firm, so the location is the word Luxembourg taken from the teaser text. No posting date. A bare \"Intern\" title is dropped by the classifier."
+
+- name: NautaDutilh
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.nautadutilh.com/en/luxembourg/our-careers/
+  active: true
+  notes: "Bespoke careers site (Django-style); the Luxembourg job list is loaded by JavaScript from /en/luxembourg/our-careers/filter?page=1, which answers JSON only with an X-Requested-With header (404 otherwise) - not reachable by config (5 roles on 2026-12-08). sitemap.xml and the static /our-jobs/ pages are a stale legacy copy; the Luxembourg landing page shows 3 featured vacancies only."
+
+- name: Ogier
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.ogier.com/sitemap.xml
+    job_url_pattern: "careers\\.ogier\\.com/postings/"
+    max_new_pages: 60
+  careers_url: https://careers.ogier.com/
+  active: true
+  notes: "Pinpoint ATS (careers.ogier.com); posting pages are in sitemap.xml and carry JSON-LD (38 roles worldwide on 2026-12-08, mostly Cayman / Jersey / Guernsey / BVI / Hong Kong). The location is often only an ISO country code (KY, HK, LU) or an offshore town (St Helier, JE): Luxembourg rows come out with country LU and no city, London rows with the city. /jobs.rss exists but has no location field."
+
+- name: Maples Group
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://maplesgroupcareers.ttcportals.com/
+  active: true
+  notes: "Symphony Talent portal (maplesgroupcareers.ttcportals.com) behind a Cloudflare managed challenge - HTTP 403 for plain HTTP clients, robots.txt and sitemap.xml included."
+
+- name: Stibbe
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.stibbe.com/careers/luxembourg/vacancies
+    index_item_regex: '<a href="(?P<url>/careers/(?P<location>luxembourg)/vacancies/[^"/]+)"> ?<article[^>]*> ?<h2> ?<span[^>]*>(?P<title>[^<]+)</span>'
+    fetch_pages: false
+    job_url_pattern: "stibbe\\.com/careers/luxembourg/vacancies/[^/]+$"
+  careers_url: https://www.stibbe.com/careers/luxembourg/vacancies
+  active: true
+  notes: "Drupal site, no ATS; Luxembourg vacancies read from the listing page, location taken from the URL (1 role on 2026-12-08, \"Internship Luxembourg\", which the classifier drops as non-legal). Amsterdam is on werkenbijstibbe.nl, Brussels on /careers/brussels (not tracked). No posting date."
+
+- name: BonelliErede
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.belex.com/joinus/
+  active: true
+  notes: "Legacy HCM portal (careers.belex.com/hcmcv/RecruitmentWeb2/CznWfResearch.asp, JobType=COLLAB for lawyers / DIPEND for staff). It lists only standing application channels (Stagisti, Praticanti, Avvocati/Commercialisti, Business Professional) opened through javascript: links - no per-job pages, no feed."
+
+- name: Chiomenti
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.chiomenti.net/en/professionals/work-with-us/
+  active: true
+  notes: "SuccessFactors legacy career portal (career2.successfactors.eu/career?company=chiomentis), rendered by JavaScript. Its XML feed (...&career_ns=job_listing_summary&resultType=XML, 10 roles on 2026-12-08) has only JobTitle, ReqId and the description - no link and no location - so the RSS reader skips every item. A job page would be career?company=chiomentis&career_ns=job_listing&career_job_req_id=<ReqId>; needs a small adapter change."
+
+- name: Gianni & Origoni
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.gop.it/recruiting.php?lang=eng
+  active: true
+  notes: "No job list at all: the recruiting page only gives e-mail addresses for spontaneous applications (recruiting-milan@ / recruiting-rome@ / recruiting-staff@)."
+
+- name: Legance
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.legance.com/join-our-team/
+      - https://www.legance.com/join-our-team/page/2/
+      - https://www.legance.com/join-our-team/page/3/
+    index_item_split: '<div class="office-item posizioneAperta'
+    index_item_regex: '<span class="office-location[^>]*>(?P<location>[^<]+?) ?</span> ?<h2[^>]*>(?P<title>[^<]+)</h2>.*?href="(?P<url>https://recruiting\.legance\.it/job-details/[0-9a-f-]+)"'
+    fetch_pages: false
+    job_url_pattern: "recruiting\\.legance\\.it/job-details/"
+  careers_url: https://www.legance.com/join-our-team/
+  active: true
+  notes: "Vacancies are cards on the WordPress join-our-team page (2 pages on 2026-12-08, page 3 listed as headroom) linking to the firm's own recruiting.legance.it portal (a JavaScript app, not read). Title and office from the card; no posting date. 12 cards gave 9 postings - one card has no link and two cards share one link, so those are lost."
+
+- name: PedersoliGattai
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://pglex.it/lavora-con-noi/
+    index_item_split: '<div class="card quadrato">'
+    index_item_regex: '<a href="(?P<url>https://pglex\.it/lavora-con-noi/\?job=\d+)" class="btn.*?<span class="card-item__date">(?P<posted>[\d.]+)</span>.*?<a [^>]*class="card-item__description">(?P<title>[^<]+)</a>'
+    fetch_pages: false
+    job_url_pattern: "pglex\\.it/lavora-con-noi/\\?job=\\d+"
+  careers_url: https://pglex.it/lavora-con-noi/
+  active: true
+  notes: "WordPress site; open positions are cards with title and date on lavora-con-noi (7 on 2026-12-08). The office (Milano / Roma / Torino) is only on the ?job= detail page, whose <title> is generic, so the listing is read alone and every row has an unknown location."
+
+- name: Gatti Pavesi Bianchi Ludovici
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    rss_url: https://www.gpblex.it/en/job/feed/
+    job_url_pattern: "gpblex\\.it/en/job/"
+  careers_url: https://www.gpblex.it/en/job/
+  active: true
+  notes: "WordPress site with a `job` post type; its RSS feed is read directly (2 roles on 2026-12-08). The feed has no office, so every row has an unknown location (offices are Milan, Rome, London)."
+
+- name: ADVANT Nctm
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.advant-nctm.com/lavora-con-noi/posizioni-aperte
+    index_item_split: '<div class="cards swiper-slide cardSlider">'
+    index_item_regex: '<div class="title">(?P<title>[^<]+)</div>.*?href="(?P<url>/careers/job-detail/[^"]+)"'
+    fetch_pages: false
+    job_url_pattern: "advant-nctm\\.com/careers/job-detail/"
+  careers_url: https://www.advant-nctm.com/lavora-con-noi/posizioni-aperte
+  active: true
+  notes: "TYPO3 site, no ATS; open positions are cards on the Italian posizioni-aperte page (7 on 2026-12-08; the English job-offer page is only an application form). The office is only on the detail page, whose <title> is generic (\"Job Detail\"), so every row has an unknown location (offices are Milan, Rome, Genoa). No posting date; two cards with the same title merge into one row."
+
+# ---- Corporate services with legal / company-secretarial teams (added 2026-12-08)
+- name: Vistra
+  priority: 1
+  group: corporate
+  ats: sitemap
+  config:
+    rss_url: "https://careers.vistra.com/services/rss/job/?locale=en_US&keywords=(Luxembourg)+OR+(London)+OR+(Milan)"
+    job_url_pattern: "careers\\.vistra\\.com/job/"
+  careers_url: https://careers.vistra.com/
+  active: true
+  notes: "SuccessFactors career site (careers.vistra.com, 156 jobs worldwide in sitemap.xml). Job pages carry no location metadata and the search page is JavaScript, so the RSS feed is used with a keyword filter; the location is the country code in the title, e.g. \"(LU)\" (9 Luxembourg roles on 2026-12-08, none for London or Milan, none classified as legal). The feed returns at most 20 items. Existing fund administrators in the registry use group corporate."
+
+- name: TMF Group
+  priority: 1
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - "https://tmf.avature.net/careersmarketplace/SearchJobs/Luxembourg?jobRecordsPerPage=6&jobOffset=0"
+      - "https://tmf.avature.net/careersmarketplace/SearchJobs/Luxembourg?jobRecordsPerPage=6&jobOffset=6"
+      - "https://tmf.avature.net/careersmarketplace/SearchJobs/Luxembourg?jobRecordsPerPage=6&jobOffset=12"
+      - "https://tmf.avature.net/careersmarketplace/SearchJobs/London?jobRecordsPerPage=6&jobOffset=0"
+      - "https://tmf.avature.net/careersmarketplace/SearchJobs/London?jobRecordsPerPage=6&jobOffset=6"
+      - "https://tmf.avature.net/careersmarketplace/SearchJobs/Milan?jobRecordsPerPage=6&jobOffset=0"
+      - "https://tmf.avature.net/careersmarketplace/SearchJobs/Milan?jobRecordsPerPage=6&jobOffset=6"
+    job_url_pattern: "tmf\\.avature\\.net/careersmarketplace/JobDetail/"
+    location_regex: 'field__label">\s*Location\s*</div>\s*<div[^>]*>\s*([^<]+?)\s*</div>'
+  careers_url: https://tmf.avature.net/careersmarketplace
+  active: true
+  notes: "Avature portal (tmf.avature.net/careersmarketplace, 197 jobs worldwide, 6 per page, location filter is JavaScript-only). Read through the keyword search pages for Luxembourg / London / Milan (12 distinct jobs on 2026-12-08; extra offsets listed as headroom), then each JobDetail page (JSON-LD plus the Location field). The keyword search is full-text, so a few other offices come along and are dropped by the scope filter. curl with LibreSSL fails the TLS handshake on this host; httpx is fine. Existing fund administrators in the registry use group corporate."

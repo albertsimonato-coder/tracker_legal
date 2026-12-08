@@ -1,0 +1,602 @@
+# Legal Radar profile: what counts as a legal role, where, and what a good fit looks like.
+# All classification keywords and score weights live here so you can tune without code changes.
+
+new_window_days: 7          # "new" = first_seen within this many days and status = open
+
+# Scope: postings outside this are not stored at all (they never reach the database or the
+# pages). Rows stored before a scope change are not deleted; being "unseen" they close after two
+# runs like any withdrawn posting. Set `enabled: false` to store everything again.
+scope:
+  enabled: true
+  countries: [GB, IT, LU]
+  keep_unknown_country: true      # no location given, or a vague one ("2 Locations") -> keep
+  cities: [London, Milan, Luxembourg]
+  keep_unknown_city: true         # "United Kingdom" / "Italy" with no city, or remote -> keep
+  keep_unrecognised_places: false # "Austin, Texas", "St Helier": a place, but not one of ours
+  exclude_functions: [non_legal]  # only legal roles are stored (see legal_rules below)
+  exclude_employment_types: []    # e.g. [senior] to drop senior roles, [internship] to drop stages
+
+# Morning digest (python -m radar digest): top openings new since the last run, by fit score.
+digest:
+  max_items: 25
+  min_fit: 40
+
+cities:
+  # city -> weight (0..1). Also the cities preferred when a posting lists several locations.
+  London: 1.0
+  Luxembourg: 1.0
+  Milan: 0.85
+other_city_weight: 0.15
+unknown_city_weight: 0.4    # location could not be parsed (keep visible, do not punish too hard)
+remote_weight: 0.5
+
+countries_bonus:            # small bonus if city unknown but country matches
+  GB: 0.6
+  LU: 0.9                   # Luxembourg the country is, in practice, Luxembourg the city
+  IT: 0.5
+
+employment_types:           # weight 0..1 -- tune to the level you are applying at
+  junior: 1.0
+  trainee: 0.9
+  counsel: 0.85
+  paralegal: 0.7
+  internship: 0.6
+  senior: 0.4
+  other: 0.6
+
+functions:                  # practice area, weight 0..1 -- corporate first
+  corporate_ma: 1.0
+  funds: 0.9
+  banking_finance: 0.9
+  governance: 0.8
+  commercial: 0.8
+  general: 0.8
+  regulatory: 0.65
+  real_estate: 0.5
+  tax: 0.5
+  ip_data: 0.5
+  employment: 0.45
+  disputes: 0.45
+  non_legal: 0.0            # excluded by scope anyway
+
+weights:                    # how much each component contributes to the 0-100 score (sum ~ 100)
+  city: 20
+  employment_type: 25
+  function: 30
+  keywords: 10
+  recency: 15               # applying early matters: a posting loses half of this every 14 days
+
+recency_half_life_days: 14  # recency component decays with posted_at (or first_seen if missing)
+
+# Free-text keywords that boost the score when found in title/department/snippet. Case-insensitive.
+keywords_boost:
+  - corporate
+  - m&a
+  - mergers
+  - acquisitions
+  - private equity
+  - transactional
+  - company law
+  - corporate law
+  - corporate governance
+  - joint venture
+  - newly qualified
+  - nq
+  - junior
+  - trainee
+  - italian
+  - italiano
+  - french
+  - english law
+keywords_penalty:
+  - senior
+  - director
+  - vice president
+  - managing director
+  - head of
+  - general counsel
+  - partner
+  - principal
+  - "10+ years"
+  - "8+ years"
+  - "7+ years"
+  - secretary              # legal secretary / PA roles; "company secretary" also takes the hit
+
+# ---------------------------------------------------------------------------
+# What is a legal role. A posting is legal when
+#   - its title contains one of `include` (after the look-alikes in `exclude` are removed), or
+#   - its department matches `departments` and its title names none of `department_blockers`.
+# Keywords are case-insensitive whole words; a trailing * makes it a prefix (jurist* = juriste).
+# ---------------------------------------------------------------------------
+legal_rules:
+  include:
+    - legal
+    - law
+    - lawyer*
+    - counsel
+    - solicitor*
+    - barrister*
+    - attorney*
+    - paralegal*
+    - training contract
+    - vacation scheme
+    - litigation
+    - litigator*
+    - company secretar*
+    - corporate secretar*
+    - cosec
+    - board secretar*
+    - corporate governance
+    - entity management
+    - entity governance
+    - documentation negotiator*
+    - isda
+    # Italian
+    - legale
+    - legali
+    - giurist*
+    - giuridic*
+    - avvocat*
+    - pratica forense
+    - affari societari
+    - segreteria societaria
+    # French / German (Luxembourg)
+    - jurist*
+    - juridique*
+    - avocat*
+    - notaire*
+    - rechtsanw*
+    - rechtsabteilung
+  exclude:                  # look-alikes, removed before the include test
+    - legal entity
+    - legal entities
+    - legal & compliance    # a mixed department label in a title says nothing about the role
+    - legal and compliance
+    - legal, compliance
+    - legal / compliance
+    - legal/compliance
+    - legal & general
+    - legal and general
+    - law enforcement
+    - non-legal
+    - non legal
+    - law 68/99             # Italian "protected categories" note appended to any job title
+    - law 68
+    - legge 68/99
+    - legge 68
+    - l. 68/99
+  departments:
+    - legal
+    - general counsel
+    - law
+    - legale
+    - affari legali
+    - juridique
+    - company secretar*
+    - corporate secretar*
+  title_blockers:           # never legal, even with a legal word in the title
+    - developer*
+    - software
+    - servicenow
+    - data scientist*
+    - data engineer*
+    # support and business-services jobs, at law firms and in legal departments alike
+    - legal secretar*
+    - legal pa
+    - personal assistant
+    - executive assistant
+    - team assistant
+    - assistenz
+    - recruiter*
+    - recruitment
+    - talent acquisition
+    - business development
+    - business partner
+    - marketing
+    - training manager
+    - product manager
+    - biller*
+    - billing
+    - ebilling
+    - e-billing
+    - receptionist*
+  law_firm_titles:          # only for employers with `group: law_firm`: fee-earner titles
+    - associate*
+    - trainee*
+    - partner*
+    - of counsel
+    - vacation scheme
+    - fee earner*
+    - praticante
+    - collaborat*
+    - stagiaire*
+    - stage
+    - intern
+    - interns
+    - internship*
+    - student*
+  law_firm_blockers:        # ... unless the title is a business-services job
+    - marketing
+    - business development
+    - hr
+    - human resources
+    - recruit*
+    - talent
+    - it
+    - help desk
+    - service desk
+    - facilities
+    - reception*
+    - billing
+    - accounts
+    - finance manager
+    - finance analyst
+    - financial controller
+    - pricing
+    - office manager
+    - document production
+    - learning & development
+    - learning and development
+    - personal assistant
+    - executive assistant
+    - secretar*
+  # A department match alone is not enough when the department is mixed ("Legal & Compliance")
+  # or the title names another profession: these words block it, in the title or the department.
+  department_blockers:
+    - compliance
+    - risk
+    - audit*
+    - kyc
+    - aml
+    - financial crime
+    - sanctions
+    - fraud
+    - tax
+    - executive assistant
+    - personal assistant
+    - team assistant
+    - administrative assistant
+    - receptionist
+    - engineer*
+    - developer*
+    - project manager
+    - programme manager
+    - program manager
+    - business manager
+    - product manager
+    - accountant*
+    - finance
+    - hr
+    - human resources
+    - recruiter
+    - marketing
+    - sales
+
+# ---------------------------------------------------------------------------
+# Level. Lists are matched (case-insensitive, whole words) against the title first, then the
+# department, then multi-word phrases against the description snippet. Order of the lists =
+# priority when several match; a "junior" title that also carries a senior word is senior
+# ("Senior Legal Analyst"). A PQE range in the title overrides: NQ-2 junior, 3-5 counsel, 6+ senior.
+# ---------------------------------------------------------------------------
+employment_type_rules:
+  trainee:
+    - training contract
+    - trainee solicitor
+    - trainee lawyer
+    - solicitor apprentice*
+    - avocat stagiaire
+    - avocat-stagiaire
+    - avocate stagiaire
+    - praticante
+    - pratica forense
+    - rechtsreferendar*
+    - referendar*
+    - graduate programme
+    - graduate program
+    - graduate scheme
+    - trainee
+    - trainees
+    - graduate
+    - apprentice*
+  internship:
+    - vacation scheme
+    - summer associate
+    - summer internship
+    - spring week
+    - insight programme
+    - insight program
+    - work experience
+    - industrial placement
+    - intern
+    - interns
+    - internship
+    - stage
+    - stagiaire
+    - tirocinio
+    - tirocinante
+    - praktikum
+    - praktikant*
+    - werkstudent*
+    - placement
+    - summer
+    - scheme
+    - vie
+    - v.i.e
+  paralegal:
+    - paralegal*
+    - legal assistant
+    - legal secretar*
+    - legal administrator
+    - legal admin
+    - legal support
+    - legal clerk
+    - law clerk
+    - legal pa
+    - legal executive assistant
+    - legal team assistant
+    - assistant juridique
+    - assistante juridique
+    - secrétaire juridique
+    - segretaria legale
+    - document review
+    - case handler
+  junior:
+    - junior
+    - newly qualified
+    - nq
+    - avp                   # "Assistant Vice President" is rewritten to AVP before matching
+    - entry level
+    - entry-level
+    - neolaureat*
+    - legal analyst
+    - assistant legal counsel
+    - assistant counsel
+    - assistant company secretar*
+    - analyst
+    - assistant
+  senior:
+    - senior
+    - sr
+    - general counsel
+    - head of
+    - head
+    - deputy
+    - director
+    - managing director
+    - executive director
+    - vice president
+    - vp
+    - svp
+    - evp
+    - partner
+    - principal
+    - lead
+    - chief
+    - of counsel
+    - managing associate
+    - manager
+    - responsabile
+    - direttore
+    - directeur
+    - directrice
+    - "10+ years"
+    - "8+ years"
+    - "7+ years"
+  counsel:
+    - counsel
+    - lawyer*
+    - solicitor*
+    - attorney*
+    - barrister*
+    - associate*
+    - avvocat*
+    - avocat*
+    - jurist*
+    - giurist*
+    - legal officer
+    - legal advisor
+    - legal adviser
+    - legal specialist
+    - legal expert
+    - legal consultant
+    - rechtsanw*
+    - company secretar*
+    - corporate secretar*
+    - documentation negotiator*
+    - specialista legale
+
+# ---------------------------------------------------------------------------
+# Practice area, only looked at once a posting has passed legal_rules. Order of the lists =
+# priority: the distinctive specialisms first, then the transactional areas, then commercial.
+# A legal role that matches none of them is "general".
+# ---------------------------------------------------------------------------
+function_rules:
+  governance:
+    - company secretar*
+    - corporate secretar*
+    - cosec
+    - board secretar*
+    - corporate governance
+    - governance
+    - entity management
+    - entity governance
+    - affari societari
+    - segreteria societaria
+  regulatory:
+    - financial regulation
+    - financial services regulat*
+    - regulatory
+    - regulation
+    - compliance
+    - financial crime
+    - aml
+    - sanctions
+    - prudential
+    - public policy
+    - government affairs
+    - antitrust
+    - competition law
+    - competition
+    - regolamentare
+    - amministrativo
+    - ambientale
+    - environmental
+  real_estate:
+    - real estate
+    - property
+    - immobili*
+    - construction
+  disputes:
+    - litigation
+    - litigator*
+    - dispute resolution
+    - disputes
+    - arbitration
+    - investigations
+    - enforcement
+    - contentious
+    - contenzioso
+    - contentieux
+  employment:
+    - employment law
+    - employment lawyer
+    - employment counsel
+    - employment
+    - labour law
+    - labor law
+    - labour
+    - giuslavorist*
+    - diritto del lavoro
+    - lavoro
+    - arbeitsrecht
+    - droit social
+    - droit du travail
+    - pensions
+  tax:
+    - tax
+    - taxation
+    - fiscal*
+    - tributari*
+    - steuerrecht
+  ip_data:
+    - intellectual property
+    - ip
+    - data protection
+    - data privacy
+    - privacy
+    - gdpr
+    - technology
+    - tech
+    - artificial intelligence
+    - cyber
+    - trade mark*
+    - trademark*
+    - patent*
+    - proprietà intellettuale
+    - propriété intellectuelle
+  funds:
+    - investment funds
+    - fund formation
+    - fund structuring
+    - private funds
+    - investment management
+    - asset management
+    - funds
+    - fund
+    - ucits
+    - aifm
+    - aif
+    - fonds d'investissement
+    - fondi di investimento
+    - fondi
+  banking_finance:
+    - banking & finance
+    - banking and finance
+    - capital markets
+    - debt capital markets
+    - structured finance
+    - structured products
+    - leveraged finance
+    - acquisition finance
+    - project finance
+    - asset finance
+    - trade finance
+    - corporate & investment bank*
+    - corporate and investment bank*
+    - investment bank*
+    - corporate bank*
+    - transaction banking
+    - private bank*
+    - wealth management
+    - financial markets
+    - global markets
+    - master agreement*
+    - documentation negotiator*
+    - transaction management
+    - fixed income
+    - dcm
+    - ecm
+    - cib
+    - isda
+    - securiti*
+    - derivatives
+    - negotiator*
+    - markets
+    - trading
+    - loan*
+    - lending
+    - credit
+    - restructuring
+    - insolvency
+    - banking
+    - treasury
+    - financing
+    - finance
+    - equities
+    - commodit*
+    - payments
+    - finanza strutturata
+    - bancario
+    - bancari*
+    - bancaire*
+    - finanziari*
+    - financier*
+    - mercati
+    - bankrecht
+  corporate_ma:
+    - m&a
+    - mergers
+    - acquisitions
+    - private equity
+    - venture capital
+    - corporate finance
+    - corporate law
+    - corporate lawyer
+    - corporate counsel
+    - corporate legal
+    - corporate associate
+    - corporate transactions
+    - corporate development
+    - company law
+    - joint venture*
+    - droit des sociétés
+    - droit des affaires
+    - diritto societario
+    - transactional
+    - transactions
+    - societari*
+    - fusioni e acquisizioni
+    - gesellschaftsrecht
+    - corporate
+  commercial:
+    - commercial contracts
+    - it contracts
+    - supply chain
+    - commercial
+    - contracts
+    - contract
+    - contrattualistic*
+    - procurement
+    - outsourcing
+    - vendor
+    - sourcing
