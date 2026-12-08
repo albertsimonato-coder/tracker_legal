@@ -2240,7 +2240,7 @@
   ats: manual
   careers_url: https://www.dsm.legal/
   active: true
-  notes: "dsm.legal presents a TLS certificate chain that does not verify (unable to get local issuer certificate); verification is not switched off. Roles are also announced as PDFs on the Luxembourg Bar's site (barreau.lu), applications by e-mail. Luxembourg."
+  notes: "Not inventoried yet. The cloud run of 2026-12-08 could not verify the site's certificate chain, but dsm.legal answers normally from an ordinary connection; openings are announced as news posts (e.g. /en/join-our-team-dsm-avocats-a-la-cour-is-hiring/) and as PDFs on barreau.lu. Luxembourg."
 
 - name: Wildgen
   priority: 1
@@ -2278,9 +2278,9 @@
   priority: 1
   group: law_firm
   ats: manual
-  careers_url: https://www.orsingher.com/careers/
+  careers_url: https://orsingher.com/it/career-opportunities/
   active: true
-  notes: "orsingher.com resolves but the server closes the connection (HTTP/2 PROTOCOL_ERROR, empty reply over HTTP/1.1) on every attempt; orsingherortu.com is not reachable. Careers page not seen. Milan."
+  notes: "Not inventoried yet. The cloud run of 2026-12-08 could not connect, but orsingher.com answers normally from an ordinary connection; the careers page is orsingher.com/it/career-opportunities/. Milan."
 
 - name: Portolano Cavallo
   priority: 1

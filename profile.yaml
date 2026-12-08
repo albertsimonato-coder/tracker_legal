@@ -219,6 +219,10 @@ legal_rules:
     - e-billing
     - receptionist*
     - resourcing
+    - cashier*
+    - accounting
+    - accountant*
+    - product owner
     - internal communications
     - corporate communications
     - ufficio amministrazione

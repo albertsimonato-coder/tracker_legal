@@ -86,8 +86,8 @@ at most one request per second to the same host, 20 s timeout):
    all tonight's live entries is fine; use `-v` to debug one). A live entry must return
    postings without errors; note the posting count and how many rows survived the scope filter
    (the run log prints one line per source, `Name: K kept of N read`). Look at the kept rows
-   of each new source (`sqlite3 data/radar.sqlite "select title, city from openings where
-   company_name = '...'"`). Rows in the wrong city or with a broken title mean the entry is
+   of each new source (table `openings`, columns `title`, `city`, `company_name` in
+   `data/radar.sqlite`; use Python's `sqlite3` module if the `sqlite3` command is missing). Rows in the wrong city or with a broken title mean the entry is
    wrong: fix the config. Rows that are in the right city but are not legal roles (a law
    firm's HR, communications or finance jobs) come from the classifier, not from your entry:
    leave them, do not edit `profile.yaml`, and list their titles in your final report so the
@@ -97,11 +97,26 @@ at most one request per second to the same host, 20 s timeout):
 6. Network trouble is not a verdict on a site. If a request fails with a timeout, DNS error or
    "network is unreachable", wait a minute and retry (up to three times), and re-run at the end
    any source that failed for that reason. Only mark an employer `manual` for what the site
-   itself answers. These are the site's own answers, not network trouble: one hostname that
-   has no DNS record while other hosts resolve, an expired or otherwise invalid TLS
-   certificate, a 403 or a bot-challenge page. Never switch off certificate verification
-   (`curl -k`, `verify=False`); such a site is `manual` with the reason.
-7. Adapter code: only if an ATS kind appears for two or more employers tonight and none of the
+   itself answers. These are the site's own answers, not network trouble: an HTTP status
+   (403, 401, an empty 202 bot challenge), one hostname that has no DNS record while other
+   hosts resolve, an expired TLS certificate. Never switch off certificate verification
+   (`curl -k`, `verify=False`).
+   Failures below HTTP are different when you run in a cloud sandbox: "CONNECT tunnel failed",
+   a proxy 502, a reset or empty reply, "unable to get local issuer certificate". Sites that
+   failed this way have turned out to work from an ordinary connection, so they say nothing
+   about the employer. Do not add such an employer to `companies.yaml`: move its row from its
+   tier to the "Retry from another network" table of `backlog.md` (create it just above
+   "Processed" if missing: Company, Group, Priority, Date, What failed). It still counts as
+   one of tonight's 20.
+7. Effort before `manual`. `manual` is for employers you have actually looked at, not for the
+   first URL that failed. Before settling on it you must have: opened the careers page and
+   every job-ish link on it (lawyers, business services, early careers, per-country pages);
+   searched the web for the employer's vacancies page and application portal (the apply link
+   usually reveals the ATS host); tried `/sitemap.xml` and `/robots.txt`; and probed the
+   slug-based boards with the obvious slugs. Say in `notes` what you tried. A batch normally
+   takes about an hour; one that is done in a quarter of that with most rows `manual` was not
+   tried hard enough.
+8. Adapter code: only if an ATS kind appears for two or more employers tonight and none of the
    existing adapters fits, you may add a small `kind` to `src/radar/adapters/custom.py`
    following the existing ones, with a recorded fixture in `tests/fixtures/` and a test in
    `tests/test_adapters_more.py`. Keep it under ~80 lines, run `pytest -q` and
