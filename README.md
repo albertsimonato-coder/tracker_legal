@@ -122,7 +122,10 @@ while business-services jobs (marketing, HR, IT) are still dropped. At every oth
 title or the department has to say "legal" in some form.
 
 `wishlist.md` is a plain table for employers you would like added; fill it in and ask for them
-to be added.
+to be added. `backlog.md` is the longer queue: 500 employers that hire for legal roles in the
+three cities (law firms first, then corporate-services groups, financial institutions,
+corporates and regulators). The routine in `docs/routine-add-employers.md` works through it 20
+at a time: it finds each careers portal, adds the entry, scans it once and records the result.
 
 ## How open / closed / new works
 

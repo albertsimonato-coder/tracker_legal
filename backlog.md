@@ -1,0 +1,568 @@
+# Legal Radar employer backlog
+
+The queue the evening routine works through: 500 employers that hire for legal roles in
+London, Luxembourg or Milan and are not in the tracker yet. Every evening the routine takes 20
+rows (after any rows you left in `wishlist.md`), finds each employer's careers portal, adds it
+to `companies.yaml`, scans it once, and moves the row to the "Processed" table at the bottom.
+
+The 20 are spread over the tiers so that every city moves forward each evening: 8 from tier 1,
+4 from tier 2, 3 from tier 3, 2 from tier 4 and 1 each from tiers 5, 6 and 7, always the first
+rows of the tier. When a tier is empty its share goes to the first tier that still has rows.
+
+You can edit this file freely: add rows, delete rows you do not want, reorder, or move a row to
+the top of its tier to get it added tonight. `wishlist.md` still works and is always processed
+first.
+
+Columns: **Company** as you would say it; **Group** `law_firm` for a law firm (there "Associate"
+or "Trainee" counts as a legal role), otherwise one of `bank`, `boutique`, `asset_manager`,
+`commodities`, `exchange`, `prop_trading`, `advisory`, `corporate`; **Priority** `1` = scanned
+daily, `2` = Mondays; **Hint** an optional careers URL or note. Leave a row's Hint empty to let
+the routine find the portal.
+
+The list was drawn up from general knowledge of the three markets on 2026-12-08, not from a
+ranking: a firm may have merged, changed name or closed an office since. The routine records
+what it actually finds.
+
+## Tier 1: London law firms
+
+| Company | Group | Priority | Hint |
+|---|---|---|---|
+| Addleshaw Goddard | law_firm | 1 | London; also a Luxembourg office |
+| Eversheds Sutherland | law_firm | 1 | London, Luxembourg, Milan |
+| Pinsent Masons | law_firm | 1 | London, Luxembourg |
+| Bird & Bird | law_firm | 1 | London, Luxembourg, Milan |
+| Taylor Wessing | law_firm | 1 |  |
+| Osborne Clarke | law_firm | 1 | London, Milan |
+| Stephenson Harwood | law_firm | 1 |  |
+| Charles Russell Speechlys | law_firm | 1 | London, Luxembourg |
+| Fieldfisher | law_firm | 1 | London, Luxembourg, Milan |
+| Mishcon de Reya | law_firm | 1 |  |
+| Bryan Cave Leighton Paisner (BCLP) | law_firm | 1 |  |
+| Mayer Brown | law_firm | 1 |  |
+| Reed Smith | law_firm | 1 |  |
+| Jones Day | law_firm | 1 | London, Milan |
+| Squire Patton Boggs | law_firm | 1 | London, Milan |
+| Sidley Austin | law_firm | 1 |  |
+| Weil, Gotshal & Manges | law_firm | 1 |  |
+| Simpson Thacher & Bartlett | law_firm | 1 | London, Luxembourg |
+| Sullivan & Cromwell | law_firm | 1 |  |
+| Davis Polk & Wardwell | law_firm | 1 |  |
+| Cleary Gottlieb Steen & Hamilton | law_firm | 1 | London, Milan |
+| Debevoise & Plimpton | law_firm | 1 | London, Luxembourg |
+| Paul, Weiss | law_firm | 1 |  |
+| Milbank | law_firm | 1 |  |
+| Ropes & Gray | law_firm | 1 |  |
+| Gibson Dunn | law_firm | 1 |  |
+| Dechert | law_firm | 1 | London, Luxembourg |
+| Goodwin | law_firm | 1 | London, Luxembourg |
+| Proskauer | law_firm | 1 |  |
+| Willkie Farr & Gallagher | law_firm | 1 | London, Milan |
+| Paul Hastings | law_firm | 1 |  |
+| Akin | law_firm | 1 |  |
+| King & Spalding | law_firm | 1 |  |
+| Cooley | law_firm | 1 |  |
+| Orrick | law_firm | 1 | London, Milan |
+| Covington & Burling | law_firm | 1 |  |
+| Morrison Foerster | law_firm | 1 |  |
+| McDermott Will & Schulte | law_firm | 1 | London, Milan |
+| Fried Frank | law_firm | 1 |  |
+| Cadwalader, Wickersham & Taft | law_firm | 1 |  |
+| Cravath, Swaine & Moore | law_firm | 1 |  |
+| Winston & Strawn | law_firm | 1 |  |
+| K&L Gates | law_firm | 1 | London, Milan |
+| Greenberg Traurig | law_firm | 1 | London, Milan |
+| Morgan Lewis | law_firm | 1 |  |
+| Clyde & Co | law_firm | 1 |  |
+| Gowling WLG | law_firm | 1 |  |
+| Watson Farley & Williams | law_firm | 1 | London, Milan |
+| HFW (Holman Fenwick Willan) | law_firm | 1 |  |
+| Withers | law_firm | 1 | London, Milan |
+| Burges Salmon | law_firm | 1 |  |
+| Bristows | law_firm | 1 |  |
+| Farrer & Co | law_firm | 1 |  |
+| Forsters | law_firm | 1 |  |
+| Howard Kennedy | law_firm | 1 |  |
+| Lewis Silkin | law_firm | 1 |  |
+| RPC | law_firm | 1 |  |
+| DAC Beachcroft | law_firm | 1 |  |
+| Kennedys | law_firm | 1 |  |
+| DWF | law_firm | 1 | London, Milan |
+| Womble Bond Dickinson | law_firm | 1 |  |
+| Shoosmiths | law_firm | 1 |  |
+| Irwin Mitchell | law_firm | 1 |  |
+| TLT | law_firm | 1 |  |
+| Trowers & Hamlins | law_firm | 1 |  |
+| Penningtons Manches Cooper | law_firm | 1 |  |
+| Wedlake Bell | law_firm | 1 |  |
+| Russell-Cooke | law_firm | 1 |  |
+| Kingsley Napley | law_firm | 1 |  |
+| Fladgate | law_firm | 1 |  |
+| Harbottle & Lewis | law_firm | 1 |  |
+| Bates Wells | law_firm | 1 |  |
+| Boodle Hatfield | law_firm | 1 |  |
+| Baker Botts | law_firm | 1 |  |
+| Vinson & Elkins | law_firm | 1 |  |
+| Arnold & Porter | law_firm | 1 |  |
+| Faegre Drinker | law_firm | 1 |  |
+| Katten | law_firm | 1 |  |
+| Haynes Boone | law_firm | 1 |  |
+| Duane Morris | law_firm | 1 |  |
+| Crowell & Moring | law_firm | 1 |  |
+| Steptoe | law_firm | 1 |  |
+| Wilson Sonsini | law_firm | 1 |  |
+| Bracewell | law_firm | 1 |  |
+| Curtis, Mallet-Prevost, Colt & Mosle | law_firm | 1 | London, Milan |
+| Brown Rudnick | law_firm | 1 |  |
+| McGuireWoods | law_firm | 1 |  |
+| Holland & Knight | law_firm | 1 |  |
+| Sheppard Mullin | law_firm | 1 |  |
+| Dorsey & Whitney | law_firm | 1 |  |
+| WilmerHale | law_firm | 1 |  |
+| Hunton Andrews Kurth | law_firm | 1 |  |
+| Pillsbury | law_firm | 1 |  |
+| Troutman Pepper Locke | law_firm | 1 |  |
+| Cahill Gordon & Reindel | law_firm | 1 |  |
+| Alston & Bird | law_firm | 1 |  |
+| Mintz | law_firm | 1 |  |
+| Quinn Emanuel | law_firm | 1 |  |
+| Walkers | law_firm | 1 | London, Luxembourg |
+| Carey Olsen | law_firm | 1 | London, Luxembourg |
+| Mourant | law_firm | 1 | London, Luxembourg |
+| Harneys | law_firm | 1 | London, Luxembourg |
+| Appleby | law_firm | 1 |  |
+| Conyers | law_firm | 1 |  |
+| Bedell Cristin | law_firm | 1 |  |
+| Collas Crill | law_firm | 1 |  |
+| Collyer Bristow | law_firm | 1 |  |
+| Payne Hicks Beach | law_firm | 1 |  |
+| Wiggin | law_firm | 1 |  |
+| Sheridans | law_firm | 1 |  |
+| Druces | law_firm | 1 |  |
+| Edwin Coe | law_firm | 1 |  |
+| Keystone Law | law_firm | 1 |  |
+| gunnercooke | law_firm | 1 |  |
+| Hill Dickinson | law_firm | 1 |  |
+| Weightmans | law_firm | 1 |  |
+| Browne Jacobson | law_firm | 1 |  |
+| Mills & Reeve | law_firm | 1 |  |
+| Freeths | law_firm | 1 |  |
+| Shepherd and Wedderburn | law_firm | 1 |  |
+| Dickson Minto | law_firm | 1 |  |
+| Michelmores | law_firm | 1 |  |
+| Marriott Harrison | law_firm | 1 |  |
+| Lawrence Stephens | law_firm | 1 |  |
+| Spencer West | law_firm | 1 |  |
+| Fox Williams | law_firm | 1 |  |
+| Blake Morgan | law_firm | 1 |  |
+| Birketts | law_firm | 1 |  |
+| Winckworth Sherwood | law_firm | 1 |  |
+| Devonshires | law_firm | 1 |  |
+| Bevan Brittan | law_firm | 1 |  |
+| Gateley | law_firm | 1 |  |
+| Knights | law_firm | 1 |  |
+| Seddons GSC | law_firm | 1 |  |
+| Teacher Stern | law_firm | 1 |  |
+| Joelson | law_firm | 1 |  |
+| Cripps | law_firm | 1 |  |
+| Stewarts | law_firm | 1 |  |
+| Signature Litigation | law_firm | 1 |  |
+| Enyo Law | law_firm | 1 |  |
+| Maurice Turnor Gardner | law_firm | 1 |  |
+| Goodman Derrick | law_firm | 1 |  |
+| Simkins | law_firm | 1 |  |
+| Ashfords | law_firm | 1 |  |
+| RWK Goodman | law_firm | 1 |  |
+| HCR Law (Harrison Clark Rickerbys) | law_firm | 1 |  |
+| Broadfield | law_firm | 1 | formerly BDB Pitmans |
+| Lee & Thompson | law_firm | 1 |  |
+| Simons Muirhead Burton | law_firm | 1 |  |
+| Gide Loyrette Nouel | law_firm | 1 |  |
+| Cuatrecasas | law_firm | 1 |  |
+| Garrigues | law_firm | 1 |  |
+| Uría Menéndez | law_firm | 1 |  |
+| Pérez-Llorca | law_firm | 1 |  |
+| De Brauw Blackstone Westbroek | law_firm | 1 |  |
+| Houthoff | law_firm | 1 | London, Luxembourg |
+| Noerr | law_firm | 1 |  |
+| Hengeler Mueller | law_firm | 1 |  |
+| Arthur Cox | law_firm | 1 |  |
+| A&L Goodbody | law_firm | 1 |  |
+| Matheson | law_firm | 1 |  |
+| William Fry | law_firm | 1 |  |
+| Mason Hayes & Curran | law_firm | 1 |  |
+| McCann FitzGerald | law_firm | 1 |  |
+| Wikborg Rein | law_firm | 1 |  |
+| Schjødt | law_firm | 1 |  |
+| King & Wood Mallesons | law_firm | 1 |  |
+| MinterEllison | law_firm | 1 |  |
+| Fasken | law_firm | 1 |  |
+| Stikeman Elliott | law_firm | 1 |  |
+| Blake, Cassels & Graydon | law_firm | 1 |  |
+| McCarthy Tétrault | law_firm | 1 |  |
+
+## Tier 2: Luxembourg law firms
+
+| Company | Group | Priority | Hint |
+|---|---|---|---|
+| AKD | law_firm | 1 | Luxembourg office of the Benelux firm |
+| Van Campen Liem | law_firm | 1 |  |
+| Molitor Avocats à la Cour | law_firm | 1 |  |
+| Kleyr Grasso | law_firm | 1 |  |
+| DSM Avocats à la Cour | law_firm | 1 |  |
+| Wildgen | law_firm | 1 |  |
+| Luther (Luxembourg) | law_firm | 1 |  |
+| GSK Stockmann (Luxembourg) | law_firm | 1 |  |
+| Bonn & Schmitt | law_firm | 1 |  |
+| Brucher Thieltgen & Partners | law_firm | 1 |  |
+| Elvinger Dessoy Marx | law_firm | 1 |  |
+| CASTEGNARO-Ius Laboris Luxembourg | law_firm | 1 | employment law |
+| Vandenbulke | law_firm | 1 |  |
+| CMS Luxembourg | law_firm | 1 | separate portal from CMS (UK) |
+| Zeidler Legal Services | law_firm | 1 | funds; London and Luxembourg |
+| Collin Maréchal (CM Law) | law_firm | 1 |  |
+| Thewes & Reuter | law_firm | 1 |  |
+| Schiltz & Schiltz | law_firm | 1 |  |
+| Lutgen + Associés | law_firm | 1 |  |
+| Kaufhold & Réveillaud | law_firm | 1 |  |
+| Turk & Prum | law_firm | 1 |  |
+| Chevalier & Sciales | law_firm | 1 |  |
+| Felten & Associés | law_firm | 1 |  |
+| Bonnard Lawson (Luxembourg) | law_firm | 1 |  |
+| Lex Thielen & Associés | law_firm | 1 |  |
+| Linari Law | law_firm | 1 |  |
+| Unalome Legal | law_firm | 1 |  |
+| Strelia (Luxembourg) | law_firm | 1 |  |
+| Tiberghien Luxembourg | law_firm | 1 | tax |
+| ATOZ Tax Advisers | law_firm | 1 | tax |
+
+## Tier 3: Milan law firms
+
+| Company | Group | Priority | Hint |
+|---|---|---|---|
+| Grimaldi Alliance | law_firm | 1 |  |
+| Pirola Pennuto Zei & Associati | law_firm | 1 |  |
+| Carnelutti Law Firm | law_firm | 1 |  |
+| LCA Studio Legale | law_firm | 1 |  |
+| Orsingher Ortu | law_firm | 1 |  |
+| Portolano Cavallo | law_firm | 1 |  |
+| Giovannelli e Associati | law_firm | 1 |  |
+| Molinari Agostinelli | law_firm | 1 |  |
+| Cappelli RCCD | law_firm | 1 |  |
+| Gitti and Partners | law_firm | 1 |  |
+| Greco Vitali Associati | law_firm | 1 |  |
+| Russo De Rosa Associati | law_firm | 1 |  |
+| Pavia e Ansaldo | law_firm | 1 |  |
+| CMS Italy (Adonnino Ascoli & Cavasola Scamoni) | law_firm | 1 |  |
+| Deloitte Legal Italy | law_firm | 1 |  |
+| PwC TLS Avvocati e Commercialisti | law_firm | 1 |  |
+| EY Studio Legale Tributario | law_firm | 1 |  |
+| KPMG Studio Associato | law_firm | 1 |  |
+| Andersen Italy | law_firm | 1 |  |
+| Maisto e Associati | law_firm | 1 | tax |
+| Di Tanno Associati | law_firm | 1 | tax |
+| Facchini Rossi Michelutti | law_firm | 1 | tax |
+| Biscozzi Nobili Piazza | law_firm | 1 | tax |
+| Tremonti Romagnoli Piccardi e Associati | law_firm | 1 | tax |
+| RP Legal & Tax | law_firm | 1 |  |
+| Rödl & Partner Italy | law_firm | 1 |  |
+| Toffoletto De Luca Tamajo | law_firm | 1 | employment |
+| Trifirò & Partners | law_firm | 1 | employment |
+| Ichino Brugnatelli e Associati | law_firm | 1 | employment |
+| LEXELLENT | law_firm | 1 | employment |
+| Trevisan & Cuonzo | law_firm | 1 | IP |
+| La Scala Società tra Avvocati | law_firm | 1 |  |
+| LS Lexjus Sinacta | law_firm | 1 |  |
+| Legalitax | law_firm | 1 |  |
+| Tonucci & Partners | law_firm | 1 |  |
+| Lexia | law_firm | 1 |  |
+| Zitiello Associati | law_firm | 1 | financial regulation |
+| Annunziata & Conso | law_firm | 1 | financial regulation |
+| Atrigna & Partners | law_firm | 1 | financial regulation |
+| 5Lex | law_firm | 1 |  |
+| Fivers Studio Legale e Tributario | law_firm | 1 |  |
+| Galbiati Sacchi e Associati | law_firm | 1 |  |
+| Caiazzo Donnini Pappalardo & Associati (CDP) | law_firm | 1 |  |
+| Belvedere Inzaghi & Partners (BIP) | law_firm | 1 | real estate |
+| Cocuzza & Associati | law_firm | 1 |  |
+| De Berti Jacchia Franchini Forlani | law_firm | 1 |  |
+| Giliberti Triscornia e Associati | law_firm | 1 |  |
+| SZA Studio Legale | law_firm | 1 |  |
+| Nunziante Magrone | law_firm | 1 |  |
+| Ughi e Nunziante | law_firm | 1 |  |
+| Macchi di Cellere Gangemi | law_firm | 1 |  |
+| Rucellai & Raffaelli | law_firm | 1 |  |
+| Negri-Clementi | law_firm | 1 |  |
+| Mondini Bonora Ginevra | law_firm | 1 |  |
+| CBA Studio Legale e Tributario | law_firm | 1 |  |
+| BLF Studio Legale | law_firm | 1 |  |
+| Gim Legal | law_firm | 1 |  |
+| Loconte & Partners | law_firm | 1 |  |
+| Studio Legale Sutti | law_firm | 1 |  |
+| ArbLit | law_firm | 1 | disputes |
+
+## Tier 4: corporate services, fund administration, custody, legal services
+
+| Company | Group | Priority | Hint |
+|---|---|---|---|
+| CSC (formerly Intertrust) | corporate | 1 | London, Luxembourg |
+| Waystone | corporate | 1 | management company; London, Luxembourg |
+| Carne Group | corporate | 1 | management company; London, Luxembourg |
+| FundRock | corporate | 1 | Luxembourg management company |
+| Universal Investment Luxembourg | corporate | 1 |  |
+| Gen II Fund Services | corporate | 1 | Luxembourg |
+| Trustmoore | corporate | 1 | Luxembourg |
+| Zedra | corporate | 1 | London, Luxembourg |
+| Hawksford | corporate | 1 |  |
+| Saltgate | corporate | 1 | London, Luxembourg |
+| Suntera Global | corporate | 1 |  |
+| Belasko | corporate | 1 | London, Luxembourg |
+| Praxis | corporate | 1 |  |
+| Equiom | corporate | 1 |  |
+| Stonehage Fleming | corporate | 1 | London, Luxembourg |
+| Amicorp | corporate | 1 | Luxembourg |
+| Computershare | corporate | 1 | company secretarial services, London |
+| Equiniti | corporate | 1 |  |
+| Prism Cosec | corporate | 1 | company secretarial, London |
+| Law Debenture | corporate | 1 | corporate trust and company secretarial, London |
+| Wilmington Trust | corporate | 1 | London |
+| GLAS (Global Loan Agency Services) | corporate | 1 | London |
+| Northern Trust | bank | 1 | London, Luxembourg |
+| State Street | bank | 1 | London, Luxembourg, Milan |
+| BNY | bank | 1 | London, Luxembourg |
+| Brown Brothers Harriman | bank | 1 | Luxembourg |
+| CACEIS | bank | 1 | Luxembourg, Milan |
+| Banque Internationale à Luxembourg (BIL) | bank | 1 |  |
+| Spuerkeess (BCEE) | bank | 1 |  |
+| Quintet Private Bank | bank | 1 | Luxembourg |
+| Banque Raiffeisen | bank | 1 | Luxembourg |
+| Edmond de Rothschild (Europe) | bank | 1 | Luxembourg |
+| Luxembourg Stock Exchange | exchange | 1 |  |
+| Fundsquare | exchange | 1 | Luxembourg |
+| Flex Legal | corporate | 1 | paralegal and trainee placements, London |
+| Lawyers On Demand (LOD) | corporate | 1 |  |
+| Axiom | corporate | 1 |  |
+| Elevate | corporate | 1 |  |
+| Factor | corporate | 1 |  |
+| Epiq | corporate | 1 | document review, London |
+| Integreon | corporate | 1 |  |
+| Obelisk Support | corporate | 1 |  |
+| Thomson Reuters | corporate | 1 | Practical Law editors, London |
+| LexisNexis | corporate | 1 | London |
+| Wolters Kluwer | corporate | 1 | London, Milan |
+
+## Tier 5: in-house legal teams in financial services
+
+| Company | Group | Priority | Hint |
+|---|---|---|---|
+| CVC Capital Partners | asset_manager | 2 | London, Luxembourg |
+| EQT | asset_manager | 2 | London, Luxembourg |
+| Permira | asset_manager | 2 | London, Luxembourg, Milan |
+| Apax Partners | asset_manager | 2 |  |
+| Cinven | asset_manager | 2 | London, Luxembourg, Milan |
+| BC Partners | asset_manager | 2 |  |
+| Bridgepoint | asset_manager | 2 | London, Luxembourg |
+| ICG (Intermediate Capital Group) | asset_manager | 2 | London, Luxembourg |
+| 3i | asset_manager | 2 |  |
+| KKR | asset_manager | 2 | London, Luxembourg |
+| Advent International | asset_manager | 2 |  |
+| TPG | asset_manager | 2 |  |
+| Bain Capital | asset_manager | 2 |  |
+| Warburg Pincus | asset_manager | 2 |  |
+| Hg | asset_manager | 2 |  |
+| PAI Partners | asset_manager | 2 |  |
+| Partners Group | asset_manager | 2 | London, Luxembourg, Milan |
+| Ares Management | asset_manager | 2 | London, Luxembourg |
+| Oaktree | asset_manager | 2 | London, Luxembourg |
+| Brookfield | asset_manager | 2 | London, Luxembourg |
+| Investindustrial | asset_manager | 2 | London, Luxembourg |
+| Astorg | asset_manager | 2 | Luxembourg, London, Milan |
+| Eurazeo | asset_manager | 2 | London, Luxembourg, Milan |
+| Tikehau Capital | asset_manager | 2 | London, Luxembourg, Milan |
+| Antin Infrastructure Partners | asset_manager | 2 |  |
+| Schroders | asset_manager | 2 | London, Luxembourg |
+| abrdn (Aberdeen) | asset_manager | 2 | London, Luxembourg |
+| Legal & General | asset_manager | 2 |  |
+| M&G | asset_manager | 2 | London, Luxembourg |
+| Fidelity International | asset_manager | 2 | London, Luxembourg |
+| Invesco | asset_manager | 2 |  |
+| Janus Henderson | asset_manager | 2 | London, Luxembourg |
+| Jupiter Asset Management | asset_manager | 2 |  |
+| Ninety One | asset_manager | 2 | London, Luxembourg |
+| Columbia Threadneedle | asset_manager | 2 | London, Luxembourg |
+| Amundi | asset_manager | 2 | Luxembourg, Milan, London |
+| AXA Investment Managers | asset_manager | 2 |  |
+| Allianz Global Investors | asset_manager | 2 | London, Luxembourg, Milan |
+| DWS | asset_manager | 2 | Luxembourg, London |
+| Franklin Templeton | asset_manager | 2 | Luxembourg, London |
+| T. Rowe Price | asset_manager | 2 | London, Luxembourg |
+| Vanguard | asset_manager | 2 | London |
+| Capital Group | asset_manager | 2 | London, Luxembourg |
+| Wellington Management | asset_manager | 2 |  |
+| Neuberger Berman | asset_manager | 2 | London, Luxembourg, Milan |
+| Candriam | asset_manager | 2 | Luxembourg |
+| Carmignac | asset_manager | 2 | Luxembourg, London |
+| Generali Investments | asset_manager | 2 | Milan |
+| Anima | asset_manager | 2 | Milan |
+| Azimut | asset_manager | 2 | Milan, Luxembourg |
+| Kairos | asset_manager | 2 | Milan |
+| Investec | bank | 2 | London |
+| Close Brothers | bank | 2 |  |
+| Santander UK | bank | 2 |  |
+| Commerzbank | bank | 2 | London, Luxembourg |
+| Monzo | bank | 2 |  |
+| Revolut | bank | 2 |  |
+| Wise | bank | 2 |  |
+| Banco BPM | bank | 2 | Milan |
+| Banca Mediolanum | bank | 2 | Milan |
+| FinecoBank | bank | 2 | Milan |
+| Banca Generali | bank | 2 | Milan |
+| illimity Bank | bank | 2 | Milan |
+| Crédit Agricole Italia | bank | 2 |  |
+| Cassa Depositi e Prestiti | bank | 2 | Rome, Milan |
+| Nexi | corporate | 2 | payments, Milan |
+| Checkout.com | corporate | 2 | London |
+| Stripe | corporate | 2 |  |
+| PayPal | corporate | 2 | European bank in Luxembourg |
+| Bitstamp | corporate | 2 | Luxembourg |
+| Lloyd's of London | corporate | 2 |  |
+| Aon | corporate | 2 | London, Luxembourg, Milan |
+| Marsh McLennan | corporate | 2 |  |
+| WTW | corporate | 2 |  |
+| Howden | corporate | 2 |  |
+| Beazley | corporate | 2 |  |
+| Hiscox | corporate | 2 |  |
+| Aviva | corporate | 2 |  |
+| Phoenix Group | corporate | 2 |  |
+| Prudential | corporate | 2 |  |
+| Allianz | corporate | 2 | London, Luxembourg, Milan |
+| AXA XL | corporate | 2 |  |
+| Zurich Insurance | corporate | 2 | London, Milan |
+| Swiss Re | corporate | 2 | London, Luxembourg |
+| Generali | corporate | 2 | Milan |
+| AIG | corporate | 2 | London, Luxembourg |
+| Chubb | corporate | 2 |  |
+| Tokio Marine HCC | corporate | 2 | London, Luxembourg |
+| Lombard International Assurance | corporate | 2 | Luxembourg |
+| Foyer | corporate | 2 | Luxembourg |
+| Swiss Life (Luxembourg) | corporate | 2 |  |
+| Cardif Lux Vie | corporate | 2 |  |
+| Cboe Europe | exchange | 2 |  |
+| Euroclear | exchange | 2 | London |
+| Tradeweb | exchange | 2 |  |
+| MarketAxess | exchange | 2 |  |
+| Bloomberg | corporate | 2 | London |
+| Moody's | corporate | 2 | London, Milan |
+| Fitch Ratings | corporate | 2 | London, Milan |
+| MSCI | corporate | 2 | London, Milan |
+
+## Tier 6: in-house legal teams at corporates
+
+| Company | Group | Priority | Hint |
+|---|---|---|---|
+| Amazon | corporate | 2 | European HQ in Luxembourg; London, Milan |
+| ArcelorMittal | corporate | 2 | Luxembourg HQ; London |
+| SES | corporate | 2 | Luxembourg |
+| RTL Group | corporate | 2 | Luxembourg |
+| Ferrero | corporate | 2 | Luxembourg HQ |
+| Millicom | corporate | 2 | Luxembourg |
+| Eurofins | corporate | 2 | Luxembourg |
+| Aperam | corporate | 2 | Luxembourg |
+| Tenaris | corporate | 2 | Luxembourg, Milan |
+| Intelsat | corporate | 2 | Luxembourg, London |
+| Rakuten Europe | corporate | 2 | Luxembourg |
+| Samsonite | corporate | 2 | Luxembourg |
+| Shurgard | corporate | 2 | Luxembourg |
+| Aroundtown | corporate | 2 | Luxembourg |
+| CPI Property Group | corporate | 2 | Luxembourg |
+| Subsea 7 | corporate | 2 | London |
+| Unilever | corporate | 2 | London |
+| Diageo | corporate | 2 |  |
+| GSK | corporate | 2 |  |
+| Haleon | corporate | 2 |  |
+| BT Group | corporate | 2 |  |
+| Vodafone | corporate | 2 | London, Luxembourg, Milan |
+| Sky | corporate | 2 | London, Milan |
+| RELX | corporate | 2 |  |
+| Burberry | corporate | 2 |  |
+| CBRE | corporate | 2 | London, Milan |
+| JLL | corporate | 2 | London, Milan |
+| Google | corporate | 2 | London, Milan |
+| Meta | corporate | 2 | London |
+| Microsoft | corporate | 2 | London, Luxembourg, Milan |
+| Accenture | corporate | 2 | London, Milan |
+| Eni | corporate | 2 | Milan, Rome, London |
+| Plenitude | corporate | 2 | Milan |
+| Edison | corporate | 2 | Milan |
+| A2A | corporate | 2 | Milan |
+| Snam | corporate | 2 | Milan |
+| Saipem | corporate | 2 | Milan |
+| Italgas | corporate | 2 | Milan |
+| Pirelli | corporate | 2 | Milan |
+| Prysmian | corporate | 2 | Milan |
+| Prada | corporate | 2 | Milan |
+| Giorgio Armani | corporate | 2 | Milan |
+| EssilorLuxottica | corporate | 2 | Milan |
+| Moncler | corporate | 2 | Milan |
+| Kering | corporate | 2 | Milan, London |
+| LVMH | corporate | 2 | Milan, London |
+| Campari Group | corporate | 2 | Milan |
+| MFE-MediaForEurope (Mediaset) | corporate | 2 | Milan |
+| RCS MediaGroup | corporate | 2 | Milan |
+| Mondadori | corporate | 2 | Milan |
+| TIM | corporate | 2 | Milan, Rome |
+| Fastweb + Vodafone | corporate | 2 | Milan |
+| WindTre | corporate | 2 | Milan |
+| Amplifon | corporate | 2 | Milan |
+| Recordati | corporate | 2 | Milan |
+| Bracco | corporate | 2 | Milan |
+| Esselunga | corporate | 2 | Milan |
+| Avolta (Autogrill) | corporate | 2 | Milan |
+| Webuild | corporate | 2 | Milan |
+| SEA Aeroporti di Milano | corporate | 2 |  |
+| Coima | corporate | 2 | Milan real estate |
+
+## Tier 7: regulators, institutions, Big Four legal arms
+
+| Company | Group | Priority | Hint |
+|---|---|---|---|
+| Financial Conduct Authority | corporate | 2 | London |
+| Bank of England | bank | 2 | includes the PRA |
+| Competition and Markets Authority | corporate | 2 | London |
+| Government Legal Department | corporate | 2 | trainee and paralegal schemes |
+| Serious Fraud Office | corporate | 2 |  |
+| Financial Ombudsman Service | corporate | 2 |  |
+| Ofcom | corporate | 2 |  |
+| Ofgem | corporate | 2 |  |
+| EBRD | bank | 2 | London |
+| CSSF | corporate | 2 | Luxembourg financial regulator |
+| Court of Justice of the European Union | corporate | 2 | Luxembourg; traineeships |
+| European Court of Auditors | corporate | 2 | Luxembourg |
+| European Stability Mechanism | bank | 2 | Luxembourg |
+| European Public Prosecutor's Office | corporate | 2 | Luxembourg |
+| European Parliament (Luxembourg secretariat) | corporate | 2 | Schuman traineeships |
+| European Commission (EPSO and Blue Book traineeships) | corporate | 2 | Luxembourg sites |
+| EFTA Court | corporate | 2 | Luxembourg |
+| Banque centrale du Luxembourg | bank | 2 |  |
+| Commissariat aux Assurances | corporate | 2 | Luxembourg |
+| Luxembourg Chamber of Commerce | corporate | 2 |  |
+| ALFI | corporate | 2 | Luxembourg fund industry association |
+| ABBL | corporate | 2 | Luxembourg bankers' association |
+| Consob | corporate | 2 | Rome, Milan |
+| Banca d'Italia | bank | 2 | Rome, Milan |
+| Camera Arbitrale di Milano | corporate | 2 |  |
+| Assogestioni | corporate | 2 | Milan |
+| Deloitte UK | advisory | 2 | Deloitte Legal |
+| PwC UK | advisory | 2 | legal business solutions |
+| KPMG UK | advisory | 2 | KPMG Law |
+| Deloitte Luxembourg | advisory | 2 |  |
+| PwC Luxembourg | advisory | 2 | PwC Legal |
+| KPMG Luxembourg | advisory | 2 |  |
+
+## Processed
+
+Rows the routine has handled. "live" means the source is scanned; "manual" means the entry
+exists in `companies.yaml` but no feed could be read (with the reason), and "already in
+registry" means it was there before.
+
+| Company | Added on | Result |
+|---|---|---|
