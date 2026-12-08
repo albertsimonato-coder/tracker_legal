@@ -1,8 +1,10 @@
 # Evening routine: add 20 employers a day
 
-This is the prompt for the agent that works through `backlog.md`, 20 employers per run. It is
-kept here so it can be read and edited in the repository. If a scheduled copy of it runs in the
-cloud (https://claude.ai/code/routines), update that copy when you change this file.
+These are the instructions for the agent that works through `backlog.md`, 20 employers per
+run. A cloud scheduled task ("Legal Radar: evening employer batch", every day at 20:30
+Europe/Rome, managed at https://claude.ai/code/routines) checks the repository out and is told
+to read and follow this file, so editing the text below changes what the next run does. Nothing
+else needs updating.
 
 ---
 
