@@ -2512,3 +2512,168 @@
   careers_url: https://www.gov.uk/government/organisations/competition-and-markets-authority/about/recruitment
   active: true
   notes: "Vacancies are on Civil Service Jobs (civilservicejobs.service.gov.uk, session-based CGI search) and the Civil Service Careers CMA hub; the gov.uk recruitment page carries no job list. No feed to read."
+
+# ---- Evening routine 2026-12-09: backlog batch
+
+- name: Ropes & Gray
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers-ropesgray.icims.com/sitemap.xml
+    job_url_pattern: "ropesgray\\.icims\\.com/jobs/\\d+/[^/]+/job"
+    max_new_pages: 80
+  careers_url: https://careers-ropesgray.icims.com/jobs/search
+  active: true
+  notes: "iCIMS board careers-ropesgray.icims.com (worldwide, mostly US; the firm's own site ropesgray.com answers 403). Its sitemap.xml lists the jobs and the pages carry JSON-LD with the office. London office only among the three cities. London trainee applications are on ropesgrayrecruiting.com/en/UK (403 to plain clients), not covered."
+
+- name: Goodwin
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: goodwinprocter
+    wd: wd5
+    site: External_Careers
+  careers_url: https://www.goodwinlaw.com/en/careers-pages/careers
+  active: true
+  notes: "Workday site External_Careers (goodwinprocter.wd5.myworkdayjobs.com) linked from goodwinlaw.com/en/careers; worldwide, 34 postings on 2026-12-09. London and Luxembourg offices."
+
+- name: Proskauer
+  priority: 1
+  group: law_firm
+  ats: custom
+  config:
+    kind: oracle
+    host: dfa.fa.us1.oraclecloud.com
+    site: CX_1
+  careers_url: https://www.proskauer.com/careers
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (dfa.fa.us1.oraclecloud.com, site CX_1) linked from proskauer.com/careers/paralegals and /professional-staff, read through its public REST API. London office only among the three cities; London trainee solicitor applications are on Flo Recruit (florecruit.com/v2/app/proskauer), JavaScript, not covered."
+
+- name: RTL Group
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://jobsearch.createyourowncareer.com/sitemap.xml
+    job_url_pattern: "createyourowncareer\\.com/RTL/job/(Luxembourg|London|Milan)-"
+    max_new_pages: 40
+  careers_url: https://jobsearch.createyourowncareer.com/RTL/
+  active: true
+  notes: "Bertelsmann SuccessFactors job site (jobsearch.createyourowncareer.com), linked from rtl.com/careers; the shared sitemap lists ~1000 jobs of all Bertelsmann units, only the RTL ones whose URL starts with Luxembourg, London or Milan are read."
+
+- name: CMS Luxembourg
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://cms.law/en/lux/cms-job-opportunities
+    job_url_pattern: "cms\\.law/en/lux/cms-job-opportunities/(?!working-for-cms|your-application)[^/]+$"
+    default_location: Luxembourg
+    max_new_pages: 40
+  careers_url: https://cms.law/en/lux/cms-job-opportunities
+  active: true
+  notes: "Luxembourg office's own vacancy pages on cms.law (separate from CMS (UK), which is on Workday); the listing page links each vacancy page (lawyers at every level, legal interns, support roles). No ATS, no per-job location, so default_location is Luxembourg."
+
+- name: Hawksford
+  priority: 1
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.hawksford.com/career-opportunities
+    job_url_pattern: "hawksford\\.com/career-opportunities/[^/]+$"
+    max_new_pages: 60
+  careers_url: https://www.hawksford.com/career-opportunities
+  active: true
+  notes: "Corporate and fund services group; vacancy pages on hawksford.com/career-opportunities (HubSpot CMS, no ATS) listed on one index page, worldwide (Jersey, Luxembourg, London, Asia ...)."
+
+- name: ZEDRA
+  priority: 1
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://www.zedra.com/careers-sitemap.xml
+    job_url_pattern: "zedra\\.com/[^/]+/$"
+    max_new_pages: 60
+  careers_url: https://www.zedra.com/careers/
+  active: true
+  notes: "WordPress site; each vacancy is a page (at the site root) of the careers post type listed in careers-sitemap.xml (the list on /careers/ is loaded by JavaScript). Worldwide, including Luxembourg and London."
+
+- name: Apax Partners
+  priority: 2
+  group: asset_manager
+  ats: lever
+  config:
+    company: apax
+  careers_url: https://www.apax.com/people/careers/
+  active: true
+  notes: "Lever board jobs.lever.co/apax, linked from apax.com/people/careers (which said \"no available opportunities\" on 2026-12-09, so the board is empty today). London HQ."
+
+- name: Gibson Dunn
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.gibsondunn.com/careers/
+  active: true
+  notes: "viRecruit self-apply portal (selfapplygibsondunn.viglobalcloud.com/viRecruitSelfApply/RecDefault.aspx), an ASP.NET grid with postback buttons and no per-job URL; tried the careers page and its links, sitemap_index.xml. Needs a postback-capable listing reader. London office."
+
+- name: Dechert
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.dechert.com/careers.html
+  active: true
+  notes: "Lawyer pages (experienced lawyers, London training programme, EMEA early careers) carry no job list or ATS link; business-services roles go to viRecruit portals (dechertselfapply.viglobalcloud.com/viRecruitSelfApply/RecDefault.aspx?FilterREID=5 and 10), postback grids with no job URLs. Sitemap holds no vacancy pages. London and Luxembourg offices."
+
+- name: Willkie Farr & Gallagher
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.willkie.com/careers
+  active: true
+  notes: "Careers pages (UK experienced lawyers, early careers, staff professionals) list no vacancies; applications go to named HR contacts by e-mail, trainees through an application form. sitemap.xml times out, robots.txt has nothing useful. London and Milan offices."
+
+- name: Paul Hastings
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.paulhastings.com/careers
+  active: true
+  notes: "paulhastings.com answers HTTP 429 to plain clients on every page, sitemap and robots.txt, on repeated tries a minute apart. Search results show the UK careers pages point to an online application form on the site, with no ATS host seen. London and Milan offices."
+
+- name: Akin
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.akingump.com/en/careers
+  active: true
+  notes: "akingump.com answers HTTP 403 to plain clients on careers pages and sitemap (robots.txt is readable, nothing useful). London office; lateral roles and the London training programme are described on akingump.com/en/careers/uk-students, applications through the site."
+
+- name: CM Law
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.cmlaw.lu/careers/
+  active: true
+  notes: "Backlog row Collin Maréchal (CM Law). Careers page has no vacancy list: spontaneous-application form only (a Moovijob profile also showed no vacancies). Luxembourg."
+
+- name: Gitti and Partners
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.grplex.com/
+  active: true
+  notes: "grplex.com has no careers page (/careers and /lavora-con-noi return the site's not-found page); openings are announced by e-mail to the secretariat. Milan."
+
+- name: Russo De Rosa Associati
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.rdra.it/
+  active: true
+  notes: "rdra.it (www.russoderosa.com has a certificate for another host name) has no careers or lavora-con-noi page; applications by e-mail to the general address. Milan."

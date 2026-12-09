@@ -27,14 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Ropes & Gray | law_firm | 1 |  |
-| Gibson Dunn | law_firm | 1 |  |
-| Dechert | law_firm | 1 | London, Luxembourg |
-| Goodwin | law_firm | 1 | London, Luxembourg |
-| Proskauer | law_firm | 1 |  |
-| Willkie Farr & Gallagher | law_firm | 1 | London, Milan |
-| Paul Hastings | law_firm | 1 |  |
-| Akin | law_firm | 1 |  |
 | King & Spalding | law_firm | 1 |  |
 | Cooley | law_firm | 1 |  |
 | Orrick | law_firm | 1 | London, Milan |
@@ -179,10 +171,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| CMS Luxembourg | law_firm | 1 | separate portal from CMS (UK) |
-| Zeidler Legal Services | law_firm | 1 | funds; London and Luxembourg |
-| Collin Maréchal (CM Law) | law_firm | 1 |  |
-| Thewes & Reuter | law_firm | 1 |  |
 | Schiltz & Schiltz | law_firm | 1 |  |
 | Lutgen + Associés | law_firm | 1 |  |
 | Kaufhold & Réveillaud | law_firm | 1 |  |
@@ -201,9 +189,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Gitti and Partners | law_firm | 1 |  |
-| Greco Vitali Associati | law_firm | 1 |  |
-| Russo De Rosa Associati | law_firm | 1 |  |
 | Pavia e Ansaldo | law_firm | 1 |  |
 | CMS Italy (Adonnino Ascoli & Cavasola Scamoni) | law_firm | 1 |  |
 | Deloitte Legal Italy | law_firm | 1 |  |
@@ -257,8 +242,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Zedra | corporate | 1 | London, Luxembourg |
-| Hawksford | corporate | 1 |  |
 | Saltgate | corporate | 1 | London, Luxembourg |
 | Suntera Global | corporate | 1 |  |
 | Belasko | corporate | 1 | London, Luxembourg |
@@ -300,7 +283,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Apax Partners | asset_manager | 2 |  |
 | Cinven | asset_manager | 2 | London, Luxembourg, Milan |
 | BC Partners | asset_manager | 2 |  |
 | Bridgepoint | asset_manager | 2 | London, Luxembourg |
@@ -402,7 +384,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| RTL Group | corporate | 2 | Luxembourg |
 | Ferrero | corporate | 2 | Luxembourg HQ |
 | Millicom | corporate | 2 | Luxembourg |
 | Eurofins | corporate | 2 | Luxembourg |
@@ -465,7 +446,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Government Legal Department | corporate | 2 | trainee and paralegal schemes |
 | Serious Fraud Office | corporate | 2 |  |
 | Financial Ombudsman Service | corporate | 2 |  |
 | Ofcom | corporate | 2 |  |
@@ -502,6 +482,10 @@ Rows whose site could not be reached from the sandbox (connection reset, proxy e
 | Company | Group | Priority | Date | What failed |
 |---|---|---|---|---|
 | Bonn & Schmitt | law_firm | 1 | 2026-12-08 | bonnschmitt.net (found via Chambers) resets the TLS connection on every attempt; no careers page seen |
+| Zeidler Legal Services | law_firm | 1 | 2026-12-09 | zeidlerlegalservices.com: TLS handshake failure on every attempt; no page seen |
+| Thewes & Reuter | law_firm | 1 | 2026-12-09 | thewes-reuter.lu resets the connection on every attempt; a barreau.lu notice gives carrieres@ address only |
+| Greco Vitali Associati | law_firm | 1 | 2026-12-09 | grecovitali.com: proxy 502 on every attempt |
+| Government Legal Department | corporate | 2 | 2026-12-09 | tmpuk.avature.net (Avature portal linked from gov.uk) gives proxy 502; gov.uk page itself has no list |
 
 ## Processed
 
@@ -573,3 +557,19 @@ registry" means it was there before.
 | Permira | 2026-12-08 | live (greenhouse permiraexternalprivate, 8 postings, 0 in scope) |
 | SES | 2026-12-08 | live (sitemap / SuccessFactors, 56 postings read, 0 in scope: Betzdorf is not mapped to Luxembourg) |
 | Competition and Markets Authority | 2026-12-08 | manual (Civil Service Jobs, session-based search) |
+| Ropes & Gray | 2026-12-09 | live (sitemap over the iCIMS board, 43 postings, 0 in scope) |
+| Gibson Dunn | 2026-12-09 | manual (viRecruit self-apply grid, no job URLs) |
+| Dechert | 2026-12-09 | manual (no job list; business roles on viRecruit postback grids) |
+| Goodwin | 2026-12-09 | live (workday goodwinprocter, 34 postings, 0 in scope) |
+| Proskauer | 2026-12-09 | live (custom oracle, 28 postings, 0 in scope) |
+| Willkie Farr & Gallagher | 2026-12-09 | manual (no vacancy list, e-mail applications) |
+| Paul Hastings | 2026-12-09 | manual (site answers 429 to plain clients) |
+| Akin | 2026-12-09 | manual (site answers 403 to plain clients) |
+| CMS Luxembourg | 2026-12-09 | live (sitemap over the vacancy index page, 10 postings, 9 in scope) |
+| Collin Maréchal (CM Law) | 2026-12-09 | manual (spontaneous-application form only) |
+| Gitti and Partners | 2026-12-09 | manual (no careers page, e-mail applications) |
+| Russo De Rosa Associati | 2026-12-09 | manual (no careers page, e-mail applications) |
+| Zedra | 2026-12-09 | live as ZEDRA (sitemap over careers-sitemap.xml, 5 postings, 0 in scope) |
+| Hawksford | 2026-12-09 | live (sitemap over the vacancy index page, 33 postings, 0 in scope) |
+| Apax Partners | 2026-12-09 | live (lever apax, board empty today, 0 postings) |
+| RTL Group | 2026-12-09 | live (sitemap over the Bertelsmann SuccessFactors site, 5 postings, 0 in scope) |

@@ -376,3 +376,33 @@ Manual:
 Not entered: Bonn & Schmitt (bonnschmitt.net resets TLS connections from the sandbox; moved to "Retry from another network" in `backlog.md`). Elvinger Dessoy Marx: no firm of that name exists in the sources checked; Elvinger Hoss Prussen is already in the registry.
 
 Seen on the way and not acted on: Flo Recruit (Sullivan & Cromwell, Paul Weiss, and Skadden already on manual) and Taleo are boards several firms use; a Flo Recruit or Taleo adapter would unlock more than one entry.
+
+## Added on 2026-12-09 (evening routine)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Ropes & Gray | sitemap | iCIMS sitemap careers-ropesgray.icims.com/sitemap.xml | 43 | 0 | Worldwide, mostly US roles. ropesgray.com itself answers 403. |
+| Goodwin | workday | `goodwinprocter` / wd5 / `External_Careers` | 34 | 0 | One London role (AML Analyst) is not a legal role. |
+| Proskauer | custom (`oracle`) | dfa.fa.us1.oraclecloud.com / `CX_1` | 28 | 0 | US roles only that day. |
+| RTL Group | sitemap | Bertelsmann SuccessFactors sitemap, RTL URLs starting Luxembourg / London / Milan | 5 | 0 | Payroll, IT and internship roles, none legal. |
+| CMS Luxembourg | sitemap (index page) | cms.law/en/lux/cms-job-opportunities, `default_location: Luxembourg` | 10 | 9 | Associates, managing associates and legal interns; separate from CMS (UK). |
+| Hawksford | sitemap (index page) | hawksford.com/career-opportunities | 33 | 0 | Worldwide; job pages have no structured location (only the title/description say the city). |
+| ZEDRA | sitemap | zedra.com/careers-sitemap.xml (vacancies at the site root) | 5 | 0 | Only fund-administration roles listed that day; the legal counsel pages seen in search return not-found. |
+| Apax Partners | lever | company `apax` | 0 | 0 | Board exists but is empty; apax.com says no opportunities. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Gibson Dunn | viRecruit self-apply grid (selfapplygibsondunn.viglobalcloud.com), postback buttons, no job URLs. | Medium: postback-capable listing reader (same kind as Debevoise, BCLP, Dechert). |
+| Dechert | Lawyer pages list nothing; business-services roles on viRecruit grids (FilterREID 5 and 10). | Medium (viRecruit). |
+| Willkie Farr & Gallagher | Careers pages list no vacancies; e-mail contacts and application form. | Not possible. |
+| Paul Hastings | Site answers 429 to every plain request. | Hard (needs a browser). |
+| Akin | Site answers 403 to plain requests. | Hard (needs a browser). |
+| CM Law (backlog: Collin Maréchal) | Spontaneous-application form only. | Not possible. |
+| Gitti and Partners | No careers page on grplex.com. | Not possible. |
+| Russo De Rosa Associati | No careers page on rdra.it. | Not possible. |
+
+Not entered (moved to "Retry from another network" in `backlog.md`): Zeidler Legal Services (TLS handshake failure), Thewes & Reuter (connection reset), Greco Vitali Associati (proxy 502), Government Legal Department (tmpuk.avature.net, proxy 502).
+
+Seen on the way and not acted on: viRecruit grids now hold Gibson Dunn, Dechert, Debevoise and BCLP on `manual`; one postback-capable adapter would unlock all four. Ropes & Gray, Proskauer's Flo Recruit (London trainees) and Akin/Paul Hastings (bot walls) cover early careers that no feed reads.
