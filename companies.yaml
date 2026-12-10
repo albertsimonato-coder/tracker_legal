@@ -2677,3 +2677,165 @@
   careers_url: https://www.rdra.it/
   active: true
   notes: "rdra.it (www.russoderosa.com has a certificate for another host name) has no careers or lavora-con-noi page; applications by e-mail to the general address. Milan."
+
+# ---- Evening routine 2026-12-10: backlog batch
+
+- name: King & Spalding
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: kslaw
+    wd: wd1
+    site: careers
+  careers_url: https://kslaw.wd1.myworkdayjobs.com/careers
+  active: true
+  notes: "Workday site linked from kslaw.com/careers (lawyers and business professionals worldwide). UK training contracts and the stagiaire programme are applied for through Flo Recruit (florecruit.com/v2/app/forward/firms/kslaw), JavaScript, not covered. London office among the three cities."
+
+- name: Cooley
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.cooley.com/careers
+  active: true
+  notes: "cooley.com/careers (lawyers, business professionals and paralegals, UK trainees; 14 pages read) links only to Cooley's Candid ATS (cooley.app.candidats.io/roles, a React single-page app with no server-rendered job list or public sitemap) and to Flo Recruit event registrations. Not readable by plain HTTP. London office."
+
+- name: Orrick
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://talent.orrick.com/sitemap.xml
+    job_url_pattern: "talent\\.orrick\\.com/jobs/\\d+"
+    max_new_pages: 90
+  careers_url: https://talent.orrick.com/non-partner-attorney-international/jobs
+  active: true
+  notes: "Orrick talent site (talent.orrick.com, linked from orrick.com/Careers/Lawyer-Job-Opportunities): sitemap lists about 80 worldwide jobs, job pages carry JSON-LD with the location. Covers lateral associates and business roles; the internal iCIMS (careers-orrick.icims.com) answers 'not on a trusted network'. London and Milan offices; London graduate programme and Italian traineeships are handled by the recruitment teams, not listed."
+
+- name: Covington & Burling
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.cov.com/en/careers
+  active: true
+  notes: "cov.com/en/careers (lawyers, business professionals, working at Covington; 14 pages read) links only to Covington's Candid ATS (cov.appx.candidats.io/roles), a React single-page app with no server-rendered list or sitemap. Not readable by plain HTTP. London office."
+
+- name: Morrison Foerster
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.mofo.com/
+  active: true
+  notes: "careers.mofo.com is a JavaScript (Next.js) site: sitemap.xml lists only static pages (lateral associates, London, students and graduates, London trainee programme, business professionals), no job pages and no ATS link; search results found no application portal either. London office."
+
+- name: McDermott Will & Schulte
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: mwe
+    wd: wd5
+    site: mwe_careers
+  careers_url: https://www.mcdermottlaw.com/careers/
+  active: true
+  notes: "Workday site mwe_careers linked from mcdermottlaw.com/careers (lawyers and business services worldwide). London and Milan offices."
+
+- name: Fried Frank
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.friedfrank.com/careers
+  active: true
+  notes: "friedfrank.com/careers/attorneyjobopportunities and /businessprofessionaljobopportunities carry no list in the HTML; vacancies are individual Flo Recruit apply links (florecruit.com/v2/app/friedfrank/...), a JavaScript app. London trainee applications also via Flo Recruit. Not readable by plain HTTP."
+
+- name: Cravath, Swaine & Moore
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.cravath.com/careers
+  active: true
+  notes: "cravath.com/careers (14 pages read) lists no vacancies and links no ATS; applications are sent by e-mail to the recruiting contact. London office."
+
+- name: Schiltz & Schiltz
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.schiltz.lu
+  active: true
+  notes: "schiltz.lu has no careers page (sitemap.xml lists only team and practice pages; /careers, /carrieres, /join-us not found). Vacancies are posted as notices on the Luxembourg Bar's website (barreau.lu) with applications by e-mail. Luxembourg."
+
+- name: Lutgen + Associés
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.lutgen-associes.com
+  active: true
+  notes: "lutgen-associes.com has no careers page (site map has none). Vacancies are posted as recruitment notices on the Luxembourg Bar's website (barreau.lu), applications by e-mail to a partner. Luxembourg."
+
+- name: Kaufhold & Réveillaud
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://kaufholdreveillaud.lu
+  active: true
+  notes: "kaufholdreveillaud.lu has no careers page; junior-lawyer and litigation vacancies are posted as notices on the Luxembourg Bar's website (barreau.lu) with applications by e-mail. Luxembourg."
+
+- name: Turk & Prum
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://turkprum.lu
+  active: true
+  notes: "turkprum.lu has no careers page (sitemap.xml lists only team pages). Recruitment notices appear on the Luxembourg Bar's website (barreau.lu), applications by e-mail. Luxembourg."
+
+- name: CMS Italy
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://cms.law/en/ita/cms-job-opportunities
+  active: true
+  notes: "Backlog row CMS Italy (Adonnino Ascoli & Cavasola Scamoni). cms.law/en/ita/cms-job-opportunities lists no vacancy pages (only 'Working for CMS' and 'Your application'); same site layout as CMS Luxembourg, which has listings, so it may fill up later. Not on CMS (UK)'s Workday. Milan."
+
+- name: Deloitte Legal Italy
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://deloittecm.avature.net/en_US/careers
+  active: true
+  notes: "Backlog row Deloitte Legal Italy. Deloitte Italia recruits on an Avature portal shared with the other Deloitte Central Mediterranean firms (deloittecm.avature.net, ~440 jobs, 6 per listing page, SearchJobs?jobOffset=). The listing shows title, legal entity and seniority but no location, job pages have no JSON-LD (location only in the page text) and the sitemap lists no jobs, so it would need the Avature listing options to read the location from each job page. Milan among the offices."
+
+- name: Cinven
+  priority: 2
+  group: asset_manager
+  ats: sitemap
+  config:
+    sitemap_url: https://cinven.pinpointhq.com/sitemap.xml
+    job_url_pattern: "pinpointhq\\.com/postings/"
+    max_new_pages: 30
+  careers_url: https://cinven.pinpointhq.com/
+  active: true
+  notes: "Pinpoint ATS (cinven.pinpointhq.com, linked from cinven.com; cinven.com/careers is a 404). sitemap.xml lists the posting pages, which carry JSON-LD; one posting (a Frankfurt intern) on 2026-12-10. Offices in London, Luxembourg and Milan."
+
+- name: Saltgate
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://saltgate.com/careers/
+  active: true
+  notes: "saltgate.com/careers is a WordPress page about working at the firm with no vacancy list or ATS link; the REST API (wp-json) has no job post type (only posts, pages and team members). Applications by e-mail. London and Luxembourg."
+
+- name: Suntera Global
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://www.suntera.com/careers-at-suntera-global
+  active: true
+  notes: "Vacancies are on a HiBob careers site (sunteragroup.careers.hibob.com), a JavaScript app with no sitemap or server-rendered list; the suntera.com page only links to it and to a recruitment e-mail address. HiBob would need its own adapter."
+
+- name: Ferrero
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.ferrerocareers.com/int/
+  active: true
+  notes: "ferrerocareers.com links to a SuccessFactors job search (career5.successfactors.eu, company ferreroint) that is rendered by JavaScript; no sitemap of jobs on either host (ferrerocareers.com/sitemap.xml and robots.txt return the home page). Luxembourg is the group HQ; Milan is also an office."

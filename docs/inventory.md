@@ -406,3 +406,37 @@ Manual:
 Not entered (moved to "Retry from another network" in `backlog.md`): Zeidler Legal Services (TLS handshake failure), Thewes & Reuter (connection reset), Greco Vitali Associati (proxy 502), Government Legal Department (tmpuk.avature.net, proxy 502).
 
 Seen on the way and not acted on: viRecruit grids now hold Gibson Dunn, Dechert, Debevoise and BCLP on `manual`; one postback-capable adapter would unlock all four. Ropes & Gray, Proskauer's Flo Recruit (London trainees) and Akin/Paul Hastings (bot walls) cover early careers that no feed reads.
+
+## Added on 2026-12-10 (evening routine)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| King & Spalding | workday | `kslaw` / wd1 / `careers` | 34 | 1 | One London legal practice assistant role. UK training contracts are on Flo Recruit, not covered. |
+| Orrick | sitemap | talent.orrick.com/sitemap.xml, job pages with JSON-LD | 82 | 1 | Worldwide; one Milan legal intern role in scope. |
+| McDermott Will & Schulte | workday | `mwe` / wd5 / `mwe_careers` | 46 | 1 | One London attorney role in scope. |
+| Cinven | sitemap | cinven.pinpointhq.com/sitemap.xml (Pinpoint) | 1 | 0 | Only a Frankfurt internship today. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Cooley | Candid ATS (cooley.app.candidats.io), React single-page app, no list or sitemap. | Hard (JavaScript app). |
+| Covington & Burling | Candid ATS (cov.appx.candidats.io), same kind as Cooley. | Hard (JavaScript app); the same ATS also serves Freshfields and Osborne Clarke trainee applications. |
+| Morrison Foerster | careers.mofo.com is a Next.js site, sitemap lists no job pages. | Hard (needs a browser). |
+| Fried Frank | Flo Recruit apply links only (same kind as Sullivan & Cromwell, Paul Weiss, Skadden). | Hard (session-based API). |
+| Cravath, Swaine & Moore | No vacancy list, e-mail applications. | Not possible. |
+| Schiltz & Schiltz | No careers page; notices on the Luxembourg Bar's site. | Not possible. |
+| Lutgen + Associés | No careers page; notices on the Luxembourg Bar's site. | Not possible. |
+| Kaufhold & Réveillaud | No careers page; notices on the Luxembourg Bar's site. | Not possible. |
+| Turk & Prum | No careers page; notices on the Luxembourg Bar's site. | Not possible. |
+| CMS Italy | cms.law/en/ita/cms-job-opportunities has no vacancy pages today. | Easy once vacancies appear (same layout as CMS Luxembourg). |
+| Deloitte Legal Italy | Avature portal deloittecm.avature.net (~440 jobs); listing has no location, job pages no JSON-LD. | Medium: Avature listing option to read the location from the job page. |
+| Saltgate | WordPress careers page, no vacancy list. | Not possible. |
+| Suntera Global | HiBob careers site (sunteragroup.careers.hibob.com), JavaScript. | Medium (HiBob adapter). |
+| Ferrero | SuccessFactors job search (career5.successfactors.eu, ferreroint), JavaScript, no sitemap. | Hard. |
+
+Not entered (moved to "Retry from another network" in `backlog.md`): Pavia e Ansaldo (connection reset on every attempt), Serious Fraud Office (TLS handshake failure).
+
+Already in registry: Cadwalader, Wickersham & Taft (now Hogan Lovells Cadwalader, entered as Hogan Lovells).
+
+Seen on the way: Candid (candidats.io) is the trainee/early-careers ATS of Cooley and Covington tonight and of Freshfields and Osborne Clarke earlier, so one adapter for it would help only if it exposes a JSON API; the Orrick internal iCIMS answers "not on a trusted network".

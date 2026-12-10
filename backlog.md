@@ -27,15 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| King & Spalding | law_firm | 1 |  |
-| Cooley | law_firm | 1 |  |
-| Orrick | law_firm | 1 | London, Milan |
-| Covington & Burling | law_firm | 1 |  |
-| Morrison Foerster | law_firm | 1 |  |
-| McDermott Will & Schulte | law_firm | 1 | London, Milan |
-| Fried Frank | law_firm | 1 |  |
-| Cadwalader, Wickersham & Taft | law_firm | 1 |  |
-| Cravath, Swaine & Moore | law_firm | 1 |  |
 | K&L Gates | law_firm | 1 | London, Milan |
 | Greenberg Traurig | law_firm | 1 | London, Milan |
 | Morgan Lewis | law_firm | 1 |  |
@@ -171,10 +162,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Schiltz & Schiltz | law_firm | 1 |  |
-| Lutgen + Associés | law_firm | 1 |  |
-| Kaufhold & Réveillaud | law_firm | 1 |  |
-| Turk & Prum | law_firm | 1 |  |
 | Chevalier & Sciales | law_firm | 1 |  |
 | Felten & Associés | law_firm | 1 |  |
 | Bonnard Lawson (Luxembourg) | law_firm | 1 |  |
@@ -189,9 +176,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Pavia e Ansaldo | law_firm | 1 |  |
-| CMS Italy (Adonnino Ascoli & Cavasola Scamoni) | law_firm | 1 |  |
-| Deloitte Legal Italy | law_firm | 1 |  |
 | PwC TLS Avvocati e Commercialisti | law_firm | 1 |  |
 | EY Studio Legale Tributario | law_firm | 1 |  |
 | KPMG Studio Associato | law_firm | 1 |  |
@@ -242,8 +226,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Saltgate | corporate | 1 | London, Luxembourg |
-| Suntera Global | corporate | 1 |  |
 | Belasko | corporate | 1 | London, Luxembourg |
 | Praxis | corporate | 1 |  |
 | Equiom | corporate | 1 |  |
@@ -283,7 +265,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Cinven | asset_manager | 2 | London, Luxembourg, Milan |
 | BC Partners | asset_manager | 2 |  |
 | Bridgepoint | asset_manager | 2 | London, Luxembourg |
 | ICG (Intermediate Capital Group) | asset_manager | 2 | London, Luxembourg |
@@ -384,7 +365,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Ferrero | corporate | 2 | Luxembourg HQ |
 | Millicom | corporate | 2 | Luxembourg |
 | Eurofins | corporate | 2 | Luxembourg |
 | Aperam | corporate | 2 | Luxembourg |
@@ -446,7 +426,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Serious Fraud Office | corporate | 2 |  |
 | Financial Ombudsman Service | corporate | 2 |  |
 | Ofcom | corporate | 2 |  |
 | Ofgem | corporate | 2 |  |
@@ -486,6 +465,8 @@ Rows whose site could not be reached from the sandbox (connection reset, proxy e
 | Thewes & Reuter | law_firm | 1 | 2026-12-09 | thewes-reuter.lu resets the connection on every attempt; a barreau.lu notice gives carrieres@ address only |
 | Greco Vitali Associati | law_firm | 1 | 2026-12-09 | grecovitali.com: proxy 502 on every attempt |
 | Government Legal Department | corporate | 2 | 2026-12-09 | tmpuk.avature.net (Avature portal linked from gov.uk) gives proxy 502; gov.uk page itself has no list |
+| Pavia e Ansaldo | law_firm | 1 | 2026-12-10 | connection reset by peer on every request (paviaeansaldo.it) |
+| Serious Fraud Office | corporate | 2 | 2026-12-10 | TLS handshake failure (sfo.gov.uk) |
 
 ## Processed
 
@@ -573,3 +554,22 @@ registry" means it was there before.
 | Hawksford | 2026-12-09 | live (sitemap over the vacancy index page, 33 postings, 0 in scope) |
 | Apax Partners | 2026-12-09 | live (lever apax, board empty today, 0 postings) |
 | RTL Group | 2026-12-09 | live (sitemap over the Bertelsmann SuccessFactors site, 5 postings, 0 in scope) |
+| King & Spalding | 2026-12-10 | live (workday, 34 postings, 1 in scope) |
+| Cooley | 2026-12-10 | manual (Candid ATS single-page app) |
+| Orrick | 2026-12-10 | live (sitemap, 82 postings, 1 in scope) |
+| Covington & Burling | 2026-12-10 | manual (Candid ATS single-page app) |
+| Morrison Foerster | 2026-12-10 | manual (JavaScript site, no job list) |
+| McDermott Will & Schulte | 2026-12-10 | live (workday, 46 postings, 1 in scope) |
+| Fried Frank | 2026-12-10 | manual (Flo Recruit links only) |
+| Cadwalader, Wickersham & Taft | 2026-12-10 | already in registry (merged into Hogan Lovells Cadwalader, entered as Hogan Lovells) |
+| Cravath, Swaine & Moore | 2026-12-10 | manual (no vacancies listed, e-mail applications) |
+| Schiltz & Schiltz | 2026-12-10 | manual (no careers page) |
+| Lutgen + Associés | 2026-12-10 | manual (no careers page) |
+| Kaufhold & Réveillaud | 2026-12-10 | manual (no careers page) |
+| Turk & Prum | 2026-12-10 | manual (no careers page) |
+| CMS Italy (Adonnino Ascoli & Cavasola Scamoni) | 2026-12-10 | manual (cms.law/en/ita lists no vacancies) |
+| Deloitte Legal Italy | 2026-12-10 | manual (Avature listing without location) |
+| Saltgate | 2026-12-10 | manual (no vacancy list) |
+| Suntera Global | 2026-12-10 | manual (HiBob JavaScript app) |
+| Cinven | 2026-12-10 | live (sitemap on Pinpoint, 1 posting, 0 in scope) |
+| Ferrero | 2026-12-10 | manual (SuccessFactors JavaScript search) |
