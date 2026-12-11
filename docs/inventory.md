@@ -440,3 +440,35 @@ Not entered (moved to "Retry from another network" in `backlog.md`): Pavia e Ans
 Already in registry: Cadwalader, Wickersham & Taft (now Hogan Lovells Cadwalader, entered as Hogan Lovells).
 
 Seen on the way: Candid (candidats.io) is the trainee/early-careers ATS of Cooley and Covington tonight and of Freshfields and Osborne Clarke earlier, so one adapter for it would help only if it exposes a JSON API; the Orrick internal iCIMS answers "not on a trusted network".
+
+## Added on 2026-12-11 (evening routine)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Greenberg Traurig | workday | `gtlaw` / wd1 / `GTLAW` | 275 | 6 | London associate roles (energy, employment, sports) plus one knowledge lawyer. |
+| Morgan Lewis | workday | `morganlewis` / wd5 / `morganlewis` | 50 | 0 | No London or Milan role today; lateral applications also on viRecruitSelfApply / apply4law (not covered). |
+| Gowling WLG | oracle | `ehjc.fa.em2.oraclecloud.com` / CX_17 | 25 | 2 | London only (CDI Associate, Principal Associate - Pensions). |
+| EY Studio Legale Tributario | sitemap | careers.ey.com/sitemap.xml, Milan slugs with Legal/Law/Tax | 8 | 3 | Milan legal intern, law consultant, spontaneous application. |
+| KPMG Studio Associato | sitemap | careers.kpmg.it/sitemap.xml, Milan slugs with Legal/Law/Tax | 6 | 3 | Milan M&A and labour legal consultants. |
+| Financial Ombudsman Service | workday | `financialombudsman` / wd3 / `FinancialOmbudsmanService` | 8 | 0 | London; no legal role today. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| K&L Gates | Yello Enterprise job board (klgates.recsolu.com), JavaScript, no sitemap. | Hard (needs a browser). |
+| Clyde & Co | careers.clydeco.com serves a Cloudflare challenge (403) on every page; only sitemap.xml readable. | Hard (blocked). |
+| Watson Farley & Williams | WordPress REST API (`job` type, ~30 posts) readable but no office field, so no city. | Medium: wordpress kind would need a per-post office. |
+| HFW | 403 on every page including sitemaps; careers.hfw.com has no DNS. | Hard (blocked). |
+| Withers | Server-rendered listing at witherscareers.com (~48 jobs); office only in the listing line, not on job pages (malformed JSON-LD). | Medium: sitemap listing-line location option. |
+| Chevalier & Sciales | Site did not answer; no careers page found. | Not possible. |
+| Felten & Associés | No careers page; PDF notices on the Luxembourg Bar's site. | Not possible. |
+| Bonnard Lawson (Luxembourg) | Static careers page with e-mail addresses only. | Not possible. |
+| Lex Thielen & Associés | No careers page. | Not possible. |
+| PwC TLS Avvocati e Commercialisti | pwc.com/it 403 to plain clients. | Hard (blocked). |
+| Belasko | All vacancies inline on one page, no per-job URL. | Medium (custom page parser). |
+| Praxis | Teamtailor jobs widget with public API key. | Medium (Teamtailor adapter). |
+| BC Partners | No careers page. | Not possible. |
+| Millicom | JavaScript page; Workday tenant `millicom` exists on wd3 but site name not found (422 on guesses, then 429). | Medium once the site name is known. |
+
+Seen on the way: Teamtailor (Praxis) and Yello (K&L Gates) each appeared once. Non-legal titles to watch: "CDI Associate" (Gowling) may not be a lawyer role.

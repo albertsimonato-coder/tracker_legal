@@ -2839,3 +2839,188 @@
   careers_url: https://www.ferrerocareers.com/int/
   active: true
   notes: "ferrerocareers.com links to a SuccessFactors job search (career5.successfactors.eu, company ferreroint) that is rendered by JavaScript; no sitemap of jobs on either host (ferrerocareers.com/sitemap.xml and robots.txt return the home page). Luxembourg is the group HQ; Milan is also an office."
+
+# ---- Evening routine 2026-12-11: backlog batch
+- name: K&L Gates
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.klgates.com/job-opportunities
+  active: true
+  notes: "klgates.com/job-opportunities links to a Yello Enterprise job board (klgates.recsolu.com/job_boards/...), a JavaScript app with no sitemap (404) and no server-rendered list. Applications by e-mail for early careers. London and Milan among the offices."
+
+- name: Greenberg Traurig
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: gtlaw
+    wd: wd1
+    site: GTLAW
+  careers_url: https://www.gtlaw.com/en/careers
+  active: true
+  notes: "Workday (gtlaw.wd1.myworkdayjobs.com/GTLAW) linked from gtlaw.com/en/careers; worldwide, so scope filter keeps London and Milan."
+
+- name: Morgan Lewis
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: morganlewis
+    wd: wd5
+    site: morganlewis
+  careers_url: https://www.morganlewis.com/careers
+  active: true
+  notes: "Workday (morganlewis.wd5.myworkdayjobs.com/morganlewis) linked from morganlewis.com/careers. Lawyer recruiting also runs through viRecruitSelfApply and apply4law.com/morganlewis (not covered)."
+
+- name: Clyde & Co
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.clydeco.com/en/
+  active: true
+  notes: "careers.clydeco.com answers 403 with a Cloudflare 'Just a moment' challenge to plain HTTP clients on every page; only /sitemap.xml is readable and it lists job pages by URL, but the pages themselves cannot be fetched. London among the offices."
+
+- name: Gowling WLG
+  priority: 1
+  group: law_firm
+  ats: custom
+  config:
+    kind: oracle
+    host: ehjc.fa.em2.oraclecloud.com
+    site: CX_17
+  careers_url: https://gowlingwlg.com/en-gb/careers/uk
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (ehjc.fa.em2.oraclecloud.com, site CX_17) linked from gowlingwlg.com/en-gb/careers/uk, read through its public REST API. London office."
+
+- name: Watson Farley & Williams
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.wfw.com/careers/
+  active: true
+  notes: "WordPress REST API (wfw.com/wp-json/wp/v2/job, ~30 posts: vacancies plus per-country recruitment pages) is readable, but posts carry no office or location field (only an area taxonomy: Legal / Office Management / Business Support), so rows come out with no city and include Hamburg, Paris and Luxembourg posts; the wordpress kind would need a per-post office field. London and Milan among the offices."
+
+- name: Withers
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.witherscareers.com/
+  active: true
+  notes: "Server-rendered listing at witherscareers.com (~48 jobs worldwide, applications on candidate.witherscareers.com); the office appears only in the listing line ('Practice | London | Fixed Term') and not on the job-detail pages (malformed JSON-LD, empty meta description), so the sitemap adapter cannot tell London or Milan from Singapore or New York. Would need a listing-line location option. London and Milan among the offices."
+
+- name: HFW (Holman Fenwick Willan)
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.hfw.com/careers/
+  active: true
+  notes: "hfw.com answers 403 (Cloudflare-style block page) to plain HTTP clients on every page including /sitemap.xml and /sitemap_index.xml (robots.txt is readable and lists only the sitemap index); careers.hfw.com has no DNS record. London among the offices."
+
+- name: Chevalier & Sciales
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.chevalier-sciales.com
+  active: true
+  notes: "Luxembourg investment-management boutique; the site did not answer plain HTTP requests (connection failed) and web search found no careers page; hiring notices appear on the Luxembourg Bar's site (barreau.lu), applications by e-mail."
+
+- name: Felten & Associés
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.felten.lu
+  active: true
+  notes: "felten.lu has no careers page (/careers and /en/careers are 404; sitemap lists no jobs). Recruitment notices are published as PDFs on the Luxembourg Bar's job board (barreau.lu), applications by e-mail. Luxembourg."
+
+- name: Bonnard Lawson (Luxembourg)
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.bonnard-lawson.com/careers/
+  active: true
+  notes: "bonnard-lawson.com/careers is a static page with per-office application e-mail addresses (Dubai, Geneva, Paris...) and no vacancy list or ATS; wp-json is closed. Luxembourg office."
+
+- name: Lex Thielen & Associés
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.lexthielen.com
+  active: true
+  notes: "lexthielen.com has no careers or vacancies link on its home page; the old lex-thielen.lu hostnames do not resolve. Applications by e-mail or via the Luxembourg Bar's notices (barreau.lu). Luxembourg."
+
+- name: PwC TLS Avvocati e Commercialisti
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.pwc.com/it/it/careers.html
+  active: true
+  notes: "pwc.com/it answers 403 (395-byte block page) to plain HTTP clients on the careers page, the open-positions page and sitemap.xml. Milan."
+
+- name: EY Studio Legale Tributario
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.ey.com/sitemap.xml
+    job_url_pattern: "careers\\.ey\\.com/ey/job/(Milano|Milan)-[^/]*(Legal|Law|Tax|Avvocat|Fiscal)"
+    max_new_pages: 40
+  careers_url: https://www.ey.com/it_it/careers/how-to-join-us
+  active: true
+  notes: "Italian EY careers go through the global SuccessFactors site careers.ey.com (sitemap ~ thousands of jobs worldwide, JSON-LD on job pages; the separate global 'EY' entry is inactive). Only Milan pages whose URL slug names legal, law or tax work are opened. London legal roles on the same site are not covered here."
+
+- name: KPMG Studio Associato
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.kpmg.it/sitemap.xml
+    job_url_pattern: "careers\\.kpmg\\.it/job/(Milano|Milan)-[^/]*(Legal|Law|Tax|Fiscal|Avvocat)"
+    max_new_pages: 40
+  careers_url: https://careers.kpmg.it/
+  active: true
+  notes: "KPMG Italy SuccessFactors career site (careers.kpmg.it, ~230 jobs across Italy); job URL slug starts with the city, so only Milan pages naming legal, law or tax work are opened."
+
+- name: Belasko
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://www.belasko.com/careers
+  active: true
+  notes: "belasko.com/careers is one server-rendered page holding every vacancy inline (title, type, country, job description) with no per-job URL, sitemap or ATS link, so the sitemap adapter cannot split it. Would need a custom parser for this page. London and Luxembourg."
+
+- name: Praxis
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://www.praxisgroup.com/careers/vacancies/
+  active: true
+  notes: "Vacancies page embeds a Teamtailor jobs widget (EU instance, public API key in the page); no Teamtailor RSS on a guessed slug and no adapter for the Teamtailor API exists yet. Would need a Teamtailor adapter."
+
+- name: BC Partners
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.bcpartners.com/
+  active: true
+  notes: "bcpartners.com has no careers page or vacancy link (/careers redirects to the home page); the site lists people only. London among the offices."
+
+- name: Millicom
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.millicom.com/careers/
+  active: true
+  notes: "millicom.com/careers is a JavaScript page with no job list or ATS link and an empty sitemap; Greenhouse, Lever and Workable slugs 'millicom' do not exist; the Workday tenant 'millicom' exists on wd3 (cxs API answers 422 on ~15 guessed site names, then 429 rate limit), so the real site name could not be found without a browser. Luxembourg HQ."
+
+- name: Financial Ombudsman Service
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: financialombudsman
+    wd: wd3
+    site: FinancialOmbudsmanService
+  careers_url: https://www.financial-ombudsman.org.uk/join-us
+  active: true
+  notes: "Workday (financialombudsman.wd3.myworkdayjobs.com/FinancialOmbudsmanService) linked from financial-ombudsman.org.uk/join-us. London."

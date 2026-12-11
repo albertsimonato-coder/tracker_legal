@@ -27,14 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| K&L Gates | law_firm | 1 | London, Milan |
-| Greenberg Traurig | law_firm | 1 | London, Milan |
-| Morgan Lewis | law_firm | 1 |  |
-| Clyde & Co | law_firm | 1 |  |
-| Gowling WLG | law_firm | 1 |  |
-| Watson Farley & Williams | law_firm | 1 | London, Milan |
-| HFW (Holman Fenwick Willan) | law_firm | 1 |  |
-| Withers | law_firm | 1 | London, Milan |
 | Burges Salmon | law_firm | 1 |  |
 | Bristows | law_firm | 1 |  |
 | Farrer & Co | law_firm | 1 |  |
@@ -162,10 +154,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Chevalier & Sciales | law_firm | 1 |  |
-| Felten & Associés | law_firm | 1 |  |
-| Bonnard Lawson (Luxembourg) | law_firm | 1 |  |
-| Lex Thielen & Associés | law_firm | 1 |  |
 | Linari Law | law_firm | 1 |  |
 | Unalome Legal | law_firm | 1 |  |
 | Strelia (Luxembourg) | law_firm | 1 |  |
@@ -176,9 +164,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| PwC TLS Avvocati e Commercialisti | law_firm | 1 |  |
-| EY Studio Legale Tributario | law_firm | 1 |  |
-| KPMG Studio Associato | law_firm | 1 |  |
 | Andersen Italy | law_firm | 1 |  |
 | Maisto e Associati | law_firm | 1 | tax |
 | Di Tanno Associati | law_firm | 1 | tax |
@@ -226,8 +211,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Belasko | corporate | 1 | London, Luxembourg |
-| Praxis | corporate | 1 |  |
 | Equiom | corporate | 1 |  |
 | Stonehage Fleming | corporate | 1 | London, Luxembourg |
 | Amicorp | corporate | 1 | Luxembourg |
@@ -265,7 +248,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| BC Partners | asset_manager | 2 |  |
 | Bridgepoint | asset_manager | 2 | London, Luxembourg |
 | ICG (Intermediate Capital Group) | asset_manager | 2 | London, Luxembourg |
 | 3i | asset_manager | 2 |  |
@@ -365,7 +347,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Millicom | corporate | 2 | Luxembourg |
 | Eurofins | corporate | 2 | Luxembourg |
 | Aperam | corporate | 2 | Luxembourg |
 | Tenaris | corporate | 2 | Luxembourg, Milan |
@@ -426,7 +407,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Financial Ombudsman Service | corporate | 2 |  |
 | Ofcom | corporate | 2 |  |
 | Ofgem | corporate | 2 |  |
 | EBRD | bank | 2 | London |
@@ -573,3 +553,23 @@ registry" means it was there before.
 | Suntera Global | 2026-12-10 | manual (HiBob JavaScript app) |
 | Cinven | 2026-12-10 | live (sitemap on Pinpoint, 1 posting, 0 in scope) |
 | Ferrero | 2026-12-10 | manual (SuccessFactors JavaScript search) |
+| K&L Gates | 2026-12-11 | manual (Yello JavaScript job board, no sitemap) |
+| Greenberg Traurig | 2026-12-11 | live (workday, 275 read, 6 kept) |
+| Morgan Lewis | 2026-12-11 | live (workday, 50 read, 0 in scope today) |
+| Clyde & Co | 2026-12-11 | manual (careers.clydeco.com 403 Cloudflare challenge) |
+| Gowling WLG | 2026-12-11 | live (Oracle HCM, 25 read, 2 kept) |
+| Watson Farley & Williams | 2026-12-11 | manual (WordPress API has no office field) |
+| HFW (Holman Fenwick Willan) | 2026-12-11 | manual (403 on every page) |
+| Withers | 2026-12-11 | manual (office only in listing line) |
+| Chevalier & Sciales | 2026-12-11 | manual (site unreachable, no careers page) |
+| Felten & Associés | 2026-12-11 | manual (no careers page, Bar notices) |
+| Bonnard Lawson (Luxembourg) | 2026-12-11 | manual (e-mail only, no vacancy list) |
+| Lex Thielen & Associés | 2026-12-11 | manual (no careers page) |
+| PwC TLS Avvocati e Commercialisti | 2026-12-11 | manual (403 on pwc.com/it) |
+| EY Studio Legale Tributario | 2026-12-11 | live (careers.ey.com sitemap, 8 read, 3 kept) |
+| KPMG Studio Associato | 2026-12-11 | live (careers.kpmg.it sitemap, 6 read, 3 kept) |
+| Belasko | 2026-12-11 | manual (all vacancies inline on one page) |
+| Praxis | 2026-12-11 | manual (Teamtailor widget, no adapter) |
+| BC Partners | 2026-12-11 | manual (no careers page) |
+| Millicom | 2026-12-11 | manual (JavaScript page; Workday site name not found) |
+| Financial Ombudsman Service | 2026-12-11 | live (workday, 8 read, 0 in scope today) |
