@@ -27,14 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Burges Salmon | law_firm | 1 |  |
-| Bristows | law_firm | 1 |  |
-| Farrer & Co | law_firm | 1 |  |
-| Forsters | law_firm | 1 |  |
-| Howard Kennedy | law_firm | 1 |  |
-| Lewis Silkin | law_firm | 1 |  |
-| RPC | law_firm | 1 |  |
-| DAC Beachcroft | law_firm | 1 |  |
 | Kennedys | law_firm | 1 |  |
 | DWF | law_firm | 1 | London, Milan |
 | Womble Bond Dickinson | law_firm | 1 |  |
@@ -154,19 +146,12 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Linari Law | law_firm | 1 |  |
-| Unalome Legal | law_firm | 1 |  |
-| Strelia (Luxembourg) | law_firm | 1 |  |
-| Tiberghien Luxembourg | law_firm | 1 | tax |
 | ATOZ Tax Advisers | law_firm | 1 | tax |
 
 ## Tier 3: Milan law firms
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Andersen Italy | law_firm | 1 |  |
-| Maisto e Associati | law_firm | 1 | tax |
-| Di Tanno Associati | law_firm | 1 | tax |
 | Facchini Rossi Michelutti | law_firm | 1 | tax |
 | Biscozzi Nobili Piazza | law_firm | 1 | tax |
 | Tremonti Romagnoli Piccardi e Associati | law_firm | 1 | tax |
@@ -211,8 +196,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Equiom | corporate | 1 |  |
-| Stonehage Fleming | corporate | 1 | London, Luxembourg |
 | Amicorp | corporate | 1 | Luxembourg |
 | Computershare | corporate | 1 | company secretarial services, London |
 | Equiniti | corporate | 1 |  |
@@ -248,7 +231,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Bridgepoint | asset_manager | 2 | London, Luxembourg |
 | ICG (Intermediate Capital Group) | asset_manager | 2 | London, Luxembourg |
 | 3i | asset_manager | 2 |  |
 | KKR | asset_manager | 2 | London, Luxembourg |
@@ -347,7 +329,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Eurofins | corporate | 2 | Luxembourg |
 | Aperam | corporate | 2 | Luxembourg |
 | Tenaris | corporate | 2 | Luxembourg, Milan |
 | Intelsat | corporate | 2 | Luxembourg, London |
@@ -407,7 +388,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Ofcom | corporate | 2 |  |
 | Ofgem | corporate | 2 |  |
 | EBRD | bank | 2 | London |
 | CSSF | corporate | 2 | Luxembourg financial regulator |
@@ -573,3 +553,23 @@ registry" means it was there before.
 | BC Partners | 2026-12-11 | manual (no careers page) |
 | Millicom | 2026-12-11 | manual (JavaScript page; Workday site name not found) |
 | Financial Ombudsman Service | 2026-12-11 | live (workday, 8 read, 0 in scope today) |
+| Burges Salmon | 2026-12-12 | manual (no office on job pages) |
+| Bristows | 2026-12-12 | manual (AllHires, 403) |
+| Farrer & Co | 2026-12-12 | manual (403) |
+| Forsters | 2026-12-12 | live (sitemap, 7 postings, 5 in scope) |
+| Howard Kennedy | 2026-12-12 | live (sitemap on Tribepad list, 4 postings, 0 in scope) |
+| Lewis Silkin | 2026-12-12 | manual (AllHires) |
+| RPC | 2026-12-12 | manual (bot challenge) |
+| DAC Beachcroft | 2026-12-12 | manual (no city in postings) |
+| Linari Law | 2026-12-12 | manual (no careers page) |
+| Unalome Legal | 2026-12-12 | manual (no careers page) |
+| Strelia (Luxembourg) | 2026-12-12 | manual (no vacancy list) |
+| Tiberghien Luxembourg | 2026-12-12 | manual (403) |
+| Andersen Italy | 2026-12-12 | manual (no Italian feed) |
+| Maisto e Associati | 2026-12-12 | manual (spontaneous applications only) |
+| Di Tanno Associati | 2026-12-12 | manual (spontaneous applications only) |
+| Equiom | 2026-12-12 | manual (Teamtailor RSS without city) |
+| Stonehage Fleming | 2026-12-12 | live as Corient (Workday, 123 postings, 0 in scope) |
+| Bridgepoint | 2026-12-12 | manual (JavaScript challenge) |
+| Eurofins | 2026-12-12 | live (SmartRecruiters, 2723 postings, 0 in scope) |
+| Ofcom | 2026-12-12 | live (Workday, 10 postings, 0 in scope) |

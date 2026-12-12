@@ -3024,3 +3024,184 @@
   careers_url: https://www.financial-ombudsman.org.uk/join-us
   active: true
   notes: "Workday (financialombudsman.wd3.myworkdayjobs.com/FinancialOmbudsmanService) linked from financial-ombudsman.org.uk/join-us. London."
+
+# ---- Evening routine 2026-12-12: backlog batch
+- name: Forsters
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://www.forsters.co.uk/vacancy-sitemap.xml
+    job_url_pattern: "forsters\\.co\\.uk/vacancy/[^/?]+$"
+    default_location: London
+  careers_url: https://www.forsters.co.uk/work-with-us
+  active: true
+  notes: "WordPress site, one 'vacancy' post per opening listed in vacancy-sitemap.xml (7 on 2026-12-12); London-only firm, so default_location London. Trainee and vacation-scheme applications are described on the same site (work-with-us)."
+
+- name: Howard Kennedy
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://jobs.howardkennedy.com/jobs/search
+    job_url_pattern: "jobs\\.howardkennedy\\.com/jobs/job/[^/?]+/\\d+$"
+    default_location: London
+  careers_url: https://jobs.howardkennedy.com/
+  active: true
+  notes: "Tribepad portal jobs.howardkennedy.com (server-rendered list at /jobs/search, job pages /jobs/job/<title>/<id>); London-only firm. Trainee applications go through recruitment.howardkennedy.com (not read)."
+
+- name: Lewis Silkin
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.lewissilkin.com/life-at-ls/careers/vacancies
+  active: true
+  notes: "lewissilkin.com/life-at-ls/careers/vacancies lists ~23 openings (qualified legal, other professional) that link to the AllHires portal lewissilkin.allhires.com (PositionDetail.aspx?id=N). The detail pages are a React app: the HTML title is just 'Lewis Silkin - AllHires', no JSON-LD, and /appapi paths guessed returned 404, so titles cannot be read with the sitemap adapter (tried: 23 URLs read, 0 usable). Would need an AllHires adapter. Same ATS as Bristows tonight and Skadden and Milbank earlier. London and other UK offices."
+
+- name: DAC Beachcroft
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://apply.dacbeachcroft.com/jobs/search
+  active: true
+  notes: "Careers site apply.dacbeachcroft.com (postings at /postings/<uuid>, sitemap.xml and jobs.rss, ~84 openings, UK and Milan). The sitemap adapter reads the postings but their JSON-LD has no city ('-, -, GB'), so Southampton, Leeds etc. roles cannot be told from London ones; the office is only in the RSS content:encoded 'Location:' line, which the RSS reader does not parse. Would need RSS location extraction from content:encoded."
+
+- name: Equiom
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://careers.equiomgroup.com/jobs
+  active: true
+  notes: "Teamtailor site careers.equiomgroup.com; jobs.rss is readable (7 items) but the office is only in tt:locations (tt:city / tt:name), which the sitemap adapter's RSS reader does not parse, so every row would lose its city. Would need Teamtailor RSS location support (the same fix would unblock Praxis). Offices include Jersey, Guernsey, Isle of Man, Luxembourg and London."
+
+- name: Corient
+  priority: 1
+  group: corporate
+  ats: workday
+  config:
+    tenant: ci
+    wd: wd3
+    site: CORIENT_EXTERNAL_CAREER-SITE
+  careers_url: https://corient.com/us/en/careers
+  active: true
+  notes: "Stonehage Fleming (backlog row) is now part of Corient (stonehagefleming.com/careers redirects to corient.com); Workday site ci.wd3.myworkdayjobs.com/CORIENT_EXTERNAL_CAREER-SITE linked from corient.com/us/en/careers. London and Luxembourg among the offices."
+
+- name: Eurofins
+  priority: 2
+  group: corporate
+  ats: smartrecruiters
+  config:
+    company: Eurofins
+  careers_url: https://careers.eurofins.com/
+  active: true
+  notes: "SmartRecruiters board 'Eurofins' (careers.eurofins.com links to jobs.smartrecruiters.com/Eurofins); ~2,700 postings worldwide, in-scope rows are the Luxembourg, London and Milan legal ones. Luxembourg HQ."
+
+- name: Ofcom
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: ofcom
+    wd: wd3
+    site: Ofcom_Careers
+  careers_url: https://careers.ofcom.org.uk/
+  active: true
+  notes: "Workday (ofcom.wd3.myworkdayjobs.com/Ofcom_Careers) linked from careers.ofcom.org.uk; www.ofcom.org.uk itself answers 403 to plain clients. London."
+
+- name: Burges Salmon
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.burges-salmon.com/join-us/
+  active: true
+  notes: "burges-salmon.com/jobs/ lists openings and jobs-sitemap.xml has the /jobs/<slug> pages (WordPress), but the pages carry no JSON-LD and no office (Bristol, London or Edinburgh), so London roles cannot be told apart; the /wp-json API answers a Cloudflare challenge. Would need a per-page office parser."
+
+- name: Bristows
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.bristows.com/careers/current-opportunities/
+  active: true
+  notes: "bristows.com/careers/current-opportunities/ links to AllHires (React app, no readable titles, same kind as Lewis Silkin); robots.txt, sitemaps and wp-json answer 403. London."
+
+- name: Farrer & Co
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.farrer.co.uk/careers
+  active: true
+  notes: "farrer.co.uk answers 403 to plain clients on every page including robots.txt and the sitemap; vacancies are applied for on the firm's own site. London."
+
+- name: RPC
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.rpclegal.com/careers/
+  active: true
+  notes: "rpclegal.com/careers/ and /careers/vacancies/ return an Incapsula bot challenge to plain clients; sitemap.xml is readable but lists no vacancy pages; careers.rpclegal.com has no DNS. London."
+
+- name: Linari Law
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.linari-law.lu/
+  active: true
+  notes: "linari-law.lu (WordPress) has no careers or vacancies page and no job post type; sitemap.xml empty. Luxembourg."
+
+- name: Unalome Legal
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.unalome-legal.lu/
+  active: true
+  notes: "unalome-legal.lu has no careers or vacancies page (about, services, team, news only). Luxembourg."
+
+- name: Strelia (Luxembourg)
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.strelia.com/en/careers
+  active: true
+  notes: "strelia.com/en/careers is a graduate-events page (jobdays, summer internship) with no vacancy list or ATS link; no sitemap. Luxembourg."
+
+- name: Tiberghien Luxembourg
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.tiberghien.com/careers
+  active: true
+  notes: "tiberghien.com answers a Cloudflare challenge (403) to plain clients on every page; tiberghien.lu resets the connection. Luxembourg tax and legal."
+
+- name: Andersen Italy
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.andersen.com/jobs
+  active: true
+  notes: "andersen.com/it returns 404; the only portal found, careers.andersen.com (iCIMS Jibe, readable with the jibe kind), serves Andersen Tax US with only US postings (100 read, none in Italy). No Italian feed found. Milan."
+
+- name: Maisto e Associati
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.maisto.it/it/career.html
+  active: true
+  notes: "maisto.it/it/career.html is a static page inviting spontaneous applications (CV by e-mail), no vacancy list or ATS. Milan tax firm."
+
+- name: Di Tanno Associati
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.ditanno.it/careers/
+  active: true
+  notes: "ditanno.it/careers/ is a spontaneous-application form only (name, e-mail, CV), no vacancy list. Milan and Rome."
+
+- name: Bridgepoint
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.bridgepointgroup.com/careers
+  active: true
+  notes: "bridgepoint.eu redirects to bridgepointgroup.com, whose pages (including /careers and sitemap.xml) return a JavaScript challenge page to plain clients. London and Luxembourg."

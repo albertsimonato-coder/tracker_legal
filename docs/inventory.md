@@ -472,3 +472,35 @@ Manual:
 | Millicom | JavaScript page; Workday tenant `millicom` exists on wd3 but site name not found (422 on guesses, then 429). | Medium once the site name is known. |
 
 Seen on the way: Teamtailor (Praxis) and Yello (K&L Gates) each appeared once. Non-legal titles to watch: "CDI Associate" (Gowling) may not be a lawyer role.
+
+## Added on 2026-12-12 (evening routine)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Forsters | sitemap | vacancy-sitemap.xml, `/vacancy/<slug>` pages, default_location London | 7 | 5 | London associate roles; assistant and AI engineer roles filtered. |
+| Howard Kennedy | sitemap | Tribepad list jobs.howardkennedy.com/jobs/search, default_location London | 4 | 0 | Only non-legal roles today (conflicts analyst, legal cashier, legal PA, finance manager). |
+| Corient (backlog row Stonehage Fleming) | workday | `ci` / wd3 / `CORIENT_EXTERNAL_CAREER-SITE` | 123 | 0 | Stonehage Fleming is now part of Corient; no London or Luxembourg legal role today. |
+| Eurofins | smartrecruiters | `Eurofins` | 2723 | 0 | Worldwide board; no in-scope legal role today. |
+| Ofcom | workday | `ofcom` / wd3 / `Ofcom_Careers` | 10 | 0 | London; no legal role today. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Burges Salmon | jobs-sitemap.xml lists /jobs/<slug> pages with no JSON-LD and no office; wp-json behind Cloudflare. | Medium (office parser). |
+| Bristows | AllHires portal; site returns 403 on sitemaps and wp-json. | Hard (AllHires + blocked). |
+| Farrer & Co | 403 on every page. | Hard (blocked). |
+| Lewis Silkin | AllHires React app; titles not in the HTML (23 listed openings). | Medium: AllHires adapter (also Bristows, Skadden, Milbank). |
+| RPC | Incapsula bot challenge on the careers pages. | Hard (blocked). |
+| DAC Beachcroft | apply.dacbeachcroft.com sitemap and jobs.rss readable, but no city in JSON-LD; office only in RSS content:encoded. | Easy-medium: RSS location from content. |
+| Equiom | Teamtailor jobs.rss readable; office only in tt:locations. | Easy: Teamtailor RSS location (would also unblock Praxis). |
+| Linari Law | No careers page. | Not possible. |
+| Unalome Legal | No careers page. | Not possible. |
+| Strelia (Luxembourg) | Graduate-events page, no vacancies. | Not possible. |
+| Tiberghien Luxembourg | Cloudflare challenge (403). | Hard (blocked). |
+| Andersen Italy | Only Andersen Tax US iCIMS Jibe portal (US postings). | Not possible. |
+| Maisto e Associati | Spontaneous applications by e-mail. | Not possible. |
+| Di Tanno Associati | Spontaneous application form only. | Not possible. |
+| Bridgepoint | JavaScript challenge on bridgepointgroup.com. | Hard (blocked). |
+
+Seen on the way: AllHires (Lewis Silkin, Bristows) and Teamtailor RSS (Equiom, Praxis) each appeared twice; neither has an adapter. ATOZ Tax Advisers (tier 2 row 5) was probed but not entered, since it is not one of tonight's 20; its atoz.lu/careers list is readable with the sitemap adapter (5 Luxembourg tax associate roles).
