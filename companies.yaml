@@ -3205,3 +3205,206 @@
   careers_url: https://www.bridgepointgroup.com/careers
   active: true
   notes: "bridgepoint.eu redirects to bridgepointgroup.com, whose pages (including /careers and sitemap.xml) return a JavaScript challenge page to plain clients. London and Luxembourg."
+
+# ---- Evening routine 2026-12-13: backlog batch
+
+- name: TLT
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://apply.tlt.com/sitemap.xml
+    job_url_pattern: "apply\\.tlt\\.com/vacancies/\\d+/"
+  careers_url: https://apply.tlt.com/vacancies/
+  active: true
+  notes: "TLT's own vacancy portal apply.tlt.com (sitemap lists /vacancies/<id>/<slug>, job pages carry JobPosting JSON-LD with the office). Offices: London, Bristol, Manchester, Glasgow, Belfast, Edinburgh; the scope filter keeps London. Same portal carries business-services and early-careers roles (apprenticeship events)."
+
+- name: Wedlake Bell
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.wedlakebell.com/sitemap.xml
+    job_url_pattern: "careers\\.wedlakebell\\.com/jobs/\\d+-"
+    default_location: London
+  careers_url: https://careers.wedlakebell.com/jobs
+  active: true
+  notes: "Teamtailor careers site careers.wedlakebell.com read through its sitemap (job pages /jobs/<id>-<slug>); single London office (71 Queen Victoria St), so default_location London."
+
+- name: Russell-Cooke
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.russell-cooke.co.uk/sitemap.xml
+    job_url_pattern: "careers\\.russell-cooke\\.co\\.uk/job/\\d+$"
+    default_location: London
+  careers_url: https://careers.russell-cooke.co.uk/vacancies
+  active: true
+  notes: "Talos 360 careers site careers.russell-cooke.co.uk (Angular app, sitemap lists /job/<id>). London firm (Holborn, Kingston), so default_location London."
+
+- name: Kingsley Napley
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.kingsleynapley.co.uk/careers/current-vacancies/
+    job_url_pattern: "kingsleynapley\\.co\\.uk/careers/vacancy/\\d+/[^/]+/$"
+    default_location: London
+  careers_url: https://www.kingsleynapley.co.uk/careers/current-vacancies/
+  active: true
+  notes: "Server-rendered list at /careers/current-vacancies/, job pages /careers/vacancy/<id>/<slug>/ (no JSON-LD, title and description only). London firm (Bristol office too), default_location London. Trainee and vacation-scheme details are under /careers/early-careers/ (not read)."
+
+- name: ATOZ Tax Advisers
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.atoz.lu/careers
+    job_url_pattern: "atoz\\.lu/job/[^/?]+$"
+    default_location: Luxembourg
+  careers_url: https://www.atoz.lu/careers
+  active: true
+  notes: "Luxembourg tax advisory firm; server-rendered list at atoz.lu/careers, job pages /job/<slug> (no JSON-LD). Single Luxembourg office, default_location Luxembourg."
+
+- name: Trowers & Hamlins
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://trowers.pinpointhq.com/sitemap.xml
+    job_url_pattern: "trowers\\.pinpointhq\\.com/postings/[0-9a-f-]+$"
+  careers_url: https://trowers.pinpointhq.com/
+  active: true
+  notes: "Pinpoint careers site trowers.pinpointhq.com linked from trowers.com/careers; its sitemap lists /postings/<uuid> pages with JobPosting JSON-LD (office included). Offices: London, Manchester, Birmingham, Exeter, Gulf; the scope filter keeps London. Early-talent and business-services postings are on the same site."
+
+- name: DWF
+  priority: 1
+  group: law_firm
+  ats: custom
+  config:
+    kind: jibe
+    host: apply.dwfgroup.com
+  careers_url: https://apply.dwfgroup.com/careers-home/jobs
+  active: true
+  notes: "iCIMS/Jibe front end apply.dwfgroup.com linked from dwfgroup.com/en/careers (same kind as ICE and SIG). Offices include London and Milan."
+
+- name: Computershare
+  priority: 1
+  group: corporate
+  ats: custom
+  config:
+    kind: oracle
+    host: fa-evdq-saasfaprod1.fa.ocs.oraclecloud.com
+    site: computersharecareers
+  careers_url: https://careers.computershare.com
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (site computersharecareers) linked from computershare.com/corporate/careers/join-our-team, read through its public REST API. Worldwide board; London company secretarial and governance roles are the relevant ones."
+
+- name: Aperam
+  priority: 2
+  group: corporate
+  ats: custom
+  config:
+    kind: oracle
+    host: hdhy.fa.em3.oraclecloud.com
+    site: AperamCareerSite
+  careers_url: https://www.aperam.com/careers/
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (AperamCareerSite) linked from aperam.com/careers, read through its public REST API. Group HQ in Luxembourg."
+
+- name: ICG (Intermediate Capital Group)
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: icg
+    wd: wd3
+    site: External_Careers
+  careers_url: https://www.icgam.com/people-and-careers/
+  active: true
+  notes: "Workday site icg.wd3.myworkdayjobs.com/external_careers linked from icgam.com/people-and-careers. Offices include London and Luxembourg."
+
+- name: Facchini Rossi Michelutti
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.frmtax.it/carriera_eng/?lang=en
+  active: true
+  notes: "Backlog row Facchini Rossi Michelutti. frmtax.it/carriera_eng is a static careers page (CV submission), no vacancy list or ATS found. Milan tax firm."
+
+- name: Biscozzi Nobili & Partners
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.sbnp.it/lavora-con-noi/
+  active: true
+  notes: "Backlog row Biscozzi Nobili Piazza (renamed Biscozzi Nobili & Partners, site sbnp.it). sbnp.it/lavora-con-noi is a CV upload form only, no vacancy list. Milan."
+
+- name: Tremonti Romagnoli Piccardi e Associati
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.tremonti.it/
+  active: true
+  notes: "tremonti.it has no careers page (/careers, /en/careers, /lavora-con-noi all 404; no job links on the home page). Milan."
+
+- name: Amicorp
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://amicorp.com/ami-news/careers/
+  active: true
+  notes: "WordPress site, jobs at amicorp.com/careers/<slug>-jd<id>/ listed on /ami-news/careers/, but pages have no JSON-LD and the office is not structured, so the city cannot be read. Would need a per-page location parser. Luxembourg office."
+
+- name: Shoosmiths
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.shoosmiths.com/careers
+  active: true
+  notes: "shoosmiths.com answers every plain request (pages and robots.txt) with HTTP 406 Not Acceptable; careers.shoosmiths.co.uk has no DNS. Not readable without a browser. London and other UK offices."
+
+- name: Kennedys
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.kennedyslaw.com/jobs/home
+  active: true
+  notes: "Careers portal careers.kennedyslaw.com (Eploy-style /jobs/vacancy/find) answers plain clients with an empty 202 AWS WAF challenge on every page; sitemap.xml 404. London, Milan and others."
+
+- name: Womble Bond Dickinson
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://jobs.wbd-uk.com/jobs/home/
+  active: true
+  notes: "Careers portal jobs.wbd-uk.com (same platform as Kennedys and Irwin Mitchell) answers with an empty 202 AWS WAF challenge; sitemap.xml 404. UK offices incl. London."
+
+- name: Irwin Mitchell
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.irwinmitchell.com/jobs/home
+  active: true
+  notes: "Careers portal careers.irwinmitchell.com (same platform as Kennedys and Womble Bond Dickinson) answers with an empty 202 AWS WAF challenge; sitemap.xml 404. UK offices incl. London."
+
+- name: Penningtons Manches Cooper
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers-penningtonslaw.icims.com/jobs/search
+  active: true
+  notes: "iCIMS portal careers-penningtonslaw.icims.com; sitemap.xml lists the jobs but the job pages only carry JSON-LD when fetched with ?in_iframe=1, which the sitemap adapter cannot add (plain page is an empty shell, 0 postings read). Would need an iCIMS kind or a URL-suffix option. London plus other UK offices."
+
+- name: Ofgem
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.ofgem.gov.uk/about-us/join-ofgem/work-ofgem
+  active: true
+  notes: "Ofgem vacancies are on the Civil Service Jobs search portal (civilservicejobs.service.gov.uk), a session-based search with no sitemap or feed. London."

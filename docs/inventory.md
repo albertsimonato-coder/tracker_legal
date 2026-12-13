@@ -504,3 +504,35 @@ Manual:
 | Bridgepoint | JavaScript challenge on bridgepointgroup.com. | Hard (blocked). |
 
 Seen on the way: AllHires (Lewis Silkin, Bristows) and Teamtailor RSS (Equiom, Praxis) each appeared twice; neither has an adapter. ATOZ Tax Advisers (tier 2 row 5) was probed but not entered, since it is not one of tonight's 20; its atoz.lu/careers list is readable with the sitemap adapter (5 Luxembourg tax associate roles).
+
+## Added on 2026-12-13 (evening routine)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| TLT | sitemap | apply.tlt.com/sitemap.xml, `/vacancies/<id>/` pages (JSON-LD office) | 50 | 13 | London paralegal, apprenticeship and lawyer roles, many contract lawyers; one "Virtual Open Evening" event page is kept as a row. |
+| Wedlake Bell | sitemap | careers.wedlakebell.com sitemap (Teamtailor), default_location London | 5 | 3 | London associates and a trade mark attorney. |
+| Russell-Cooke | sitemap | careers.russell-cooke.co.uk sitemap (`/job/<id>`), default_location London | 9 | 5 | London associates and a solicitor apprentice. |
+| Kingsley Napley | sitemap | index page /careers/current-vacancies/, default_location London | 15 | 3 | London regulatory and restructuring roles; one title carries a "Vacancy" prefix. |
+| ATOZ Tax Advisers | sitemap | index page atoz.lu/careers, default_location Luxembourg | 7 | 5 | Luxembourg tax associates; titles carry a site suffix. |
+| Trowers & Hamlins | sitemap | trowers.pinpointhq.com sitemap (`/postings/<uuid>`, JSON-LD office) | 30 | 5 | London associate roles; Manchester, Birmingham, Exeter and Gulf rows filtered. |
+| DWF | custom jibe | apply.dwfgroup.com | 113 | 11 | London claims and corporate lawyer roles. |
+| Computershare | custom oracle | fa-evdq-saasfaprod1.fa.ocs.oraclecloud.com / computersharecareers | 89 | 1 | Worldwide board; one London company secretary role. |
+| Aperam | custom oracle | hdhy.fa.em3.oraclecloud.com / AperamCareerSite | 47 | 0 | No Luxembourg legal role today. |
+| ICG (Intermediate Capital Group) | workday | `icg` / wd3 / `External_Careers` | 15 | 0 | No legal role in scope today. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Kennedys | careers.kennedyslaw.com answers an empty 202 AWS WAF challenge on every page. | Hard (blocked). |
+| Womble Bond Dickinson | jobs.wbd-uk.com, same platform and challenge as Kennedys. | Hard (blocked). |
+| Irwin Mitchell | careers.irwinmitchell.com, same platform and challenge as Kennedys. | Hard (blocked). |
+| Shoosmiths | 406 Not Acceptable on every plain request, robots.txt included. | Hard (blocked). |
+| Penningtons Manches Cooper | iCIMS sitemap lists jobs, but pages carry JSON-LD only with `?in_iframe=1`. | Easy-medium: iCIMS kind or URL-suffix option in the sitemap adapter. |
+| Facchini Rossi Michelutti | frmtax.it/carriera_eng, CV submission only. | Not possible. |
+| Biscozzi Nobili Piazza | Now Biscozzi Nobili & Partners (sbnp.it); CV upload form only. | Not possible. |
+| Tremonti Romagnoli Piccardi e Associati | No careers page. | Not possible. |
+| Amicorp | WordPress job pages without JSON-LD or structured office. | Medium (location parser). |
+| Ofgem | Civil Service Jobs session-based search portal. | Hard. |
+
+Seen on the way: Oracle HCM appeared twice (Computershare, Aperam) and works with the existing kind; Kennedys, Womble Bond Dickinson and Irwin Mitchell share one WAF-protected platform. Non-legal rows to watch: TLT "Virtual Open Evening" event.

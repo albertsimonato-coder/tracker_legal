@@ -27,17 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Kennedys | law_firm | 1 |  |
-| DWF | law_firm | 1 | London, Milan |
-| Womble Bond Dickinson | law_firm | 1 |  |
-| Shoosmiths | law_firm | 1 |  |
-| Irwin Mitchell | law_firm | 1 |  |
-| TLT | law_firm | 1 |  |
-| Trowers & Hamlins | law_firm | 1 |  |
-| Penningtons Manches Cooper | law_firm | 1 |  |
-| Wedlake Bell | law_firm | 1 |  |
-| Russell-Cooke | law_firm | 1 |  |
-| Kingsley Napley | law_firm | 1 |  |
 | Fladgate | law_firm | 1 |  |
 | Harbottle & Lewis | law_firm | 1 |  |
 | Bates Wells | law_firm | 1 |  |
@@ -146,15 +135,11 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| ATOZ Tax Advisers | law_firm | 1 | tax |
 
 ## Tier 3: Milan law firms
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Facchini Rossi Michelutti | law_firm | 1 | tax |
-| Biscozzi Nobili Piazza | law_firm | 1 | tax |
-| Tremonti Romagnoli Piccardi e Associati | law_firm | 1 | tax |
 | RP Legal & Tax | law_firm | 1 |  |
 | Rödl & Partner Italy | law_firm | 1 |  |
 | Toffoletto De Luca Tamajo | law_firm | 1 | employment |
@@ -196,8 +181,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Amicorp | corporate | 1 | Luxembourg |
-| Computershare | corporate | 1 | company secretarial services, London |
 | Equiniti | corporate | 1 |  |
 | Prism Cosec | corporate | 1 | company secretarial, London |
 | Law Debenture | corporate | 1 | corporate trust and company secretarial, London |
@@ -231,7 +214,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| ICG (Intermediate Capital Group) | asset_manager | 2 | London, Luxembourg |
 | 3i | asset_manager | 2 |  |
 | KKR | asset_manager | 2 | London, Luxembourg |
 | Advent International | asset_manager | 2 |  |
@@ -329,7 +311,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Aperam | corporate | 2 | Luxembourg |
 | Tenaris | corporate | 2 | Luxembourg, Milan |
 | Intelsat | corporate | 2 | Luxembourg, London |
 | Rakuten Europe | corporate | 2 | Luxembourg |
@@ -388,7 +369,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Ofgem | corporate | 2 |  |
 | EBRD | bank | 2 | London |
 | CSSF | corporate | 2 | Luxembourg financial regulator |
 | Court of Justice of the European Union | corporate | 2 | Luxembourg; traineeships |
@@ -573,3 +553,23 @@ registry" means it was there before.
 | Bridgepoint | 2026-12-12 | manual (JavaScript challenge) |
 | Eurofins | 2026-12-12 | live (SmartRecruiters, 2723 postings, 0 in scope) |
 | Ofcom | 2026-12-12 | live (Workday, 10 postings, 0 in scope) |
+| Kennedys | 2026-12-13 | manual (AWS WAF 202 challenge) |
+| DWF | 2026-12-13 | live (iCIMS Jibe, 113 read, 11 kept) |
+| Womble Bond Dickinson | 2026-12-13 | manual (AWS WAF 202 challenge) |
+| Shoosmiths | 2026-12-13 | manual (406 on every request) |
+| Irwin Mitchell | 2026-12-13 | manual (AWS WAF 202 challenge) |
+| TLT | 2026-12-13 | live (sitemap on apply.tlt.com, 50 read, 13 kept) |
+| Trowers & Hamlins | 2026-12-13 | live (Pinpoint sitemap, 30 read, 5 kept) |
+| Penningtons Manches Cooper | 2026-12-13 | manual (iCIMS job pages need ?in_iframe=1) |
+| Wedlake Bell | 2026-12-13 | live (Teamtailor sitemap, 5 read, 3 kept) |
+| Russell-Cooke | 2026-12-13 | live (Talos 360 sitemap, 9 read, 5 kept) |
+| Kingsley Napley | 2026-12-13 | live (sitemap with index page, 15 read, 3 kept) |
+| ATOZ Tax Advisers | 2026-12-13 | live (sitemap with index page, 7 read, 5 kept) |
+| Facchini Rossi Michelutti | 2026-12-13 | manual (CV page only) |
+| Biscozzi Nobili Piazza | 2026-12-13 | manual (renamed Biscozzi Nobili & Partners; CV form only) |
+| Tremonti Romagnoli Piccardi e Associati | 2026-12-13 | manual (no careers page) |
+| Amicorp | 2026-12-13 | manual (no structured city on job pages) |
+| Computershare | 2026-12-13 | live (Oracle HCM, 89 read, 1 kept) |
+| ICG (Intermediate Capital Group) | 2026-12-13 | live (workday, 15 read, 0 in scope today) |
+| Aperam | 2026-12-13 | live (Oracle HCM, 47 read, 0 in scope today) |
+| Ofgem | 2026-12-13 | manual (Civil Service Jobs search portal) |
