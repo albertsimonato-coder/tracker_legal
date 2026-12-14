@@ -41,6 +41,14 @@ kind: wordpress  (WordPress sites that publish jobs as a custom post type over t
   config.department_taxonomy (taxonomy rest bases whose term ids the posts carry; the
   terms are fetched once and mapped to names). Items carry title.rendered, link, date.
 
+kind: virecruit  (viRecruit "SelfApply" career pages used by US law firms)
+  config.urls (list of RecDefault.aspx / ReDefault.aspx listing pages). The server-rendered list
+  has one <h4> per vacancy followed by Office, Practice Area and Date Posted spans; there is no
+  per-job URL, so the posting URL is the listing page plus a #fragment built from the title.
+  config.offices (optional list, e.g. ["London"]): keep a vacancy only when its Office is one of
+  them, or is "Multiple..." and the vacancy text names one of them (US firms post mostly US
+  roles; an unknown office would otherwise pass the scope filter).
+
 kind: capgemini
   GET https://www.capgemini.com/wp-json/llm/v1/jobs?page=N&size=50&country_code=a,b
   config.country_codes (list; default the six in-scope countries). Items carry title,
@@ -75,7 +83,10 @@ ORACLE_PAGE = 100
 ORACLE_MAX_PAGES = 60
 WP_PAGE = 100
 WP_MAX_PAGES = 40
-KINDS = ("glencore", "intervieweb", "jibe", "phenom", "capgemini", "bamboohr", "oracle", "wordpress")
+KINDS = (
+    "glencore", "intervieweb", "jibe", "phenom", "capgemini", "bamboohr", "oracle", "wordpress",
+    "virecruit",
+)
 
 
 class CustomAdapter(Adapter):
@@ -140,6 +151,11 @@ class CustomAdapter(Adapter):
             return self.parse(self._fetch_oracle())
         if self.kind == "wordpress":
             return self.parse(self._fetch_wordpress())
+        if self.kind == "virecruit":
+            http = self._http()
+            return self.parse(
+                [{"url": u, "html": http.get(u).text} for u in self.config["urls"]]
+            )
         raise SourceError("custom: nothing to fetch", company=self.company.name)
 
     # -- jibe -------------------------------------------------------------------------
@@ -525,6 +541,45 @@ class CustomAdapter(Adapter):
                             employment_type_raw=j.get("WorkerType") or j.get("JobType") or "",
                         )
                     )
+        if self.kind == "virecruit":
+            for page in pages:
+                chunks = re.split(r"<h4>", page["html"])[1:]
+                for chunk in chunks:
+                    m = re.match(r"([^<]+)</h4>", chunk)
+                    if not m or "sub-title" not in chunk[:300]:
+                        continue
+                    title = " ".join(htmllib.unescape(m.group(1)).split())
+
+                    def span(label: str, c: str = chunk) -> str:
+                        f = re.search(label + r"\s*<span>([^<]*)</span>", c)
+                        return htmllib.unescape(f.group(1)).strip() if f else ""
+
+                    office = span("Office")
+                    wanted = self.config.get("offices")
+                    if wanted:
+                        text = htmllib.unescape(_TAG.sub(" ", chunk))
+                        if office.startswith("Multiple"):
+                            ok = any(w.lower() in text.lower() for w in wanted)
+                        else:
+                            ok = any(w.lower() in office.lower() for w in wanted)
+                        if not ok:
+                            continue
+                        if office.startswith("Multiple"):
+                            office = next(w for w in wanted if w.lower() in text.lower())
+                    posted = span("Date Posted")
+                    slug = re.sub(r"\W+", "-", title).lower()
+                    out.append(
+                        RawPosting(
+                            external_id=re.sub(r"\W+", "-", f"{title}-{office}").lower(),
+                            title=title,
+                            location_raw=office,
+                            department=span("Practice Area"),
+                            posted_at=parse_dt_loose(posted),
+                            url=f"{page['url']}#{slug}",
+                            description_snippet="",
+                            employment_type_raw="",
+                        )
+                    )
         if self.kind == "wordpress":
             data = payload if isinstance(payload, dict) else {}
             terms = data.get("terms") or {}
@@ -567,6 +622,16 @@ class CustomAdapter(Adapter):
                     )
                 )
         return out
+
+
+def parse_dt_loose(s: str):
+    """'Sep 04, 2026' -> datetime, else None."""
+    from datetime import UTC, datetime
+
+    try:
+        return datetime.strptime(s, "%b %d, %Y").replace(tzinfo=UTC)
+    except ValueError:
+        return None
 
 
 def _intervieweb_date(s):

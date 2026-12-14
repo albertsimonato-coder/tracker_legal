@@ -501,3 +501,32 @@ def test_custom_wordpress_parse():
     assert p.url.startswith("https://www.jtcgroup.com/jobs/")
     assert p.title and "&#8211;" not in p.title and "<" not in p.title
     assert p.location_raw and p.department and p.posted_at is not None
+
+
+def test_custom_virecruit_parse():
+    payload = load_fixture("custom_virecruit_bakerbotts.json")
+    ps = CustomAdapter(_co("custom", {"kind": "virecruit", "urls": [payload[0]["url"]]})).parse(
+        payload
+    )
+    assert len(ps) == 3
+    assert ps[0].title == "Executive Compensation & Benefits Associate"
+    assert ps[0].location_raw == "Multiple Offices" and ps[0].department == "Tax"
+    assert ps[0].posted_at is not None and ps[0].posted_at.date().isoformat() == "2026-09-04"
+    assert ps[1].location_raw == "San Francisco"
+    assert len({p.external_id for p in ps}) == 3 and ps[0].url.startswith(payload[0]["url"] + "#")
+
+
+def test_custom_virecruit_office_filter():
+    payload = load_fixture("custom_virecruit_bakerbotts.json")
+    payload[0]["html"] += (
+        "<h4>Finance Associate</h4><section class=\"sub-title\"><h5>Office <span>Multiple</span>"
+        "</h5></section><div>Candidates for our London or Houston office.</div>"
+        "<h4>Tax Associate</h4><section class=\"sub-title\"><h5>Office <span>London</span>"
+        "</h5></section>"
+    )
+    cfg = {"kind": "virecruit", "offices": ["London"], "urls": [payload[0]["url"]]}
+    ps = CustomAdapter(_co("custom", cfg)).parse(payload)
+    assert [(p.title, p.location_raw) for p in ps] == [
+        ("Finance Associate", "London"),
+        ("Tax Associate", "London"),
+    ]

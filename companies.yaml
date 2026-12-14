@@ -3408,3 +3408,211 @@
   careers_url: https://www.ofgem.gov.uk/about-us/join-ofgem/work-ofgem
   active: true
   notes: "Ofgem vacancies are on the Civil Service Jobs search portal (civilservicejobs.service.gov.uk), a session-based search with no sitemap or feed. London."
+
+# ---- Evening routine 2026-12-14: backlog batch
+
+- name: Fladgate
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.fladgate.com/careers
+    job_url_pattern: "fladgate\\.com/careers/(?!apprentices$|trainee-recruitment$)[a-z0-9-]+$"
+    default_location: London
+  careers_url: https://www.fladgate.com/careers
+  active: true
+  notes: "Own site; vacancies are listed on /careers and each opens at /careers/<slug> (no JSON-LD, title and description only). Single London office (16 Great Queen Street), so default_location London. Trainee recruitment is described on /careers/trainee-recruitment (not a vacancy page)."
+
+- name: EBRD
+  priority: 2
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: none
+    rss_url: https://jobs.ebrd.com/sitemap.xml
+    job_url_pattern: "jobs\\.ebrd\\.com/"
+  careers_url: https://jobs.ebrd.com/
+  active: true
+  notes: "SuccessFactors career site jobs.ebrd.com; its /sitemap.xml is a Google-Jobs-style RSS feed of every vacancy (title with city, link, description). HQ London."
+
+- name: Tenaris
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://recruitment.tenaris.com/sitemap.xml
+    job_url_pattern: "recruitment\\.tenaris\\.com/job/"
+    max_new_pages: 120
+  careers_url: https://recruitment.tenaris.com/
+  active: true
+  notes: "SuccessFactors career site recruitment.tenaris.com (sitemap lists /job/<slug>/<id>/, no JSON-LD, title and location from page metadata). Worldwide board; scope filter keeps Luxembourg (HQ) and Milan."
+
+- name: Equiniti
+  priority: 1
+  group: corporate
+  ats: workday
+  config:
+    tenant: equiniti
+    wd: wd3
+    site: Opportunities
+  careers_url: https://equiniti.com/uk/about/careers/
+  active: true
+  notes: "Workday site equiniti.wd3.myworkdayjobs.com/Opportunities linked from the careers page. Company secretarial and share-registry group, London and other UK sites."
+
+- name: Baker Botts
+  priority: 1
+  group: law_firm
+  ats: custom
+  config:
+    kind: virecruit
+    offices: [London, Luxembourg, Milan]
+    urls:
+      - https://bakerbottsselfapply.viglobalcloud.com/viRecruitSelfApply/RecDefault.aspx?FilterREID=2&FilterJobCategoryID=1
+      - https://bakerbottsselfapply.viglobalcloud.com/viRecruitSelfApply/RecDefault.aspx?FilterREID=2
+  careers_url: https://www.bakerbotts.com/careers/lateral-lawyers
+  active: true
+  notes: "viRecruit SelfApply portal (bakerbottsselfapply.viglobalcloud.com) linked from the careers page; server-rendered list read with the virecruit kind (no per-job URL, title/office/date only). Today's offices are all US (Austin, Dallas, Houston, New York, Palo Alto, San Francisco, Washington); London shows up when a London role is posted."
+
+- name: Duane Morris
+  priority: 1
+  group: law_firm
+  ats: custom
+  config:
+    kind: virecruit
+    offices: [London, Luxembourg, Milan]
+    urls:
+      - https://selfapply.duanemorris.com/viselfapply/viRecruitSelfApply/RecDefault.aspx
+  careers_url: https://www.duanemorris.com/site/careers.html
+  active: true
+  notes: "viRecruit SelfApply portal (selfapply.duanemorris.com) linked from duanemorris.com/site/careers.html; list read with the virecruit kind. Offices on the board today include Singapore and US cities; London roles appear under Office London when posted."
+
+- name: Faegre Drinker
+  priority: 1
+  group: law_firm
+  ats: custom
+  config:
+    kind: virecruit
+    offices: [London, Luxembourg, Milan]
+    urls:
+      - https://apply.faegredrinker.com/virecruitselfapply/RecDefault.aspx?FilterREID=4
+  careers_url: https://www.faegredrinker.com/en/careers
+  active: true
+  notes: "viRecruit SelfApply portal (apply.faegredrinker.com) for US roles, read with the virecruit kind; the UK graduate recruitment (training contracts, vacation schemes) is on a separate apply4law/AllHires page (faegredrinker.grad.allhires.com) that is not readable. London office."
+
+- name: Bates Wells
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://bateswells.pinpointhq.com/sitemap.xml
+    job_url_pattern: "bateswells\\.pinpointhq\\.com/postings/[0-9a-f-]+$"
+  careers_url: https://bateswells.co.uk/careers/
+  active: true
+  notes: "Pinpoint careers site bateswells.pinpointhq.com (the jobs table embedded on bateswells.co.uk/careers is Pinpoint's widget); sitemap lists /postings/<uuid> with JobPosting JSON-LD. Same platform as Trowers & Hamlins. London firm."
+
+- name: Rödl & Partner Italy
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://jobs.roedl.com/sitemap.xml
+    job_url_pattern: "jobs\\.roedl\\.com/job/(Milan|Milano|London|Luxembourg|Luxemburg)-"
+    max_new_pages: 60
+  careers_url: https://www.roedl.it/it/carriera/home
+  active: true
+  notes: "Rödl & Partner group SuccessFactors portal jobs.roedl.com (worldwide, mostly Germany); the sitemap lists /job/<City>-<title>/<id>, so the pattern keeps Milan, London and Luxembourg only. Backlog row Rödl & Partner Italy; Italian pages link the Milan, Padua, Rome and Bozen job lists."
+
+- name: 3i
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: 3i
+    wd: wd103
+    site: Intern_Career
+  careers_url: https://www.3i.com/about-us/careers/
+  active: true
+  notes: "The only Workday site linked from 3i.com/about-us/careers is 3i.wd103.myworkdayjobs.com/Intern_Career (internship programme); permanent roles are handled by the firm directly, so expect few postings. London HQ."
+
+
+- name: Harbottle & Lewis
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.harbottle.com/careers/
+  active: true
+  notes: "harbottle.com answers 403 to plain clients on /careers, /join-us/lawyer-vacancies and sitemap.xml (robots.txt and the home page load, but list no job links); trainee applications go through AllAboutLaw. Not readable without a browser. London."
+
+- name: Boodle Hatfield
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.boodlehatfield.com/current-vacancies
+  active: true
+  notes: "Vacancies are on an AllHires portal (boodlehatfield.allhires.com, PositionDetails?id=N pages linked from /current-vacancies); no AllHires adapter exists (same platform as Lewis Silkin and Bristows). London."
+
+- name: Vinson & Elkins
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.velaw.com/careers/
+  active: true
+  notes: "Lawyer openings are on a viRecruit portal (portal.velaw.com/viDesktopEx/viRecruitSelfApply) behind a Cloudflare 'Just a moment' challenge (403). London graduate recruitment page is /careers/london-graduate-recruitment/ (no list). Not readable without a browser."
+
+- name: Arnold & Porter
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.arnoldporter.com/en/careers/law-students-trainee-solicitors/current-opportunities
+  active: true
+  notes: "Current-opportunities list is a client-side filter (page says 'No results found' in the plain HTML); sitemap.xml and robots.txt answer 403. London trainee pages exist but no job feed. Not readable without a browser."
+
+- name: Katten
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.florecruit.com/v2/app/katten/jobs
+  active: true
+  notes: "Vacancies are on Flo Recruit (florecruit.com/v2/app/katten/jobs), a client-rendered Next.js app whose HTML is an empty shell. Would need its JSON API (not found). London office."
+
+- name: Haynes Boone
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://recruiting.haynesboone.com/SelfApply/viRecruitSelfApply/ReDefault.aspx
+  active: true
+  notes: "viRecruit portal (same kind as Baker Botts, Duane Morris and Faegre Drinker, now read by the virecruit kind) but the plain page lists no vacancies and RecDefault.aspx returns an empty reply; London programmes are described on /careers/london-programmes. Retry the virecruit kind when the portal shows a list."
+
+- name: Crowell & Moring
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.crowell.com/en/careers/apply-now
+  active: true
+  notes: "crowell.com answers 403 (Cloudflare-style challenge) on every page including robots.txt. London office runs a trainee solicitor contract; no feed readable without a browser."
+
+- name: RP Legal & Tax
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.rplt.it/en/recruitment/
+  active: true
+  notes: "Recruitment page loads vacancies with JavaScript ('JavaScript is required for this content', Teampress plugin) and exposes no job URLs, sitemap entries or REST type for jobs; contact by e-mail to the office. Milan, Rome, Turin and others."
+
+- name: Toffoletto De Luca Tamajo
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://toffolettodeluca.it/lavora-con-noi/
+  active: true
+  notes: "Careers page only describes selection criteria and asks for a CV by e-mail; no vacancy list. Milan HQ."
+
+- name: Prism Cosec
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://www.prismcosec.com/
+  active: true
+  notes: "prismcosec.com serves an expired TLS certificate (verification not disabled) and http redirects to it; no other careers host found. London."

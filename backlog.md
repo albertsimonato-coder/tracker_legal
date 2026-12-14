@@ -27,18 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Fladgate | law_firm | 1 |  |
-| Harbottle & Lewis | law_firm | 1 |  |
-| Bates Wells | law_firm | 1 |  |
-| Boodle Hatfield | law_firm | 1 |  |
-| Baker Botts | law_firm | 1 |  |
-| Vinson & Elkins | law_firm | 1 |  |
-| Arnold & Porter | law_firm | 1 |  |
-| Faegre Drinker | law_firm | 1 |  |
-| Katten | law_firm | 1 |  |
-| Haynes Boone | law_firm | 1 |  |
-| Duane Morris | law_firm | 1 |  |
-| Crowell & Moring | law_firm | 1 |  |
 | Steptoe | law_firm | 1 |  |
 | Wilson Sonsini | law_firm | 1 |  |
 | Bracewell | law_firm | 1 |  |
@@ -140,9 +128,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| RP Legal & Tax | law_firm | 1 |  |
-| Rödl & Partner Italy | law_firm | 1 |  |
-| Toffoletto De Luca Tamajo | law_firm | 1 | employment |
 | Trifirò & Partners | law_firm | 1 | employment |
 | Ichino Brugnatelli e Associati | law_firm | 1 | employment |
 | LEXELLENT | law_firm | 1 | employment |
@@ -181,8 +166,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Equiniti | corporate | 1 |  |
-| Prism Cosec | corporate | 1 | company secretarial, London |
 | Law Debenture | corporate | 1 | corporate trust and company secretarial, London |
 | Wilmington Trust | corporate | 1 | London |
 | GLAS (Global Loan Agency Services) | corporate | 1 | London |
@@ -214,7 +197,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| 3i | asset_manager | 2 |  |
 | KKR | asset_manager | 2 | London, Luxembourg |
 | Advent International | asset_manager | 2 |  |
 | TPG | asset_manager | 2 |  |
@@ -311,7 +293,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Tenaris | corporate | 2 | Luxembourg, Milan |
 | Intelsat | corporate | 2 | Luxembourg, London |
 | Rakuten Europe | corporate | 2 | Luxembourg |
 | Samsonite | corporate | 2 | Luxembourg |
@@ -369,7 +350,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| EBRD | bank | 2 | London |
 | CSSF | corporate | 2 | Luxembourg financial regulator |
 | Court of Justice of the European Union | corporate | 2 | Luxembourg; traineeships |
 | European Court of Auditors | corporate | 2 | Luxembourg |
@@ -573,3 +553,23 @@ registry" means it was there before.
 | ICG (Intermediate Capital Group) | 2026-12-13 | live (workday, 15 read, 0 in scope today) |
 | Aperam | 2026-12-13 | live (Oracle HCM, 47 read, 0 in scope today) |
 | Ofgem | 2026-12-13 | manual (Civil Service Jobs search portal) |
+| Fladgate | 2026-12-14 | live (sitemap index page, 10 postings, 5 in scope) |
+| Harbottle & Lewis | 2026-12-14 | manual (site answers 403 to plain HTTP clients) |
+| Bates Wells | 2026-12-14 | live (sitemap over Pinpoint, 5 postings, 3 in scope) |
+| Boodle Hatfield | 2026-12-14 | manual (AllHires portal, no adapter) |
+| Baker Botts | 2026-12-14 | live (custom virecruit, 14 postings read, 0 in scope: US offices only today) |
+| Vinson & Elkins | 2026-12-14 | manual (viRecruit portal behind a Cloudflare challenge) |
+| Arnold & Porter | 2026-12-14 | manual (client-side list, sitemap 403) |
+| Faegre Drinker | 2026-12-14 | live (custom virecruit, 22 postings read, 0 in scope: US offices only today) |
+| Katten | 2026-12-14 | manual (Flo Recruit JavaScript app) |
+| Haynes Boone | 2026-12-14 | manual (viRecruit portal shows no list) |
+| Duane Morris | 2026-12-14 | live (custom virecruit, 31 postings read, 0 in scope: no London office roles today) |
+| Crowell & Moring | 2026-12-14 | manual (site answers 403) |
+| RP Legal & Tax | 2026-12-14 | manual (JavaScript-only recruitment page) |
+| Rödl & Partner Italy | 2026-12-14 | live (sitemap / SuccessFactors, 7 postings, 3 in scope) |
+| Toffoletto De Luca Tamajo | 2026-12-14 | manual (CV by e-mail only) |
+| Equiniti | 2026-12-14 | live (workday, 74 postings, 2 in scope) |
+| Prism Cosec | 2026-12-14 | manual (expired TLS certificate) |
+| 3i | 2026-12-14 | live (workday Intern_Career, 5 postings, 0 in scope) |
+| Tenaris | 2026-12-14 | live (sitemap / SuccessFactors, 234 postings, 0 in scope) |
+| EBRD | 2026-12-14 | live (sitemap.xml is an RSS feed, 24 postings, 1 in scope) |

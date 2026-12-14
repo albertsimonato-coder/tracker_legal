@@ -536,3 +536,39 @@ Manual:
 | Ofgem | Civil Service Jobs session-based search portal. | Hard. |
 
 Seen on the way: Oracle HCM appeared twice (Computershare, Aperam) and works with the existing kind; Kennedys, Womble Bond Dickinson and Irwin Mitchell share one WAF-protected platform. Non-legal rows to watch: TLT "Virtual Open Evening" event.
+
+## Added on 2026-12-14 (evening routine)
+
+Tier 2 (Luxembourg law firms) is empty, so its four slots went to tier 1. The wishlist had no rows.
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Fladgate | sitemap | index page fladgate.com/careers, default_location London | 10 | 5 | London funds, fund finance and knowledge lawyers; one "Senior Legal Technologist" is a non-legal-ish row. |
+| Bates Wells | sitemap | bateswells.pinpointhq.com sitemap (`/postings/<uuid>`, JSON-LD) | 5 | 3 | London solicitors; same Pinpoint platform as Trowers & Hamlins. |
+| Baker Botts | custom virecruit | viRecruit list, offices London/Luxembourg/Milan | 14 | 0 | New `virecruit` kind; board lists only US offices today. |
+| Duane Morris | custom virecruit | selfapply.duanemorris.com | 31 | 0 | Same kind; no London roles today. |
+| Faegre Drinker | custom virecruit | apply.faegredrinker.com | 22 | 0 | Same kind; US roles only today. UK graduate recruitment is on a separate AllHires page (not read). |
+| Rödl & Partner Italy | sitemap | jobs.roedl.com sitemap, pattern keeps Milan/London/Luxembourg | 7 | 3 | SuccessFactors; Milan avvocato, labour-consultant trainee and audit intern rows. |
+| Equiniti | workday | `equiniti` / wd3 / `Opportunities` | 74 | 2 | London company secretarial roles. Workday answered 429 on some retries, fine on others. |
+| 3i | workday | `3i` / wd103 / `Intern_Career` | 5 | 0 | Only the internship site is linked from 3i.com. |
+| Tenaris | sitemap | recruitment.tenaris.com sitemap (SuccessFactors) | 234 | 0 | Worldwide board; no Luxembourg or Milan legal role today. |
+| EBRD | sitemap (rss_url) | jobs.ebrd.com/sitemap.xml is an RSS feed | 24 | 1 | London "Principal, Counsel". |
+
+The `virecruit` kind reads viRecruit SelfApply listings (server-rendered, no per-job URL; posting URL is the list plus a fragment). Its `offices` option keeps only London/Luxembourg/Milan vacancies, because rows with an unknown office would otherwise pass the scope filter. Fixture `custom_virecruit_bakerbotts.json`, two tests.
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Harbottle & Lewis | 403 on every page except home and robots.txt. | Hard (blocked). |
+| Boodle Hatfield | AllHires portal. | Medium: AllHires adapter (also Lewis Silkin, Bristows). |
+| Vinson & Elkins | viRecruit portal behind a Cloudflare challenge. | Hard (blocked); the virecruit kind would read it otherwise. |
+| Arnold & Porter | Client-side list; sitemap and robots 403. | Hard. |
+| Katten | Flo Recruit Next.js app, empty HTML shell. | Medium-hard (JSON API unknown). |
+| Haynes Boone | viRecruit portal but no list rendered to plain clients. | Easy once a list URL works (virecruit kind). |
+| Crowell & Moring | 403 on every page. | Hard (blocked). |
+| RP Legal & Tax | JavaScript-only recruitment page. | Hard. |
+| Toffoletto De Luca Tamajo | CV by e-mail only. | Not possible. |
+| Prism Cosec | Expired TLS certificate. | Not possible until the site fixes it. |
+
+Seen on the way: viRecruit appeared for five firms (Baker Botts, Duane Morris, Faegre Drinker, Haynes Boone, Vinson & Elkins). Non-legal rows to watch: Rödl "Stage Audit" and "Praticante consulente del lavoro", Fladgate "Senior Legal Technologist".
