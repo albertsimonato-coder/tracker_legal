@@ -572,3 +572,35 @@ Manual:
 | Prism Cosec | Expired TLS certificate. | Not possible until the site fixes it. |
 
 Seen on the way: viRecruit appeared for five firms (Baker Botts, Duane Morris, Faegre Drinker, Haynes Boone, Vinson & Elkins). Non-legal rows to watch: Rödl "Stage Audit" and "Praticante consulente del lavoro", Fladgate "Senior Legal Technologist".
+
+## Added on 2026-12-15 (evening routine)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Wilson Sonsini | sitemap | careers.wsgr.com/office/london/ index page, default_location London | 3 | 1 | WordPress; REST type `opening` has no office field, so the London office page is harvested. London Corporate Associate (UK qualified). |
+| Bracewell | custom virecruit | bracewellselfapply.viglobalcloud.com REID 3 and 6 | 0 | 0 | Board lists only Dallas/Houston roles today. |
+| Brown Rudnick | custom virecruit | brownrudnickcareers.viglobalcloud.com REID 2 and 6 | 2 | 2 | London Litigation Associate and 2027 Trainee Solicitor cohort. |
+| Dorsey & Whitney | custom virecruit | recruiting.dorsey.com REID 2 and 3 | 0 | 0 | 43 roles on the board, none in London, Luxembourg or Milan today. |
+| McGuireWoods | sitemap | ukcareers-mcguirewoods.icims.com, in_iframe=1 search pages | 1 | 0 | UK iCIMS board; one staff role. Trainee intake closed 31 Oct 2026. |
+| Holland & Knight | workday | `hklaw` / wd1 / `Holland_Knight_Legal_External_Career_Site` | 46 | 0 | Mostly US roles; Workday answered 429 intermittently. |
+| Law Debenture | custom bamboohr | `lawdeb` | 15 | 0 | London corporate trust and company secretarial; none legal today. |
+| Wilmington Trust | workday | `mtb` / wd5 / `WTExternal` | 69 | 0 | M&T group board, US-centric. |
+| KKR | greenhouse | `stage` | 123 | 0 | Worldwide; the London legal role seen in search was no longer on the board. |
+| CSSF | sitemap | careers.cssf.lu `wp-sitemap-posts-offer-1.xml`, default_location Luxembourg | 39 | 7 | Seven legal expert / intern rows (legal and economist mix). |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Steptoe | Static page "no open positions"; no ATS. | Not possible until a feed exists. |
+| Curtis, Mallet-Prevost, Colt & Mosle | Micron Lawcruit portal rejects plain clients. | Hard (blocked). |
+| WilmerHale | Same Micron Lawcruit portal. | Hard (blocked). |
+| Sheppard Mullin | Vercel bot challenge (429). | Hard (blocked). |
+| Pillsbury | Incapsula bot challenge. | Hard (blocked). |
+| Hunton Andrews Kurth | UltiPro job board loaded by JSON POST. | Medium: UltiPro adapter. |
+| Trifirò & Partners | Careers page has no vacancy list, e-mail contact. | Not possible. |
+| Ichino Brugnatelli e Associati | No careers page; /careers drops the connection. | Not possible. |
+
+Not added (retry from another network, see `backlog.md`): LEXELLENT (lexellent.com is a parked redirect, lexellent.it resets the connection) and Rakuten Europe (proxy 502). Intelsat was already in the registry as SES; its note says Betzdorf is not mapped to Luxembourg by `normalize.py`, so its Associate Legal Counsel row is out of scope (needs the owner's attention).
+
+Seen on the way: viRecruit appeared again (Bracewell, Brown Rudnick, Dorsey); Micron Lawcruit appeared for Curtis and WilmerHale (both blocked to plain clients). Non-legal rows: none among the kept rows; the CSSF "Economist / legal expert" rows are mixed roles.

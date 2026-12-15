@@ -27,18 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Steptoe | law_firm | 1 |  |
-| Wilson Sonsini | law_firm | 1 |  |
-| Bracewell | law_firm | 1 |  |
-| Curtis, Mallet-Prevost, Colt & Mosle | law_firm | 1 | London, Milan |
-| Brown Rudnick | law_firm | 1 |  |
-| McGuireWoods | law_firm | 1 |  |
-| Holland & Knight | law_firm | 1 |  |
-| Sheppard Mullin | law_firm | 1 |  |
-| Dorsey & Whitney | law_firm | 1 |  |
-| WilmerHale | law_firm | 1 |  |
-| Hunton Andrews Kurth | law_firm | 1 |  |
-| Pillsbury | law_firm | 1 |  |
 | Troutman Pepper Locke | law_firm | 1 |  |
 | Cahill Gordon & Reindel | law_firm | 1 |  |
 | Alston & Bird | law_firm | 1 |  |
@@ -128,9 +116,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Trifirò & Partners | law_firm | 1 | employment |
-| Ichino Brugnatelli e Associati | law_firm | 1 | employment |
-| LEXELLENT | law_firm | 1 | employment |
 | Trevisan & Cuonzo | law_firm | 1 | IP |
 | La Scala Società tra Avvocati | law_firm | 1 |  |
 | LS Lexjus Sinacta | law_firm | 1 |  |
@@ -166,8 +151,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Law Debenture | corporate | 1 | corporate trust and company secretarial, London |
-| Wilmington Trust | corporate | 1 | London |
 | GLAS (Global Loan Agency Services) | corporate | 1 | London |
 | Northern Trust | bank | 1 | London, Luxembourg |
 | State Street | bank | 1 | London, Luxembourg, Milan |
@@ -197,7 +180,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| KKR | asset_manager | 2 | London, Luxembourg |
 | Advent International | asset_manager | 2 |  |
 | TPG | asset_manager | 2 |  |
 | Bain Capital | asset_manager | 2 |  |
@@ -293,8 +275,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Intelsat | corporate | 2 | Luxembourg, London |
-| Rakuten Europe | corporate | 2 | Luxembourg |
 | Samsonite | corporate | 2 | Luxembourg |
 | Shurgard | corporate | 2 | Luxembourg |
 | Aroundtown | corporate | 2 | Luxembourg |
@@ -350,7 +330,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| CSSF | corporate | 2 | Luxembourg financial regulator |
 | Court of Justice of the European Union | corporate | 2 | Luxembourg; traineeships |
 | European Court of Auditors | corporate | 2 | Luxembourg |
 | European Stability Mechanism | bank | 2 | Luxembourg |
@@ -387,6 +366,8 @@ Rows whose site could not be reached from the sandbox (connection reset, proxy e
 | Government Legal Department | corporate | 2 | 2026-12-09 | tmpuk.avature.net (Avature portal linked from gov.uk) gives proxy 502; gov.uk page itself has no list |
 | Pavia e Ansaldo | law_firm | 1 | 2026-12-10 | connection reset by peer on every request (paviaeansaldo.it) |
 | Serious Fraud Office | corporate | 2 | 2026-12-10 | TLS handshake failure (sfo.gov.uk) |
+| LEXELLENT | law_firm | 1 | 2026-12-15 | lexellent.com redirects to a /lander page; lexellent.it resets the connection on the home page |
+| Rakuten Europe | corporate | 2 | 2026-12-15 | rakuten.lu and rakuten-europe.com give proxy 502 on every attempt |
 
 ## Processed
 
@@ -573,3 +554,22 @@ registry" means it was there before.
 | 3i | 2026-12-14 | live (workday Intern_Career, 5 postings, 0 in scope) |
 | Tenaris | 2026-12-14 | live (sitemap / SuccessFactors, 234 postings, 0 in scope) |
 | EBRD | 2026-12-14 | live (sitemap.xml is an RSS feed, 24 postings, 1 in scope) |
+| Steptoe | 2026-12-15 | manual (no ATS; static page says no open positions) |
+| Wilson Sonsini | 2026-12-15 | live (sitemap, London office page, 3 postings, 1 in scope) |
+| Bracewell | 2026-12-15 | live (virecruit, 0 London/Luxembourg/Milan postings today) |
+| Curtis, Mallet-Prevost, Colt & Mosle | 2026-12-15 | manual (Micron Lawcruit portal rejects plain clients) |
+| Brown Rudnick | 2026-12-15 | live (virecruit, 2 postings, 2 in scope) |
+| McGuireWoods | 2026-12-15 | live (sitemap / iCIMS, 1 posting, 0 in scope) |
+| Holland & Knight | 2026-12-15 | live (workday Holland_Knight_Legal_External_Career_Site, 46 postings, 0 in scope) |
+| Sheppard Mullin | 2026-12-15 | manual (Vercel bot challenge, 429) |
+| Dorsey & Whitney | 2026-12-15 | live (virecruit, 43 postings on board, 0 in the three cities) |
+| WilmerHale | 2026-12-15 | manual (Micron Lawcruit portal rejects plain clients) |
+| Hunton Andrews Kurth | 2026-12-15 | manual (UltiPro JSON search, adapter needed) |
+| Pillsbury | 2026-12-15 | manual (Incapsula bot challenge) |
+| Trifirò & Partners | 2026-12-15 | manual (careers page has no vacancy list) |
+| Ichino Brugnatelli e Associati | 2026-12-15 | manual (no careers page; connection dropped on /careers) |
+| Law Debenture | 2026-12-15 | live (bamboohr, 15 postings, 0 in scope) |
+| Wilmington Trust | 2026-12-15 | live (workday WTExternal, 69 postings, 0 in scope) |
+| KKR | 2026-12-15 | live (greenhouse stage, 123 postings, 0 in scope) |
+| Intelsat | 2026-12-15 | already in registry (as SES) |
+| CSSF | 2026-12-15 | live (sitemap, 39 postings, 7 in scope) |

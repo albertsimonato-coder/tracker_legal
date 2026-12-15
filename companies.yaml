@@ -3616,3 +3616,196 @@
   careers_url: https://www.prismcosec.com/
   active: true
   notes: "prismcosec.com serves an expired TLS certificate (verification not disabled) and http redirects to it; no other careers host found. London."
+
+# ---- Evening routine 2026-12-15: backlog batch
+- name: Dorsey & Whitney
+  priority: 1
+  group: law_firm
+  ats: custom
+  config:
+    kind: virecruit
+    offices: [London, Luxembourg, Milan]
+    urls:
+      - https://recruiting.dorsey.com/viRecruitSelfApply/RecDefault.aspx?FilterREID=2&FilterJobCategoryID=1
+      - https://recruiting.dorsey.com/viRecruitSelfApply/RecDefault.aspx?FilterREID=3
+  careers_url: https://www.dorsey.com/careers
+  active: true
+  notes: "viRecruit SelfApply portal (recruiting.dorsey.com) linked from dorsey.com/careers (REID 2 = lawyers, REID 3 = other families); read with the virecruit kind. London office."
+
+- name: Bracewell
+  priority: 1
+  group: law_firm
+  ats: custom
+  config:
+    kind: virecruit
+    offices: [London, Luxembourg, Milan]
+    urls:
+      - https://bracewellselfapply.viglobalcloud.com/viRecruitSelfApply/RecDefault.aspx?FilterREID=3
+      - https://bracewellselfapply.viglobalcloud.com/viRecruitSelfApply/RecDefault.aspx?FilterREID=6
+  careers_url: https://www.bracewell.com/careers/experienced-lawyers/
+  active: true
+  notes: "viRecruit SelfApply portal (bracewellselfapply.viglobalcloud.com) linked from the experienced-lawyers (REID 3) and business-professionals (REID 6) pages; read with the virecruit kind. London office."
+
+- name: Brown Rudnick
+  priority: 1
+  group: law_firm
+  ats: custom
+  config:
+    kind: virecruit
+    offices: [London, Luxembourg, Milan]
+    urls:
+      - https://brownrudnickcareers.viglobalcloud.com/viRecruitSelfApply/RecDefault.aspx?FilterREID=2&FilterJobCategoryID=1
+      - https://brownrudnickcareers.viglobalcloud.com/viRecruitSelfApply/RecDefault.aspx?FilterREID=6&FilterJobCategoryID=5
+  careers_url: https://brownrudnick.com/careers/lawyers_/
+  active: true
+  notes: "viRecruit SelfApply portal (brownrudnickcareers.viglobalcloud.com) linked from the lawyers page (REID 2) and the London trainee programme page (REID 6); read with the virecruit kind. London office."
+
+- name: Wilson Sonsini
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://careers.wsgr.com/office/london/
+    job_url_pattern: "careers\\.wsgr\\.com/openings/[a-z0-9-]+/?$"
+    default_location: London
+  careers_url: https://careers.wsgr.com/office/london/
+  active: true
+  notes: "WordPress careers site careers.wsgr.com; the REST post type 'opening' (about 80 worldwide) carries no office field, so the London office page is harvested for opening links instead (default_location London). London office."
+
+- name: McGuireWoods
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_url_pattern: "https://ukcareers-mcguirewoods.icims.com/jobs/search?pr={offset}&in_iframe=1"
+    index_step: 1
+    index_max_pages: 10
+    job_url_pattern: "mcguirewoods\\.icims\\.com/jobs/\\d+/[^/]+/job"
+    max_new_pages: 60
+  careers_url: https://ukcareers-mcguirewoods.icims.com/jobs/intro
+  active: true
+  notes: "iCIMS classic board for the UK (ukcareers-mcguirewoods.icims.com), read like Mayer Brown and Stephenson Harwood (in_iframe=1 search pages, JSON-LD on job pages). Trainee solicitor intake and UK staff roles; staffcareers-mcguirewoods.icims.com is the US staff board, not read. mcguirewoods.com and careers.mcguirewoods.com answer 403. London office."
+
+- name: Law Debenture
+  priority: 1
+  group: corporate
+  ats: custom
+  config:
+    kind: bamboohr
+    subdomain: lawdeb
+  careers_url: https://lawdeb.bamboohr.com/careers
+  active: true
+  notes: "BambooHR careers page linked from lawdebenture.com/careers (corporate trust, company secretarial, pensions; London HQ)."
+
+- name: CSSF
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.cssf.lu/en/wp-sitemap-posts-offer-1.xml
+    job_url_pattern: "careers\\.cssf\\.lu/en/Offer/"
+    default_location: Luxembourg
+  careers_url: https://careers.cssf.lu/en/all-jobs/
+  active: true
+  notes: "Luxembourg financial regulator; WordPress careers site careers.cssf.lu with an 'offer' post type (wp-json answers an error page, so the sitemap is read). All offers are in Luxembourg."
+
+- name: KKR
+  priority: 2
+  group: asset_manager
+  ats: greenhouse
+  config:
+    board: stage
+  careers_url: https://www.kkr.com/careers/career-opportunities
+  active: true
+  notes: "Greenhouse board 'stage' (boards.greenhouse.io/embed/job_board?for=stage), embedded on kkr.com/careers/career-opportunities; about 120 worldwide roles (title 'Careers at KKR'). London and Dublin offices have legal and funds roles."
+
+- name: Holland & Knight
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: hklaw
+    wd: wd1
+    site: Holland_Knight_Legal_External_Career_Site
+  careers_url: https://www.hklaw.com/en/careers
+  active: true
+  notes: "Workday site hklaw.wd1.myworkdayjobs.com/Holland_Knight_Legal_External_Career_Site linked from hklaw.com/en/careers (46 roles, mostly US). The other site named on the page, /Holland_Knight, answered 429 on every try tonight. London office."
+
+- name: Wilmington Trust
+  priority: 1
+  group: corporate
+  ats: workday
+  config:
+    tenant: mtb
+    wd: wd5
+    site: WTExternal
+  careers_url: https://www.wilmingtontrust.com/careers
+  active: true
+  notes: "Workday site mtb.wd5.myworkdayjobs.com/WTExternal (M&T Bank group) linked from wilmingtontrust.com/careers; worldwide US-centric board, London office is the only one of the three cities."
+
+- name: Steptoe
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.steptoe.com/en/careers/lawyers/lawyers-and-judicial-clerks-current-opportunities-international-offices.html
+  active: true
+  notes: "No ATS: careers pages are static HTML; the 'Current Opportunities (International Offices)' page said 'We have no open positions at this time' on 2026-12-15 and recruiters are used for laterals. robots.txt and sitemap.xml list no job pages. London office (Steptoe UK LLP)."
+
+- name: Curtis, Mallet-Prevost, Colt & Mosle
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.curtis.com/our-firm/careers/experienced-attorneys/experienced-attorneys
+  active: true
+  notes: "Vacancies sit on a Micron 'Lawcruit' portal (curtis.careers.micronapps.com/job_post.aspx) that redirects plain HTTP clients to a 'browser not supported' page; no feed. Same portal kind as WilmerHale. London and Milan offices."
+
+- name: Sheppard Mullin
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.sheppardmullin.com/careers
+  active: true
+  notes: "sheppardmullin.com answers 429 with a Vercel Security Checkpoint (bot challenge) on every page including robots.txt; no feed readable without a browser. London office."
+
+- name: WilmerHale
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.wilmerhale.com/en/careers/lawyers
+  active: true
+  notes: "Job openings (incl. a London section) are on a Micron 'Lawcruit' portal (lawcruit.micronapps.com/sup/JobPosting.aspx) that redirects plain HTTP clients to a 'browser not supported' page; the careers page itself lists no jobs. Same portal kind as Curtis. London office."
+
+- name: Hunton Andrews Kurth
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.hunton.com/careers/current-opportunities
+  active: true
+  notes: "Careers page links to a UKG/UltiPro job board (recruiting.ultipro.com/HUN1002HW/JobBoard/c54d0719-19af-46ae-b27a-8c3695a9ab0a) whose list is loaded by a JSON POST search endpoint; would need a small UltiPro adapter (one employer only tonight). London office."
+
+- name: Pillsbury
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.pillsburylaw.com/
+  active: true
+  notes: "careers.pillsburylaw.com and pillsburylaw.com/en/careers answer with an Incapsula bot-challenge stub (empty body with /_Incapsula_Resource script); no feed readable without a browser. London office."
+
+- name: Trifirò & Partners
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://trifiro.it/en/careers/
+  active: true
+  notes: "WordPress site; the Careers page is text only (culture statement and a mailto contact), no vacancy list, no job post type (wp-json answers 401 on /types), sitemap has no job pages. Employment-law boutique, Milan HQ."
+
+- name: Ichino Brugnatelli e Associati
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://ichinobrugnatelli.it/en/
+  active: true
+  notes: "No careers or vacancies page linked from the home page; /en/careers, /robots.txt and /sitemap.xml drop the connection without a reply (the site's own behaviour, the home page loads). Search found no careers page. Employment-law firm, Milan."
