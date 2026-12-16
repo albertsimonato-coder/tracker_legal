@@ -604,3 +604,37 @@ Manual:
 Not added (retry from another network, see `backlog.md`): LEXELLENT (lexellent.com is a parked redirect, lexellent.it resets the connection) and Rakuten Europe (proxy 502). Intelsat was already in the registry as SES; its note says Betzdorf is not mapped to Luxembourg by `normalize.py`, so its Associate Legal Counsel row is out of scope (needs the owner's attention).
 
 Seen on the way: viRecruit appeared again (Bracewell, Brown Rudnick, Dorsey); Micron Lawcruit appeared for Curtis and WilmerHale (both blocked to plain clients). Non-legal rows: none among the kept rows; the CSSF "Economist / legal expert" rows are mixed roles.
+
+## Added on 2026-12-16 (evening routine)
+
+Wishlist empty; tier 2 empty, so tier 1 took its share (12 rows).
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Alston & Bird | workday | `alston` / wd1 / `ExternalCareer` | 28 | 0 | Staff roles, mostly US. Lawyer roles sit on a second site `DiscoveryAttorneyProfessionalCareer` (not covered); Workday answered 429 intermittently. |
+| Walkers | sitemap | careers.walkersglobal.com sitemap, pattern London/Luxembourg | 11 | 3 | London Associate/Senior Associate (Corporate, Finance) and a Knowledge Lawyer. |
+| Mourant | workday | `mourant` / wd103 / `mourantcareers` | 28 | 0 | Jersey, Guernsey, Cayman, Mauritius roles today. |
+| Bedell Cristin | sitemap | bedellcristin.pinpointhq.com sitemap | 13 | 0 | Pinpoint; offshore roles today. |
+| GLAS (Global Loan Agency Services) | sitemap | glas-agency.pinpointhq.com sitemap | 26 | 1 | Legal Advisor, Milan. |
+| Northern Trust | workday | `ntrs` / wd1 / `northerntrust` | 609 | 1 | Assistant General Counsel, HR Legal, London. |
+| Advent International | workday | `adventinternational` / wd12 / `AdventCareers` | 0 | 0 | Board is empty today. |
+| Samsonite | custom oracle | `ekkf.fa.em2.oraclecloud.com` / CX_1 | 203 | 0 | No Luxembourg role today. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Troutman Pepper Locke | viRecruit portal read by the virecruit kind (70 roles) but no office per role; US roles came through with an empty city, so set to manual. | Medium: office needed from the list. |
+| Cahill Gordon & Reindel | Flo Recruit JavaScript app. | Hard (session API). |
+| Mintz | viRecruit portal returns HTTP 500 to plain clients. | Retry later. |
+| Quinn Emanuel | No vacancy list, e-mail applications. | Not possible. |
+| Carey Olsen | Server-rendered list and sitemap exist, but no office per vacancy. | Medium: adapter reading the body. |
+| Harneys | Salesforce fRecruit table, Visualforce postback pagination. | Medium: postback reader. |
+| Appleby | HTTP 403 on every page. | Hard (blocked). |
+| Conyers | PDF job descriptions only; Cayman and Hong Kong roles. | Not possible. |
+| Trevisan & Cuonzo | Text-only careers page. | Not possible. |
+| La Scala Società tra Avvocati | Text-only careers page. | Not possible. |
+| LS Lexjus Sinacta | Text-only careers page. | Not possible. |
+| Court of Justice of the European Union | Applications on EU CV Online / EPSO. | Not possible. |
+
+Seen on the way: Pinpoint appeared twice (Bedell Cristin, GLAS) and works with the sitemap adapter; viRecruit again (Troutman, Mintz) and Flo Recruit again (Cahill, like Skadden). Non-legal rows among the kept ones: none.

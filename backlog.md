@@ -27,18 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Troutman Pepper Locke | law_firm | 1 |  |
-| Cahill Gordon & Reindel | law_firm | 1 |  |
-| Alston & Bird | law_firm | 1 |  |
-| Mintz | law_firm | 1 |  |
-| Quinn Emanuel | law_firm | 1 |  |
-| Walkers | law_firm | 1 | London, Luxembourg |
-| Carey Olsen | law_firm | 1 | London, Luxembourg |
-| Mourant | law_firm | 1 | London, Luxembourg |
-| Harneys | law_firm | 1 | London, Luxembourg |
-| Appleby | law_firm | 1 |  |
-| Conyers | law_firm | 1 |  |
-| Bedell Cristin | law_firm | 1 |  |
 | Collas Crill | law_firm | 1 |  |
 | Collyer Bristow | law_firm | 1 |  |
 | Payne Hicks Beach | law_firm | 1 |  |
@@ -116,9 +104,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Trevisan & Cuonzo | law_firm | 1 | IP |
-| La Scala Società tra Avvocati | law_firm | 1 |  |
-| LS Lexjus Sinacta | law_firm | 1 |  |
 | Legalitax | law_firm | 1 |  |
 | Tonucci & Partners | law_firm | 1 |  |
 | Lexia | law_firm | 1 |  |
@@ -151,8 +136,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| GLAS (Global Loan Agency Services) | corporate | 1 | London |
-| Northern Trust | bank | 1 | London, Luxembourg |
 | State Street | bank | 1 | London, Luxembourg, Milan |
 | BNY | bank | 1 | London, Luxembourg |
 | Brown Brothers Harriman | bank | 1 | Luxembourg |
@@ -180,7 +163,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Advent International | asset_manager | 2 |  |
 | TPG | asset_manager | 2 |  |
 | Bain Capital | asset_manager | 2 |  |
 | Warburg Pincus | asset_manager | 2 |  |
@@ -275,7 +257,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Samsonite | corporate | 2 | Luxembourg |
 | Shurgard | corporate | 2 | Luxembourg |
 | Aroundtown | corporate | 2 | Luxembourg |
 | CPI Property Group | corporate | 2 | Luxembourg |
@@ -330,7 +311,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Court of Justice of the European Union | corporate | 2 | Luxembourg; traineeships |
 | European Court of Auditors | corporate | 2 | Luxembourg |
 | European Stability Mechanism | bank | 2 | Luxembourg |
 | European Public Prosecutor's Office | corporate | 2 | Luxembourg |
@@ -573,3 +553,23 @@ registry" means it was there before.
 | KKR | 2026-12-15 | live (greenhouse stage, 123 postings, 0 in scope) |
 | Intelsat | 2026-12-15 | already in registry (as SES) |
 | CSSF | 2026-12-15 | live (sitemap, 39 postings, 7 in scope) |
+| Troutman Pepper Locke | 2026-12-16 | manual (viRecruit portal gives no office per role) |
+| Cahill Gordon & Reindel | 2026-12-16 | manual (Flo Recruit JavaScript app) |
+| Alston & Bird | 2026-12-16 | live (workday, 28 postings, 0 in scope) |
+| Mintz | 2026-12-16 | manual (viRecruit portal answers HTTP 500) |
+| Quinn Emanuel | 2026-12-16 | manual (no vacancy list) |
+| Walkers | 2026-12-16 | live (sitemap, 11 postings, 3 in scope) |
+| Carey Olsen | 2026-12-16 | manual (no office per vacancy) |
+| Mourant | 2026-12-16 | live (workday, 28 postings, 0 in scope) |
+| Harneys | 2026-12-16 | manual (Salesforce postback pagination) |
+| Appleby | 2026-12-16 | manual (HTTP 403) |
+| Conyers | 2026-12-16 | manual (PDF ads only) |
+| Bedell Cristin | 2026-12-16 | live (sitemap / Pinpoint, 13 postings, 0 in scope) |
+| Trevisan & Cuonzo | 2026-12-16 | manual (text-only careers page) |
+| La Scala Società tra Avvocati | 2026-12-16 | manual (text-only careers page) |
+| LS Lexjus Sinacta | 2026-12-16 | manual (text-only careers page) |
+| GLAS (Global Loan Agency Services) | 2026-12-16 | live (sitemap / Pinpoint, 26 postings, 1 in scope) |
+| Northern Trust | 2026-12-16 | live (workday, 609 postings, 1 in scope) |
+| Advent International | 2026-12-16 | live (workday, board empty today) |
+| Samsonite | 2026-12-16 | live (custom oracle, 203 postings, 0 in scope) |
+| Court of Justice of the European Union | 2026-12-16 | manual (EU CV Online) |

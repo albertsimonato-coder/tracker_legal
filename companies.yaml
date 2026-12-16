@@ -3809,3 +3809,196 @@
   careers_url: https://ichinobrugnatelli.it/en/
   active: true
   notes: "No careers or vacancies page linked from the home page; /en/careers, /robots.txt and /sitemap.xml drop the connection without a reply (the site's own behaviour, the home page loads). Search found no careers page. Employment-law firm, Milan."
+
+# ---- Evening routine 2026-12-16: backlog batch
+- name: Troutman Pepper Locke
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.troutman.com/experienced-attorneys/attorney-openings/
+  active: true
+  notes: "viRecruit SelfApply portal (troutmanselfapply.viglobalcloud.com) linked from troutman.com/experienced-attorneys/attorney-openings. The virecruit kind reads it (70 roles) but gives no office per role: 'Multiple Offices' / US-city titles came through with an empty city, so the entry was set to manual. Location filter lists only US cities on 2026-12-16. London office exists (201 Bishopsgate)."
+
+- name: Cahill Gordon & Reindel
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.cahill.com/careers/how-to-apply/current-openings/london
+  active: true
+  notes: "cahill.com has a London openings page but it carries no vacancy list; applications go through Flo Recruit (florecruit.com/v2/app/cahill/jobs/...), a JavaScript app whose API needs a session. Same portal kind as Skadden, Sullivan & Cromwell. London office."
+
+- name: Alston & Bird
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: alston
+    wd: wd1
+    site: ExternalCareer
+  careers_url: https://www.alston.com/en/careers
+  active: true
+  notes: "Workday (alston.wd1.myworkdayjobs.com/ExternalCareer, linked from alston.com/en/careers), staff and business roles worldwide, mostly US. A second Workday site DiscoveryAttorneyProfessionalCareer holds lawyer roles but is not covered. London office."
+
+- name: Mintz
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.mintz.com/careers/how-apply
+  active: true
+  notes: "Openings are on a viRecruit self-apply portal (careers.mintz.com/viRecruitSelfApply/ReDefault.aspx?FilterREID=4 for attorneys, FilterREID=3 for staff) that answers HTTP 500 'Unhandled Error' to plain clients on 2026-12-16; mintz.com pages themselves list no jobs. Could use the virecruit kind if the portal answers later. London office."
+
+- name: Quinn Emanuel
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.quinnemanuel.com/careers/international-career-opportunities/
+  active: true
+  notes: "No vacancy list: the international careers page only says how to apply (by e-mail to the recruiting contact for offices outside the US); /careers/ is a 404 and no ATS link is on the site. London office."
+
+- name: Walkers
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.walkersglobal.com/sitemap.xml
+    job_url_pattern: "careers\\.walkersglobal\\.com/job/(London|Luxembourg)-"
+    max_new_pages: 40
+  careers_url: https://careers.walkersglobal.com/
+  active: true
+  notes: "Walkers' own SuccessFactors-style job site (careers.walkersglobal.com); sitemap.xml lists /job/<City>-<Title>/<id> pages, so the pattern keeps London and Luxembourg only."
+
+- name: Carey Olsen
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.careyolsen.com/careers/vacancies
+  active: true
+  notes: "careyolsen.com/careers/vacancies is a server-rendered list (VAnnn associates, TSnnn trainees) and the sitemap has the pages, but neither the list nor the job pages (no JSON-LD) state the office, and the page navigation names every office, so London/Luxembourg roles cannot be told apart without an adapter that reads the office from the body text. Mostly Jersey, Guernsey, Cayman, BVI roles. London office."
+
+- name: Mourant
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: mourant
+    wd: wd103
+    site: mourantcareers
+  careers_url: https://www.mourant.com/careers/
+  active: true
+  notes: "Workday (mourant.wd103.myworkdayjobs.com/mourantcareers) linked from mourant.com/careers; roles in Jersey, Guernsey, Cayman, BVI, Mauritius and London."
+
+- name: Harneys
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.harneys.com/careers/
+  active: true
+  notes: "Vacancies are on a Salesforce fRecruit portal (fs-7986.my.salesforce-sites.com/recruit/fRecruit__ApplyJobList?portal=Candidate): a server-rendered table with Location/Country columns (Luxembourg roles seen) but paginated by Visualforce postback (page 1 of 2 only by GET), so it needs a postback-capable listing reader. London and Luxembourg offices."
+
+- name: Appleby
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.applebyglobal.com/careers/
+  active: true
+  notes: "applebyglobal.com answers HTTP 403 (bot block, 548-byte body) to plain HTTP clients on every page tried, robots.txt included; search shows vacancies on its own /careers page only. London office."
+
+- name: Conyers
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.conyers.com/about-us/careers/experienced-lawyers/
+  active: true
+  notes: "Careers pages list a handful of roles (Cayman, Hong Kong on 2026-12-16) whose Apply links are PDF job descriptions under wp-content/uploads; no feed, no job post type, no London role. London office exists."
+
+- name: Bedell Cristin
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://bedellcristin.pinpointhq.com/sitemap.xml
+    job_url_pattern: "pinpointhq\\.com/postings/"
+    max_new_pages: 40
+  careers_url: https://bedellcristin.pinpointhq.com/
+  active: true
+  notes: "Pinpoint ATS (bedellcristin.pinpointhq.com, bedellcristin.com/careers redirects there); sitemap.xml lists posting pages with JSON-LD. Offices: Jersey, Guernsey, BVI, Cayman, London, Hong Kong, Singapore."
+
+- name: Trevisan & Cuonzo
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.trevisancuonzo.com/careers/
+  active: true
+  notes: "WordPress site; the 'Lavora con noi' page is text plus a spontaneous-application contact, no vacancy list or ATS link. Searched /careers/, /en/careers/, wp-json. IP boutique, Milan."
+
+- name: La Scala Società tra Avvocati
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://lascalaw.com/lavora-con-noi/
+  active: true
+  notes: "'Lavora con noi' page is text only (always looking for young lawyers, trainees and staff), no vacancy list or ATS link. Milan."
+
+- name: LS Lexjus Sinacta
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://lslex.com/lavora-con-noi/
+  active: true
+  notes: "'Lavora con noi' page is text only (national association of lawyers and accountants), no vacancy list or ATS link. Offices across Italy incl. Milan."
+
+- name: GLAS (Global Loan Agency Services)
+  priority: 1
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://glas-agency.pinpointhq.com/sitemap.xml
+    job_url_pattern: "pinpointhq\\.com/postings/"
+    max_new_pages: 40
+  careers_url: https://glas.agency/join-glas/
+  active: true
+  notes: "Pinpoint ATS (glas-agency.pinpointhq.com) linked from glas.agency/join-glas; sitemap.xml lists posting pages with JSON-LD. London HQ; offices also in Italy and elsewhere."
+
+- name: Northern Trust
+  priority: 1
+  group: bank
+  ats: workday
+  config:
+    tenant: ntrs
+    wd: wd1
+    site: northerntrust
+  careers_url: https://careers.northerntrust.com/
+  active: true
+  notes: "Workday (ntrs.wd1.myworkdayjobs.com/northerntrust) linked from careers.northerntrust.com; worldwide board, scope filter keeps London, Luxembourg, Milan."
+
+- name: Advent International
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: adventinternational
+    wd: wd12
+    site: AdventCareers
+  careers_url: https://www.adventinternational.com/contact-us/
+  active: true
+  notes: "Workday (adventinternational.wd12.myworkdayjobs.com/AdventCareers) linked from the contact page; London, Milan and Luxembourg offices."
+
+- name: Samsonite
+  priority: 2
+  group: corporate
+  ats: custom
+  config:
+    kind: oracle
+    host: ekkf.fa.em2.oraclecloud.com
+    site: CX_1
+  careers_url: https://careers.samsonite.com/
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (ekkf.fa.em2.oraclecloud.com, site CX_1) behind careers.samsonite.com, read through its REST API; worldwide, scope keeps Luxembourg. Luxembourg is the group's legal seat."
+
+- name: Court of Justice of the European Union
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://curia.europa.eu/site/jcms/d2_5152/en/traineeships
+  active: true
+  notes: "Traineeships (Mar-Jul 2027 session open) and competitions are applied for on EU CV Online / EPSO, outside curia.europa.eu; the Curia site has announcements but no job feed. Luxembourg."
