@@ -638,3 +638,37 @@ Manual:
 | Court of Justice of the European Union | Applications on EU CV Online / EPSO. | Not possible. |
 
 Seen on the way: Pinpoint appeared twice (Bedell Cristin, GLAS) and works with the sitemap adapter; viRecruit again (Troutman, Mintz) and Flo Recruit again (Cahill, like Skadden). Non-legal rows among the kept ones: none.
+
+## Added on 2026-12-17 (evening routine)
+
+Wishlist empty; tier 2 empty, so tier 1 took its share (12 rows). Two rows were already in the registry and did not use a slot: Legalitax (its site now redirects to RP Legal & Tax) and Zitiello Associati (integrated into ADVANT Nctm on 2024-07-01); the next tier 3 rows took their places.
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Collas Crill | sitemap | index_urls www.collascrill.com/life-and-careers/, Pinpoint job pages | 15 | 0 | Pinpoint sitemap lists only the home page and /jobs is JavaScript, so links are harvested from the firm's careers page; offices (Jersey, Guernsey, Cayman) come from JSON-LD. No London legal role today. |
+| Collyer Bristow | sitemap | careers-sitemap.xml, default_location London | 1 | 1 | Private Wealth Associate. |
+| Payne Hicks Beach | sitemap | vacancy-sitemap.xml, default_location London | 2 | 1 | Employment Senior Associate; the other posting is out of scope. |
+| Keystone Law | sitemap | job-vacancies-sitemap.xml, default_location London | 13 | 11 | Pages state no office, so all get London; two of them are Isle of Man roles (titles say so). |
+| State Street | workday | `statestreet` / wd1 / `Global` | 940 | 0 | 34 London postings, none legal today. Workday answered 429 several times, the adapter retried. |
+| BNY | custom oracle | `eofe.fa.us2.oraclecloud.com` / BNY-Careers | 1084 | 0 | Legal roles today are in Manchester only; 50 London postings, none legal. |
+| TPG | greenhouse | `tpgcareers` | 10 | 0 | US roles only today. |
+| Shurgard | sitemap | shurgard.jobs list, UK filter page, index_item_regex | 3 | 0 | Luxembourg shows 0 openings; legal team sits in Brussels. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Hill Dickinson | Hireful portal; 24 job pages in sitemap but no JSON-LD, no meta description; office only in the body text. | Medium: body-location option in the sitemap adapter. |
+| Weightmans | apply.weightmans.com, 64 vacancy pages with JSON-LD but empty jobLocation; office only in title or body. | Medium: same. |
+| Edwin Coe | Cloudflare challenge (403) on every page except robots.txt. | Hard (blocked). |
+| Wiggin | cvMail job board. | Medium: cvMail reader (also Ashurst, Travers Smith). |
+| Sheridans | Networx portal, list loaded by JavaScript, no sitemap. | Hard. |
+| Druces | Static page, no vacancies today. | Re-check later. |
+| gunnercooke | Consultant model, no vacancy list. | Not possible. |
+| Browne Jacobson | brownejacobsoncareers.com: robots.txt disallows all, Angular app. | Not possible. |
+| Tonucci & Partners | Text page and contact form. | Not possible. |
+| Lexia | Page links one LinkedIn post only. | Not possible. |
+| Annunziata & Conso | E-mail applications only. | Not possible. |
+| European Court of Auditors | Gestmax portal (e-candidatures.gestmax.fr), no open positions today. | Medium: Gestmax reader. |
+
+Seen on the way: cvMail again (Wiggin) and a Networx portal again (Sheridans, like Macfarlanes, which is read from the firm's own site). Non-legal rows among the kept ones: none noticed (Keystone's "Healthcare Legal Assistant" is a legal-support role).

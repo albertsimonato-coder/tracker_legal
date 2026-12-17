@@ -27,18 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Collas Crill | law_firm | 1 |  |
-| Collyer Bristow | law_firm | 1 |  |
-| Payne Hicks Beach | law_firm | 1 |  |
-| Wiggin | law_firm | 1 |  |
-| Sheridans | law_firm | 1 |  |
-| Druces | law_firm | 1 |  |
-| Edwin Coe | law_firm | 1 |  |
-| Keystone Law | law_firm | 1 |  |
-| gunnercooke | law_firm | 1 |  |
-| Hill Dickinson | law_firm | 1 |  |
-| Weightmans | law_firm | 1 |  |
-| Browne Jacobson | law_firm | 1 |  |
 | Mills & Reeve | law_firm | 1 |  |
 | Freeths | law_firm | 1 |  |
 | Shepherd and Wedderburn | law_firm | 1 |  |
@@ -104,11 +92,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Legalitax | law_firm | 1 |  |
-| Tonucci & Partners | law_firm | 1 |  |
-| Lexia | law_firm | 1 |  |
-| Zitiello Associati | law_firm | 1 | financial regulation |
-| Annunziata & Conso | law_firm | 1 | financial regulation |
 | Atrigna & Partners | law_firm | 1 | financial regulation |
 | 5Lex | law_firm | 1 |  |
 | Fivers Studio Legale e Tributario | law_firm | 1 |  |
@@ -136,8 +119,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| State Street | bank | 1 | London, Luxembourg, Milan |
-| BNY | bank | 1 | London, Luxembourg |
 | Brown Brothers Harriman | bank | 1 | Luxembourg |
 | CACEIS | bank | 1 | Luxembourg, Milan |
 | Banque Internationale à Luxembourg (BIL) | bank | 1 |  |
@@ -163,7 +144,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| TPG | asset_manager | 2 |  |
 | Bain Capital | asset_manager | 2 |  |
 | Warburg Pincus | asset_manager | 2 |  |
 | Hg | asset_manager | 2 |  |
@@ -257,7 +237,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Shurgard | corporate | 2 | Luxembourg |
 | Aroundtown | corporate | 2 | Luxembourg |
 | CPI Property Group | corporate | 2 | Luxembourg |
 | Subsea 7 | corporate | 2 | London |
@@ -311,7 +290,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| European Court of Auditors | corporate | 2 | Luxembourg |
 | European Stability Mechanism | bank | 2 | Luxembourg |
 | European Public Prosecutor's Office | corporate | 2 | Luxembourg |
 | European Parliament (Luxembourg secretariat) | corporate | 2 | Schuman traineeships |
@@ -573,3 +551,25 @@ registry" means it was there before.
 | Advent International | 2026-12-16 | live (workday, board empty today) |
 | Samsonite | 2026-12-16 | live (custom oracle, 203 postings, 0 in scope) |
 | Court of Justice of the European Union | 2026-12-16 | manual (EU CV Online) |
+| Collas Crill | 2026-12-17 | live (sitemap / Pinpoint, 15 postings, 0 in scope) |
+| Collyer Bristow | 2026-12-17 | live (sitemap, 1 posting, 1 in scope) |
+| Payne Hicks Beach | 2026-12-17 | live (sitemap, 2 postings, 1 in scope) |
+| Wiggin | 2026-12-17 | manual (cvMail job board) |
+| Sheridans | 2026-12-17 | manual (Networx portal loaded by JavaScript, no vacancy list) |
+| Druces | 2026-12-17 | manual (no vacancies listed, static page) |
+| Edwin Coe | 2026-12-17 | manual (Cloudflare 403) |
+| Keystone Law | 2026-12-17 | live (sitemap, 13 postings, 11 in scope) |
+| gunnercooke | 2026-12-17 | manual (no vacancy list) |
+| Hill Dickinson | 2026-12-17 | manual (office not readable from job pages) |
+| Weightmans | 2026-12-17 | manual (no office per vacancy) |
+| Browne Jacobson | 2026-12-17 | manual (portal disallows crawlers, JavaScript) |
+| Legalitax | 2026-12-17 | already in registry (now RP Legal & Tax) |
+| Tonucci & Partners | 2026-12-17 | manual (text-only recruiting page) |
+| Lexia | 2026-12-17 | manual (LinkedIn post only) |
+| Zitiello Associati | 2026-12-17 | already in registry (integrated into ADVANT Nctm on 2024-07-01) |
+| Annunziata & Conso | 2026-12-17 | manual (e-mail applications only) |
+| State Street | 2026-12-17 | live (workday, 940 postings, 0 in scope) |
+| BNY | 2026-12-17 | live (custom oracle, 1084 postings, 0 in scope) |
+| TPG | 2026-12-17 | live (greenhouse, 10 postings, 0 in scope) |
+| Shurgard | 2026-12-17 | live (sitemap, UK list, 3 postings, 0 in scope) |
+| European Court of Auditors | 2026-12-17 | manual (Gestmax portal, no open positions) |

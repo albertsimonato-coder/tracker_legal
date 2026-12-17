@@ -4002,3 +4002,206 @@
   careers_url: https://curia.europa.eu/site/jcms/d2_5152/en/traineeships
   active: true
   notes: "Traineeships (Mar-Jul 2027 session open) and competitions are applied for on EU CV Online / EPSO, outside curia.europa.eu; the Curia site has announcements but no job feed. Luxembourg."
+
+# ---- Evening routine 2026-12-17: backlog batch
+
+- name: Collas Crill
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.collascrill.com/life-and-careers/
+    job_url_pattern: "careers\\.collascrill\\.com/(jobs|postings)/"
+    max_new_pages: 40
+  careers_url: https://careers.collascrill.com/
+  active: true
+  notes: "Pinpoint ATS (careers.collascrill.com). Its own sitemap.xml lists only the home page and the page /jobs is JavaScript, so job links are harvested from the firm's careers page (www.collascrill.com/life-and-careers/), which links ~15 current roles; job pages carry JSON-LD with the office. Offshore group: Jersey, Guernsey, Cayman, BVI, plus a London office. jobs.rss exists but has no office per role."
+
+- name: Collyer Bristow
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://collyerbristow.com/careers-sitemap.xml
+    job_url_pattern: "collyerbristow\\.com/careers/(?!speculative)[^/]+/$"
+    title_strip: "\\s*-\\s*Collyer Bristow$"
+    default_location: London
+    max_new_pages: 30
+  careers_url: https://collyerbristow.com/why-join-us/
+  active: true
+  notes: "WordPress site; each vacancy is a page under /careers/ listed in careers-sitemap.xml (the /careers/ index itself and /careers/speculative/ are excluded). Single London office, hence default_location."
+
+- name: Payne Hicks Beach
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://www.phb.co.uk/vacancy-sitemap.xml
+    job_url_pattern: "phb\\.co\\.uk/vacancy/[^/]+/$"
+    title_strip: "\\s*(Vacancy)?\\s*\\|\\s*Payne Hicks Beach$"
+    default_location: London
+    max_new_pages: 30
+  careers_url: https://www.phb.co.uk/careers/vacancies/
+  active: true
+  notes: "WordPress site; vacancies are pages of the firm's own site listed in vacancy-sitemap.xml (2 on 2026-12-17). Single London office, hence default_location. Trainee recruitment is on the trainee-hub page, not a feed."
+
+- name: Hill Dickinson
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.hilldickinson.com/legal-professionals
+  active: true
+  notes: "Hireful/Live Vacancies portal (careers.hilldickinson.com, applications on hilldickinson.livevacancies.co.uk). The listing is JavaScript, but sitemap.xml lists ~24 /job/<uuid> pages; those have no JSON-LD and no meta description, and the office appears only in the body text ('Location: London'), which the sitemap adapter cannot read, so a scan would keep roles of every UK office. Would need a body-location option in the sitemap adapter. Offices incl. Liverpool, London, Manchester, Leeds, Southampton."
+
+- name: Weightmans
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.weightmans.com/careers/current-vacancies/
+  active: true
+  notes: "Own applicant portal apply.weightmans.com (ITS/Networx style); live-jobs.xml lists ~64 vacancy pages with JSON-LD but jobLocation is empty and the office is only in the title or body, so a scan would keep roles of every UK office (Glasgow, Leeds...). Needs a body/title office reader in the sitemap adapter. Early-careers (trainee, apprentice) on /careers/early-careers/, not covered."
+
+- name: Keystone Law
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://keystonelaw.com/job-vacancies-sitemap.xml
+    job_url_pattern: "keystonelaw\\.com/job-vacancies/[^/]+/$"
+    title_strip: "\\s*-\\s*Keystone$"
+    default_location: London
+    max_new_pages: 30
+  careers_url: https://keystonelaw.com/join-us/
+  active: true
+  notes: "WordPress site; vacancy pages listed in job-vacancies-sitemap.xml (13 on 2026-12-17: associates, paralegals, training-contract track). Consultant-model firm headquartered in London; pages state no office, hence default_location."
+
+- name: State Street
+  priority: 1
+  group: bank
+  ats: workday
+  config:
+    tenant: statestreet
+    wd: wd1
+    site: Global
+  careers_url: https://careers.statestreet.com/global/en
+  active: true
+  notes: "Workday (statestreet.wd1.myworkdayjobs.com/Global) behind the Phenom careers site careers.statestreet.com; worldwide board, scope filter keeps London, Luxembourg, Milan."
+
+- name: BNY
+  priority: 1
+  group: bank
+  ats: custom
+  config:
+    kind: oracle
+    host: eofe.fa.us2.oraclecloud.com
+    site: BNY-Careers
+  careers_url: https://www.bny.com/corporate/global/en/careers.html
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (eofe.fa.us2.oraclecloud.com, site BNY-Careers), read through its REST API; bny.com itself answers 403 to plain clients. Worldwide, scope keeps London and Luxembourg."
+
+- name: TPG
+  priority: 2
+  group: asset_manager
+  ats: greenhouse
+  config:
+    board: tpgcareers
+  careers_url: https://www.tpg.com/careers/
+  active: true
+  notes: "Greenhouse board job-boards.greenhouse.io/tpgcareers linked from tpg.com/careers; 10 roles on 2026-12-17, all in the US. London and Milan offices exist but have no opening today."
+
+- name: Shurgard
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.shurgard.jobs/jobs?category=undefined&country=dc1fc105-c9ec-496f-8dbc-0506d7ad2834
+    index_item_regex: '<a class="job-detail-link" href="(?P<url>/jobs/[^"]+)"> <div class="list-cell"> <span class="label"> Job </span> (?P<title>[^<]+?) </div> <div class="list-cell"> <span class="label"> Category </span> (?P<department>[^<]*?) </div> <div class="list-cell"> <span class="label"> City </span> (?P<location>[^<]*?) </div>'
+    fetch_pages: false
+    job_url_pattern: "shurgard\\.jobs/jobs/"
+  careers_url: https://www.shurgard.jobs/jobs
+  active: true
+  notes: "Own careers site shurgard.jobs, server-rendered list (title, category, city), read with index_item_regex. Only the United Kingdom filter page is read (country GUID in the URL); the Luxembourg service centre shows 0 openings and the legal team sits in Brussels (Belgium list not read). HQ Luxembourg."
+
+- name: Edwin Coe
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.edwincoe.com/careers/
+  active: true
+  notes: "Cloudflare challenge page ('Just a moment', HTTP 403) on the home page, /careers/ and sitemap.xml; only robots.txt answers (it names sitemap_index.xml, also behind the challenge). No feed readable without a browser. London."
+
+- name: Wiggin
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.wiggin.co.uk/careers/
+  active: true
+  notes: "Vacancies are on a cvMail job board (fsr.cvmailuk.com/wiggin, page=jobBoard), no reader for cvMail yet (same as Ashurst, Travers Smith); the careers page itself has lawyers / business support / training contract sub-pages without a job list. London (also Cheltenham)."
+
+- name: Sheridans
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.sheridans.co.uk/careers/
+  active: true
+  notes: "Careers page lists no vacancies (training contracts and paralegals recruited ad hoc, spontaneous applications by e-mail); the 'current vacancies' link is a Networx portal (sheridans.current-vacancies.com) whose list is loaded by JavaScript, no sitemap (404). London."
+
+- name: Druces
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://druces.com/about-druces/careers/
+  active: true
+  notes: "WordPress page with static text: 'We currently do not have vacancies' for professional and support staff; no ATS link, no vacancy post type in the sitemap. Nothing to read; would need a re-check when roles appear. London."
+
+- name: gunnercooke
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://gunnercooke.com/join-us/
+  active: true
+  notes: "Consultant-lawyer model: the join-us pages are marketing and an enquiry form, no vacancy list, ATS link or vacancy post type (sitemap index checked); crawl-delay 10 in robots.txt. London HQ."
+
+- name: Browne Jacobson
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.brownejacobson.com/careers
+  active: true
+  notes: "Vacancies are on brownejacobsoncareers.com (Angular app, Home/Guest#!), whose robots.txt disallows all crawlers and which has no sitemap; the firm's own /careers pages cover trainee pathway, vacation scheme and paralegal pool without a job list. London among several UK and Irish offices."
+
+- name: Tonucci & Partners
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://tonucci.com/recruiting/
+  active: true
+  notes: "Recruiting page is text plus a contact form (spontaneous applications), no vacancy list or ATS link; sitemap and wp-json checked. Rome and Milan."
+
+- name: Lexia
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.lexia.it/lavora-con-noi/
+  active: true
+  notes: "'Lavora con noi' page describes practice areas and links a single LinkedIn job post; no ATS or vacancy list on lexia.it (LinkedIn is not scraped). Rome and Milan."
+
+- name: Annunziata & Conso
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://annunziataconso.eu/en/contacts/
+  active: true
+  notes: "annunziataconso.it redirects to annunziataconso.eu; no careers page, the contacts page asks for a CV by e-mail or the site form. Milan (Piazza Missori)."
+
+- name: European Court of Auditors
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.eca.europa.eu/en/job-opportunities
+  active: true
+  notes: "Vacancies are on a Gestmax portal (e-candidatures.gestmax.fr, 'ECA-Selection'), which reported no open positions on 2026-12-17 and has no job-page URLs to read; traineeships and EPSO competitions are applied for elsewhere. No reader for Gestmax. Luxembourg."
