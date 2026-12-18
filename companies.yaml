@@ -4205,3 +4205,161 @@
   careers_url: https://www.eca.europa.eu/en/job-opportunities
   active: true
   notes: "Vacancies are on a Gestmax portal (e-candidatures.gestmax.fr, 'ECA-Selection'), which reported no open positions on 2026-12-17 and has no job-page URLs to read; traineeships and EPSO competitions are applied for elsewhere. No reader for Gestmax. Luxembourg."
+
+# ---- Evening routine 2026-12-18: backlog batch
+
+- name: Freeths
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: freeths
+    wd: wd107
+    site: Freeths_External
+  careers_url: https://www.freeths.co.uk/careers/
+  active: true
+  notes: "Workday (wd107.myworkdaysite.com/en-GB/recruiting/freeths/Freeths_External) linked from the firm's careers page; lawyers and business services across all UK offices. Graduate and trainee schemes are on freeths.connectr.co.uk/earlycareers, not read."
+
+- name: Winckworth Sherwood
+  priority: 1
+  group: law_firm
+  ats: workable
+  config:
+    account: winckworth-sherwood-llp
+  careers_url: https://apply.workable.com/winckworth-sherwood-llp/
+  active: true
+  notes: "Workable board linked from the jobs board on wslaw.co.uk (the firm's site, which has rebranded as WS). London, Oxford, Manchester."
+
+- name: Blake Morgan
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.blakemorgan.co.uk/live-jobs.xml
+    job_url_pattern: "careers\\.blakemorgan\\.co\\.uk/vacancies/\\d+/"
+    title_strip: "\\s+in [A-Za-z ]+ - Blake Morgan$"
+    location_regex: "<title>[^<]*? in ([A-Za-z ]+?) - Blake Morgan"
+    max_new_pages: 40
+  careers_url: https://careers.blakemorgan.co.uk/
+  active: true
+  notes: "Eploy portal; live-jobs.xml lists the vacancy pages, which have no JSON-LD: title and office come from the page title (\"<role> in <city> - Blake Morgan\"). Offices Cardiff, London, Oxford, Reading, Southampton. Trainee applications are on the firm's graduates page."
+
+- name: Bain Capital
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: baincapital
+    wd: wd1
+    site: External_Public
+  careers_url: https://www.baincapital.com/careers
+  active: true
+  notes: "Workday site linked from baincapital.com/careers."
+
+- name: European Stability Mechanism
+  priority: 2
+  group: bank
+  ats: custom
+  config:
+    kind: oracle
+    host: ebuz.fa.em2.oraclecloud.com
+    site: CX
+  careers_url: https://vacancies.esm.europa.eu/
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (ebuz.fa.em2.oraclecloud.com, site CX) behind vacancies.esm.europa.eu, read through its public REST API. Luxembourg."
+
+- name: Mills & Reeve
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.mills-reeve.com/jobs
+  active: true
+  notes: "Eploy portal (millsandreeve.earcu.com) answers plain clients with an empty 202 bot challenge on every path (jobs, sitemap.xml, robots.txt); the firm's own sitemap.xml has no vacancy pages. London among several UK offices."
+
+- name: Shepherd and Wedderburn
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://shepwedd.com/careers/
+  active: true
+  notes: "Incapsula bot wall on every page (careers, vacancy pages, wp-json vacancy types); only vacancies-sitemap.xml is served and it lists slugs of 4 roles with no title or office. Edinburgh, Glasgow, Aberdeen, London."
+
+- name: Michelmores
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://michelmores.app.candidats.io/roles
+  active: true
+  notes: "Candid (candidats.io) React app; the careers page links michelmores.app.candidats.io/roles. List comes from a JSON API (api-prod.candidats.io/vantage) that would need a new adapter; the firm's sitemap has no vacancy pages. Exeter, Bristol, London, Southampton, Oxford."
+
+- name: Marriott Harrison
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.marriottharrison.com/careers
+  active: true
+  notes: "Careers page is text only (trainee programme at mhtrainee.com, experienced lawyers invited to get in touch); no vacancy list, ATS link or vacancy URLs in the sitemap. London."
+
+- name: Spencer West
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.spencer-west.com/join-us/
+  active: true
+  notes: "Join-us pages address lateral partners and consultants (earnings calculator, brochure request, apply-direct form); no vacancy list. London."
+
+- name: Fox Williams
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.foxwilliams.com/careers/
+  active: true
+  notes: "HiBob careers site (foxwilliamsllp.careers.hibob.com), a JavaScript app; its JSON endpoint /api/job-ad (header companyidentifier: foxwilliamsllp) answers with the vacancies, so a small HiBob adapter kind would make it readable. Single London office."
+
+- name: Birketts
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.birketts.co.uk/careers/
+  active: true
+  notes: "403 on every page and on sitemap.xml for plain clients (robots.txt is served and points to sitemap_index.xml). Offices Norwich, Ipswich, Cambridge, Chelmsford, London."
+
+- name: Atrigna & Partners
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.atrigna.com/contact
+  active: true
+  notes: "Wix site (atrigna.com); no careers page in the page sitemap or the navigation, contact page only. Milan."
+
+- name: Fivers Studio Legale e Tributario
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.5rs.it/lavora-con-noi/
+  active: true
+  notes: "Site is 5rs.it; 'Lavora con noi' is text about spontaneous applications from graduates and young lawyers, no vacancy list or ATS. Milan and Rome."
+
+- name: CACEIS
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://www.caceis.com/who-we-are/join-us
+  active: true
+  notes: "Vacancies sit on the Crédit Agricole group portal (groupecreditagricole.jobs, brand 136), which redirects to a maintenance page today and has no sitemap; the portal's list is an AJAX call. Luxembourg, Milan."
+
+- name: Aroundtown
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://karriere.aroundtown.de/eng
+  active: true
+  notes: "Own portal karriere.aroundtown.de; the job list loads through jobsearch-jajax0.php, job-offers.html has no job links and there is no sitemap. Has a Luxembourg option in its location filter."
+
+- name: Brown Brothers Harriman
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://www.bbh.com/us/en/careers.html
+  active: true
+  notes: "Careers page and sitemap link no application portal; the likely Workday host bbh.wd1.myworkdayjobs.com answers 429 to plain clients on every path, so the site name could not be found. Third-party boards show Luxembourg and London legal roles (corporate secretarial, paralegal), so worth re-checking from another network."

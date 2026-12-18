@@ -672,3 +672,34 @@ Manual:
 | European Court of Auditors | Gestmax portal (e-candidatures.gestmax.fr), no open positions today. | Medium: Gestmax reader. |
 
 Seen on the way: cvMail again (Wiggin) and a Networx portal again (Sheridans, like Macfarlanes, which is read from the firm's own site). Non-legal rows among the kept ones: none noticed (Keystone's "Healthcare Legal Assistant" is a legal-support role).
+
+## Added on 2026-12-18 (evening routine)
+
+Wishlist empty; tier 2 empty, so tier 1 took its share (12 rows). Three rows could not be reached from the sandbox (Dickson Minto, Lawrence Stephens, 5Lex) and went to the "Retry from another network" table of `backlog.md`, not into `companies.yaml`.
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Freeths | workday | `freeths` / wd107 / `Freeths_External` | 57 | 2 | Found via the myworkdaysite.com link on the careers page; London roles only count (two kept). Early careers on freeths.connectr.co.uk, not read. |
+| Winckworth Sherwood | workable | account `winckworth-sherwood-llp` | 1 | 1 | Trainee Solicitor (2029), London. Firm's site is now wslaw.co.uk. |
+| Blake Morgan | sitemap | careers.blakemorgan.co.uk/live-jobs.xml, office from page title | 12 | 0 | Eploy; no JSON-LD, office parsed from "<role> in <city> - Blake Morgan". Today's roles are Cardiff, Reading, Southampton and Manchester, none London. |
+| Bain Capital | workday | `baincapital` / wd1 / `External_Public` | 27 | 0 | Workday answered 429 several times, the adapter retried. No legal role in London, Luxembourg or Milan today. |
+| European Stability Mechanism | custom oracle | `ebuz.fa.em2.oraclecloud.com` / CX | 4 | 1 | Experienced Legal Counsel, Luxembourg. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Mills & Reeve | Eploy portal (millsandreeve.earcu.com) gives an empty 202 challenge on every path; own sitemap has no vacancies. | Hard (blocked). |
+| Shepherd and Wedderburn | Incapsula wall on pages and wp-json; vacancies-sitemap.xml lists 4 slugs only. | Hard (blocked). |
+| Michelmores | Candid (candidats.io) React app; JSON API api-prod.candidats.io/vantage. | Medium: Candid adapter (also Cooley, Covington, Freshfields and Osborne Clarke trainee portals). |
+| Marriott Harrison | Text page, trainee site mhtrainee.com, no vacancy list. | Not possible. |
+| Spencer West | Lateral partner / consultant pages only. | Not possible. |
+| Fox Williams | HiBob careers site; /api/job-ad with header `companyidentifier: foxwilliamsllp` returns JSON (single London office). | Medium: HiBob adapter kind. |
+| Birketts | 403 on every page incl. sitemap.xml. | Hard (blocked). |
+| Atrigna & Partners | Wix site, no careers page. | Not possible. |
+| Fivers | 5rs.it "Lavora con noi": spontaneous applications only. | Not possible. |
+| CACEIS | Jobs on groupecreditagricole.jobs (brand 136), in maintenance; AJAX list. | Medium: re-check later. |
+| Brown Brothers Harriman | No portal link on bbh.com; presumed bbh.wd1.myworkdayjobs.com answers 429 to every request, so site name unknown. | Re-check from another network. |
+| Aroundtown | karriere.aroundtown.de, list loaded by jobsearch-jajax0.php, no sitemap. | Medium: JSON/AJAX reader. |
+
+Seen on the way: Candid (Michelmores) again and an Eploy portal behind a bot challenge (Mills & Reeve, like Kennedys); HiBob and Candid each appeared once tonight, so no adapter was written. Non-legal rows among the kept ones: none noticed.

@@ -27,18 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Mills & Reeve | law_firm | 1 |  |
-| Freeths | law_firm | 1 |  |
-| Shepherd and Wedderburn | law_firm | 1 |  |
-| Dickson Minto | law_firm | 1 |  |
-| Michelmores | law_firm | 1 |  |
-| Marriott Harrison | law_firm | 1 |  |
-| Lawrence Stephens | law_firm | 1 |  |
-| Spencer West | law_firm | 1 |  |
-| Fox Williams | law_firm | 1 |  |
-| Blake Morgan | law_firm | 1 |  |
-| Birketts | law_firm | 1 |  |
-| Winckworth Sherwood | law_firm | 1 |  |
 | Devonshires | law_firm | 1 |  |
 | Bevan Brittan | law_firm | 1 |  |
 | Gateley | law_firm | 1 |  |
@@ -92,9 +80,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Atrigna & Partners | law_firm | 1 | financial regulation |
-| 5Lex | law_firm | 1 |  |
-| Fivers Studio Legale e Tributario | law_firm | 1 |  |
 | Galbiati Sacchi e Associati | law_firm | 1 |  |
 | Caiazzo Donnini Pappalardo & Associati (CDP) | law_firm | 1 |  |
 | Belvedere Inzaghi & Partners (BIP) | law_firm | 1 | real estate |
@@ -119,8 +104,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Brown Brothers Harriman | bank | 1 | Luxembourg |
-| CACEIS | bank | 1 | Luxembourg, Milan |
 | Banque Internationale à Luxembourg (BIL) | bank | 1 |  |
 | Spuerkeess (BCEE) | bank | 1 |  |
 | Quintet Private Bank | bank | 1 | Luxembourg |
@@ -144,7 +127,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Bain Capital | asset_manager | 2 |  |
 | Warburg Pincus | asset_manager | 2 |  |
 | Hg | asset_manager | 2 |  |
 | PAI Partners | asset_manager | 2 |  |
@@ -237,7 +219,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Aroundtown | corporate | 2 | Luxembourg |
 | CPI Property Group | corporate | 2 | Luxembourg |
 | Subsea 7 | corporate | 2 | London |
 | Unilever | corporate | 2 | London |
@@ -290,7 +271,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| European Stability Mechanism | bank | 2 | Luxembourg |
 | European Public Prosecutor's Office | corporate | 2 | Luxembourg |
 | European Parliament (Luxembourg secretariat) | corporate | 2 | Schuman traineeships |
 | European Commission (EPSO and Blue Book traineeships) | corporate | 2 | Luxembourg sites |
@@ -326,6 +306,9 @@ Rows whose site could not be reached from the sandbox (connection reset, proxy e
 | Serious Fraud Office | corporate | 2 | 2026-12-10 | TLS handshake failure (sfo.gov.uk) |
 | LEXELLENT | law_firm | 1 | 2026-12-15 | lexellent.com redirects to a /lander page; lexellent.it resets the connection on the home page |
 | Rakuten Europe | corporate | 2 | 2026-12-15 | rakuten.lu and rakuten-europe.com give proxy 502 on every attempt |
+| Dickson Minto | law_firm | 1 | 2026-12-18 | dickson-minto.com: proxy 502 (CONNECT tunnel failed) on every attempt |
+| Lawrence Stephens | law_firm | 1 | 2026-12-18 | lawrencestephens.com: server disconnects without a reply on every attempt |
+| 5Lex | law_firm | 1 | 2026-12-18 | 5lex.it: TLS 'unable to get local issuer certificate' from the sandbox |
 
 ## Processed
 
@@ -573,3 +556,20 @@ registry" means it was there before.
 | TPG | 2026-12-17 | live (greenhouse, 10 postings, 0 in scope) |
 | Shurgard | 2026-12-17 | live (sitemap, UK list, 3 postings, 0 in scope) |
 | European Court of Auditors | 2026-12-17 | manual (Gestmax portal, no open positions) |
+| Mills & Reeve | 2026-12-18 | manual (Eploy portal, 202 bot challenge) |
+| Freeths | 2026-12-18 | live (workday wd107, 57 postings, 2 in scope) |
+| Shepherd and Wedderburn | 2026-12-18 | manual (Incapsula bot wall) |
+| Michelmores | 2026-12-18 | manual (Candid JSON API, needs adapter) |
+| Marriott Harrison | 2026-12-18 | manual (no vacancy list) |
+| Spencer West | 2026-12-18 | manual (lateral/consultant pages only) |
+| Fox Williams | 2026-12-18 | manual (HiBob JSON API, needs adapter) |
+| Blake Morgan | 2026-12-18 | live (sitemap, Eploy live-jobs.xml, 12 postings, 0 in scope: no London role today) |
+| Birketts | 2026-12-18 | manual (403) |
+| Winckworth Sherwood | 2026-12-18 | live (workable, 1 posting, 1 in scope) |
+| Atrigna & Partners | 2026-12-18 | manual (no careers page) |
+| Fivers Studio Legale e Tributario | 2026-12-18 | manual (spontaneous applications only) |
+| Brown Brothers Harriman | 2026-12-18 | manual (Workday host answers 429, site name not found) |
+| CACEIS | 2026-12-18 | manual (group portal in maintenance) |
+| Bain Capital | 2026-12-18 | live (workday, 27 postings, 0 in scope) |
+| Aroundtown | 2026-12-18 | manual (AJAX list, no sitemap) |
+| European Stability Mechanism | 2026-12-18 | live (custom oracle, 4 postings, 1 in scope) |
