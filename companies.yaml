@@ -4363,3 +4363,168 @@
   careers_url: https://www.bbh.com/us/en/careers.html
   active: true
   notes: "Careers page and sitemap link no application portal; the likely Workday host bbh.wd1.myworkdayjobs.com answers 429 to plain clients on every path, so the site name could not be found. Third-party boards show Luxembourg and London legal roles (corporate secretarial, paralegal), so worth re-checking from another network."
+
+# ---- Evening routine 2026-12-19: backlog batch
+- name: Devonshires
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://www.devonshires.com/sitemaps-1-section-vacancies-1-sitemap.xml
+    job_url_pattern: "devonshires\\.com/vacancies/[^/]+/"
+    title_strip: "\\s*\\|\\s*Devonshires$"
+    default_location: London
+  careers_url: https://www.devonshires.com/join-us/vacancies/
+  active: true
+  notes: "Own CMS: the vacancies sitemap lists ~25 vacancy pages (lawyers, paralegals, legal cashier, business roles); pages carry no JSON-LD, so title comes from the page title and the single London office is set with default_location. Training contracts and vacation schemes are on /join-us/ pages, not read."
+
+- name: Gateley
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://careers.gateleyplc.com/
+  active: true
+  notes: "Eploy portal (careers.gateleyplc.com, jobs on gateleyweb.eploy.net): live-jobs.xml lists ~36 vacancy pages, but they carry no JSON-LD and the office appears only in the page title ('<role> in <city> | Gateley plc'); the sitemap adapter reads a fallback location from the meta description (absent here) or the job URL (no city), so every row would have no office. Needs a title-location option in the sitemap adapter (same gap as the Blake Morgan entry). Offices incl. London, Birmingham, Manchester, Leeds. Early careers are on wearegateley.com/early-careers, not read."
+
+- name: Joelson
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.joelsonlaw.com/sitemap.xml
+    job_url_pattern: "careers\\.joelsonlaw\\.com/jobs/\\d+"
+    default_location: London
+  careers_url: https://careers.joelsonlaw.com/jobs
+  active: true
+  notes: "Teamtailor career site (careers.joelsonlaw.com, linked from joelsonlaw.com; joelson.com is an unrelated company). Job pages are listed in the sitemap and read for JSON-LD; London is the default location (single-office firm). Early-careers pages such as the summer vacation scheme are listed too."
+
+- name: Banque Internationale à Luxembourg (BIL)
+  priority: 1
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: https://stayforacareer.com/bil_careers-sitemap.xml
+    job_url_pattern: "stayforacareer\\.com/careers/[^/]+/"
+    title_strip: "\\s+-\\s+Stay for a Career$"
+    default_location: Luxembourg
+  careers_url: https://stayforacareer.com/apply/
+  active: true
+  notes: "BIL's recruitment site stayforacareer.com (WordPress, custom post type bil_careers): the sitemap lists ~64 job pages with no JSON-LD, titles come from the page title and Luxembourg is the default location (BIL's other offices are outside the three cities; Swiss roles, if any, would also read as Luxembourg and are dropped only by title). Mostly banking and IT roles."
+
+- name: European Public Prosecutor's Office
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.eppo.europa.eu/careers/vacancies_en
+    job_url_pattern: "eppo\\.europa\\.eu/careers/vacancies/[a-z0-9-]+_en$"
+    default_location: Luxembourg
+  careers_url: https://www.eppo.europa.eu/careers/vacancies_en
+  active: true
+  notes: "Server-rendered vacancy list on eppo.europa.eu (Drupal); job pages /careers/vacancies/<slug>_en are harvested from the list and read for their title. The EPPO sits in Luxembourg. Traineeships are on /careers/traineeships_en (not read). Applications go through the EU's own systems."
+
+- name: Bevan Brittan
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.bevanbrittan.com/careers/
+  active: true
+  notes: "Vacancies sit on bb.app.candidats.io/roles (Candidate ATS, JavaScript app, no feed) and an older cvMail board (fsr.cvmailuk.com/bevanbrittan, not supported). London among UK offices."
+
+- name: Knights
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.knightsplc.com/careers/
+  active: true
+  notes: "Careers section is four generic role pages (/career/solicitor, associate, senior-associate, partner; career-sitemap.xml lists only those) naming practice areas and towns, no vacancy list or ATS link. London is one of many offices."
+
+- name: Seddons GSC
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://seddons-gsc.com/careers/
+  active: true
+  notes: "WordPress careers page with a CV form, a training-programme page and no vacancy list or ATS (seddonsgsc.co.uk is unreachable; the firm's site is seddons-gsc.com). London."
+
+- name: Teacher Stern
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.teacherstern.com/careers
+  active: true
+  notes: "teacherstern.com answers 403 to plain HTTP clients on every path, robots.txt included. London."
+
+- name: Cripps
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.cripps.co.uk/join-us/
+  active: true
+  notes: "Experienced-hire and graduate pages are text; vacancies are on a Dayforce candidate portal (globaleur241.dayforcehcm.com/CandidatePortal/en-GB/crippspeople/, Next.js app, no sitemap). No reader for Dayforce. Tunbridge Wells, London."
+
+- name: Stewarts
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.stewartslaw.com/careers/vacancies/
+  active: true
+  notes: "WordPress vacancies page with sub-pages for lawyers, paralegals and business services (/careers/vacancies/lawyer-vacancies-at-stewarts/ etc.) that list no vacancy today and have no job-page URLs or ATS link. London."
+
+- name: Signature Litigation
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://signaturelitigation.com/careers/
+  active: true
+  notes: "Personio account signature-litigation.jobs.personio.com: the /xml feed lists only four general applications (Frankfurt, Gibraltar, London, Paris); job pages are a JavaScript app without JSON-LD. A Personio XML reader would be needed when real roles appear. London."
+
+- name: Enyo Law
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://enyolaw.com/careers/
+  active: true
+  notes: "Careers page invites e-mail applications; its 'Current Positions' block is placeholder text. A jobs taxonomy sitemap exists (wp-sitemap-taxonomies-jobs-1.xml) but holds no vacancy pages. London."
+
+- name: Maurice Turnor Gardner
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.mauriceturnorgardner.com/careers/
+  active: true
+  notes: "mauriceturnorgardner.com answers 403 to plain HTTP clients; training-contract applications run on mauriceturnorgardner.grad.allhires.com (AllHires, not read). London."
+
+- name: Galbiati Sacchi e Associati
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://lexgsa.it/lavora-con-noi/
+  active: true
+  notes: "Now Studio Legale Galbiati, Sacchi, Lamandini e Associati (lexgsa.it). 'Lavora con noi' is a spontaneous-application form (areas: corporate, administrative, labour, staff), no vacancy list. Milan."
+
+- name: Caiazzo Donnini Pappalardo & Associati (CDP)
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.cdplegal.eu/
+  active: true
+  notes: "No careers page or vacancy list found; the only site that came up (cdplegal.eu) has no readable content. Press reports in 2025 say Donnini and Pappalardo joined Nunziante Magrone and Caiazzo joined Lipani Legal & Tax, so the firm may no longer operate under this name. Milan."
+
+- name: Spuerkeess (BCEE)
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://www.spuerkeess.lu/en/jobs/
+  active: true
+  notes: "Vacancies are on a Cornerstone OnDemand career site (spuerkeess.csod.com/ux/ats/careersite/1/home?c=spuerkeess), a JavaScript app whose API needs a session token; spuerkeess.lu itself lists none. Luxembourg."
+
+- name: Warburg Pincus
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://warburgpincus.com/careers/
+  active: true
+  notes: "warburgpincus.com answers a Cloudflare 'Just a moment' challenge (403) to plain HTTP clients. London office."

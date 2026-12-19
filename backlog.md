@@ -27,18 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Devonshires | law_firm | 1 |  |
-| Bevan Brittan | law_firm | 1 |  |
-| Gateley | law_firm | 1 |  |
-| Knights | law_firm | 1 |  |
-| Seddons GSC | law_firm | 1 |  |
-| Teacher Stern | law_firm | 1 |  |
-| Joelson | law_firm | 1 |  |
-| Cripps | law_firm | 1 |  |
-| Stewarts | law_firm | 1 |  |
-| Signature Litigation | law_firm | 1 |  |
-| Enyo Law | law_firm | 1 |  |
-| Maurice Turnor Gardner | law_firm | 1 |  |
 | Goodman Derrick | law_firm | 1 |  |
 | Simkins | law_firm | 1 |  |
 | Ashfords | law_firm | 1 |  |
@@ -80,9 +68,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Galbiati Sacchi e Associati | law_firm | 1 |  |
-| Caiazzo Donnini Pappalardo & Associati (CDP) | law_firm | 1 |  |
-| Belvedere Inzaghi & Partners (BIP) | law_firm | 1 | real estate |
 | Cocuzza & Associati | law_firm | 1 |  |
 | De Berti Jacchia Franchini Forlani | law_firm | 1 |  |
 | Giliberti Triscornia e Associati | law_firm | 1 |  |
@@ -104,8 +89,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Banque Internationale à Luxembourg (BIL) | bank | 1 |  |
-| Spuerkeess (BCEE) | bank | 1 |  |
 | Quintet Private Bank | bank | 1 | Luxembourg |
 | Banque Raiffeisen | bank | 1 | Luxembourg |
 | Edmond de Rothschild (Europe) | bank | 1 | Luxembourg |
@@ -127,7 +110,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Warburg Pincus | asset_manager | 2 |  |
 | Hg | asset_manager | 2 |  |
 | PAI Partners | asset_manager | 2 |  |
 | Partners Group | asset_manager | 2 | London, Luxembourg, Milan |
@@ -219,7 +201,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| CPI Property Group | corporate | 2 | Luxembourg |
 | Subsea 7 | corporate | 2 | London |
 | Unilever | corporate | 2 | London |
 | Diageo | corporate | 2 |  |
@@ -271,7 +252,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| European Public Prosecutor's Office | corporate | 2 | Luxembourg |
 | European Parliament (Luxembourg secretariat) | corporate | 2 | Schuman traineeships |
 | European Commission (EPSO and Blue Book traineeships) | corporate | 2 | Luxembourg sites |
 | EFTA Court | corporate | 2 | Luxembourg |
@@ -309,6 +289,8 @@ Rows whose site could not be reached from the sandbox (connection reset, proxy e
 | Dickson Minto | law_firm | 1 | 2026-12-18 | dickson-minto.com: proxy 502 (CONNECT tunnel failed) on every attempt |
 | Lawrence Stephens | law_firm | 1 | 2026-12-18 | lawrencestephens.com: server disconnects without a reply on every attempt |
 | 5Lex | law_firm | 1 | 2026-12-18 | 5lex.it: TLS 'unable to get local issuer certificate' from the sandbox |
+| Belvedere Inzaghi & Partners (BIP) | law_firm | 1 | 2026-12-19 | bip-legal.com resets the connection on every attempt (also www and the old studiolegalebelvedere.com address) |
+| CPI Property Group | corporate | 2 | 2026-12-19 | cpipg.com resets the connection on every attempt |
 
 ## Processed
 
@@ -573,3 +555,21 @@ registry" means it was there before.
 | Bain Capital | 2026-12-18 | live (workday, 27 postings, 0 in scope) |
 | Aroundtown | 2026-12-18 | manual (AJAX list, no sitemap) |
 | European Stability Mechanism | 2026-12-18 | live (custom oracle, 4 postings, 1 in scope) |
+| Devonshires | 2026-12-19 | live (sitemap over the firm's vacancies sitemap, 24 postings, 18 in scope) |
+| Bevan Brittan | 2026-12-19 | manual (candidats.io JavaScript app plus unsupported cvMail board) |
+| Gateley | 2026-12-19 | manual (Eploy portal: office appears only in the page title, no location the sitemap adapter can read) |
+| Knights | 2026-12-19 | manual (four generic role pages, no vacancy list) |
+| Seddons GSC | 2026-12-19 | manual (CV form only, no vacancy list) |
+| Teacher Stern | 2026-12-19 | manual (site answers 403 to plain HTTP clients) |
+| Joelson | 2026-12-19 | live (sitemap over the Teamtailor board, 3 postings, 3 in scope) |
+| Cripps | 2026-12-19 | manual (Dayforce candidate portal, JavaScript app) |
+| Stewarts | 2026-12-19 | manual (vacancy sub-pages list nothing, no ATS) |
+| Signature Litigation | 2026-12-19 | manual (Personio feed holds only four general applications) |
+| Enyo Law | 2026-12-19 | manual (e-mail applications, placeholder vacancy block) |
+| Maurice Turnor Gardner | 2026-12-19 | manual (site answers 403 to plain HTTP clients) |
+| Galbiati Sacchi e Associati | 2026-12-19 | manual (spontaneous-application form only) |
+| Caiazzo Donnini Pappalardo & Associati (CDP) | 2026-12-19 | manual (no careers page; the partners moved to other firms in 2025) |
+| Banque Internationale à Luxembourg (BIL) | 2026-12-19 | live (sitemap over stayforacareer.com, 64 postings, 0 in scope) |
+| Spuerkeess (BCEE) | 2026-12-19 | manual (Cornerstone OnDemand JavaScript site, API needs a session) |
+| Warburg Pincus | 2026-12-19 | manual (Cloudflare challenge, 403) |
+| European Public Prosecutor's Office | 2026-12-19 | live (sitemap over the vacancy list, 2 postings, 0 in scope) |

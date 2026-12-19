@@ -703,3 +703,35 @@ Manual:
 | Aroundtown | karriere.aroundtown.de, list loaded by jobsearch-jajax0.php, no sitemap. | Medium: JSON/AJAX reader. |
 
 Seen on the way: Candid (Michelmores) again and an Eploy portal behind a bot challenge (Mills & Reeve, like Kennedys); HiBob and Candid each appeared once tonight, so no adapter was written. Non-legal rows among the kept ones: none noticed.
+
+## Added on 2026-12-19 (evening routine)
+
+Wishlist empty; tier 2 empty, so tier 1 took its share (12 rows). Two rows could not be reached from the sandbox (connection reset on every attempt) and went to the "Retry from another network" table of `backlog.md` without an entry: Belvedere Inzaghi & Partners (bip-legal.com) and CPI Property Group (cpipg.com).
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Devonshires | sitemap | `sitemaps-1-section-vacancies-1-sitemap.xml`, `default_location` London | 24 | 18 | No JSON-LD; titles from the page title. Kept: associates, solicitors, paralegals, a partner, a legal engineer. Recruitment Administrator and Legal Cashier dropped by the classifier. |
+| Joelson | sitemap | careers.joelsonlaw.com sitemap (Teamtailor), `/jobs/\d+`, `default_location` London | 3 | 3 | Employment and Property Litigation Senior Associates, Summer Vacation Scheme 2027. joelson.com is an unrelated company. |
+| Banque Internationale à Luxembourg (BIL) | sitemap | stayforacareer.com `bil_careers-sitemap.xml`, `default_location` Luxembourg | 64 | 0 | Mostly private-banking and IT roles. Read over two runs (`max_new_pages` caps the first). |
+| European Public Prosecutor's Office | sitemap | vacancies list `index_urls`, pages `/careers/vacancies/<slug>_en`, `default_location` Luxembourg | 2 | 0 | Head of Operations Department and Operational Analyst, neither legal. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Gateley | Eploy portal (careers.gateleyplc.com, `live-jobs.xml` with 36 vacancy pages on gateleyweb.eploy.net); no JSON-LD and the office is only in the page title ("<role> in <city> \| Gateley plc"), which the sitemap adapter's fallback does not read (it uses the meta description). A first scan kept two rows with no office, so the entry was set to manual and those rows removed. | Medium: a title-location option in the sitemap adapter (also needed by Blake Morgan). |
+| Bevan Brittan | candidats.io app and unsupported cvMail board. | Medium. |
+| Knights | Four generic role pages, no list. | Not possible. |
+| Seddons GSC | CV form only. | Not possible. |
+| Teacher Stern | 403 on every path. | Hard (blocked). |
+| Cripps | Dayforce candidate portal (Next.js app). | Hard. |
+| Stewarts | Vacancy sub-pages list nothing today. | Re-check later. |
+| Signature Litigation | Personio `/xml` feed with four general applications only. | Medium: Personio reader once real roles appear. |
+| Enyo Law | E-mail applications, placeholder block. | Not possible. |
+| Maurice Turnor Gardner | 403 on every path; AllHires for trainees. | Hard (blocked). |
+| Galbiati Sacchi e Associati | Spontaneous-application form. | Not possible. |
+| Caiazzo Donnini Pappalardo & Associati (CDP) | No careers page; the partners left in 2025. | Not possible. |
+| Spuerkeess (BCEE) | Cornerstone OnDemand site, API needs a session token. | Hard. |
+| Warburg Pincus | Cloudflare challenge. | Hard (blocked). |
+
+Seen on the way: Eploy again (Gateley), Teamtailor again (Joelson, like Trustmoore), candidats.io again (Bevan Brittan, like Michelmores), Cornerstone (new), Dayforce (new), Personio (new). Non-legal rows among the kept ones: none noticed (Devonshires' "Legal Engineer" is a legal-tech role at a law firm, kept by the classifier). Two earlier retry rows turned out reachable tonight from this sandbox (Dickson Minto: dicksonminto.com careers page and AllHires portal; Lawrence Stephens: lawrencestephens.com) but were already processed on 2026-12-18 and left alone.
