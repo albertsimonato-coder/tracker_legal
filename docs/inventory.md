@@ -735,3 +735,35 @@ Manual:
 | Warburg Pincus | Cloudflare challenge. | Hard (blocked). |
 
 Seen on the way: Eploy again (Gateley), Teamtailor again (Joelson, like Trustmoore), candidats.io again (Bevan Brittan, like Michelmores), Cornerstone (new), Dayforce (new), Personio (new). Non-legal rows among the kept ones: none noticed (Devonshires' "Legal Engineer" is a legal-tech role at a law firm, kept by the classifier). Two earlier retry rows turned out reachable tonight from this sandbox (Dickson Minto: dicksonminto.com careers page and AllHires portal; Lawrence Stephens: lawrencestephens.com) but were already processed on 2026-12-18 and left alone.
+
+## Added on 2026-12-20 (evening routine)
+
+Wishlist empty; tier 2 empty, so tier 1 took its share (12 rows). Two rows could not be reached from the sandbox (connection reset or proxy 502 on every attempt, also after retries) and went to the "Retry from another network" table of `backlog.md` without an entry: Goodman Derrick (goodmanderrick.co.uk) and Giliberti Triscornia e Associati (giliberti-triscornia.it).
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Lee & Thompson | sitemap | `job-vacancy-sitemap.xml`, `location_regex: "^()"` so `default_location` London applies | 1 | 1 | Dispute Resolution Associate, London. No JobPosting JSON-LD; the page title gives the role and the meta description is not a location, hence the empty-match `location_regex`. |
+| Garrigues | workday | `garrigues` / wd103 / `Garrigues_Talento` | 44 | 0 | Found via the myworkdayjobs.com link on garrigues.com. Madrid, Lisbon, Latin America, Poland; nothing in London, Luxembourg or Milan today. Workday answered 429 several times, the adapter retried. |
+| Uría Menéndez | workday | `uria` / wd3 / `Uria_External_Career_Site` | 8 | 0 | Found via uria.com/es/talento. Lisbon and Madrid only today. 429s retried. |
+| Quintet Private Bank | sitemap | careers.quintet.com `sitemap.xml`, paths `KBL_Luxembourg` and `BrownShipley` | 16 | 0 | SuccessFactors site; 11 Luxembourg and 1 London role read, all banking, IT or operations (Depositary Specialist, Compliance Analytics & Reporting Specialist and similar, none classed as legal). |
+| Banque Raiffeisen | sitemap | allaboutyourcareer.raiffeisen.lu sitemap, `/fr/<slug>-mfx`, `default_location` Luxembourg | 19 | 0 | Drupal site, one page per vacancy. Compliance, risk and banking roles, no legal role today. |
+| Subsea 7 | sitemap | careers.subsea7.com sitemap filtered by URL to London, Luxembourg, Milan | 2 | 0 | SuccessFactors; only two London (Sutton) roles, HR Data Analyst and a pipelines engineer. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Simkins | No vacancy list or ATS, careers@ address only. | Not possible. |
+| Ashfords | CIPHR iRecruit portal answers HTTP 500 to plain clients. | Hard; re-check from another network. |
+| RWK Goodman | AllHires React app, empty HTML shell, API not exposed. | Medium: AllHires adapter (also Broadfield, Milbank). |
+| HCR Law (Harrison Clark Rickerbys) | Eploy live-jobs.xml with 34 pages; main office in JSON-LD jobLocation, all offices only in a `skills` tag. A first scan kept Worcester, Leamington Spa and Cardiff roles with no city, so the entry was made manual and the rows removed. | Medium: sitemap option to read the office tag (also Gateley, Blake Morgan). |
+| Broadfield (BDB Pitmans) | AllHires React app, empty shell. | Medium: AllHires adapter. |
+| Simons Muirhead Burton | smb.london answers Akamai 'Access Denied' (403) to plain clients. | Hard (blocked). |
+| Gide Loyrette Nouel | No ATS or vacancy list on gide.com. | Not possible. |
+| Cuatrecasas | Cornerstone OnDemand career site, session token needed. | Hard (same as Spuerkeess). |
+| Cocuzza & Associati | Spontaneous-application form. | Not possible. |
+| De Berti Jacchia Franchini Forlani | Applications by e-mail only. | Not possible. |
+| Hg | No careers page (404), no ATS link. | Not possible. |
+| European Parliament (Luxembourg secretariat) | Gestmax traineeship portal, 0 offers outside May and October windows. | Re-check when offers open. |
+
+Seen on the way: AllHires twice (RWK Goodman, Broadfield, like Milbank), Eploy again (HCR, like Blake Morgan and Gateley), Cornerstone again (Cuatrecasas, like Spuerkeess), SuccessFactors three times (Quintet, Subsea 7, plus Pérez-Llorca's sapsf portal seen, not in tonight's rows); no new adapter was written since none of these has a reading adapter that fits within the rules. Non-legal rows among the kept ones: none noticed.

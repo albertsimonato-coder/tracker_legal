@@ -4528,3 +4528,174 @@
   careers_url: https://warburgpincus.com/careers/
   active: true
   notes: "warburgpincus.com answers a Cloudflare 'Just a moment' challenge (403) to plain HTTP clients. London office."
+
+# ---- Evening routine 2026-12-20: backlog batch
+- name: Lee & Thompson
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://www.leeandthompson.com/job-vacancy-sitemap.xml
+    job_url_pattern: "leeandthompson\\.com/job-vacancy/[^/]+/"
+    title_strip: "\\s+-\\s+Lee\\s*(&amp;|&)\\s*Thompson$"
+    location_regex: "^()"
+    default_location: London
+  careers_url: https://www.leeandthompson.com/join-us/
+  active: true
+  notes: "WordPress site with its own job-vacancy post type: job-vacancy-sitemap.xml lists the vacancy pages (one today, a Dispute Resolution Associate), single London office so default_location is set. Training contracts, vacation scheme and paralegal opportunities are described on separate pages, not read."
+
+- name: Garrigues
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: garrigues
+    wd: wd103
+    site: Garrigues_Talento
+  careers_url: https://garrigues.wd103.myworkdayjobs.com/es-ES/Garrigues_Talento
+  active: true
+  notes: "Workday site linked from garrigues.com/es_ES/trabaja-con-nosotros/oportunidades-profesionales. Spanish firm with offices in London, Luxembourg and Milan among others; roles outside the three cities are dropped by the scope filter."
+
+- name: Uría Menéndez
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: uria
+    wd: wd3
+    site: Uria_External_Career_Site
+  careers_url: https://uria.wd3.myworkdayjobs.com/es/Uria_External_Career_Site
+  active: true
+  notes: "Workday site linked from uria.com/es/talento. Spanish firm with a London office (and Lisbon, Brussels, Latin America); roles outside the three cities are dropped by the scope filter."
+
+- name: Quintet Private Bank
+  priority: 1
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.quintet.com/sitemap.xml
+    job_url_pattern: "careers\\.quintet\\.com/(KBL_Luxembourg|BrownShipley)/job/"
+    max_new_pages: 60
+  careers_url: https://careers.quintet.com/
+  active: true
+  notes: "SuccessFactors career site (careers.quintet.com, no JSON-LD, title/location from page metadata). The sitemap covers all Quintet banks; only the Luxembourg (KBL_Luxembourg) and London (BrownShipley, Brown Shipley) paths are read."
+
+- name: Banque Raiffeisen
+  priority: 1
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: https://allaboutyourcareer.raiffeisen.lu/sitemap.xml
+    job_url_pattern: "allaboutyourcareer\\.raiffeisen\\.lu/fr/[a-z0-9-]+-mfx$"
+    default_location: Luxembourg
+  careers_url: https://allaboutyourcareer.raiffeisen.lu/fr
+  active: true
+  notes: "Recruitment site allaboutyourcareer.raiffeisen.lu (Drupal): the sitemap lists one French page per vacancy, slug ending -mfx. Luxembourg-only bank, so default_location is set."
+
+- name: Subsea 7
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.subsea7.com/sitemap.xml
+    job_url_pattern: "careers\\.subsea7\\.com/job/(London|Luxembourg|Milan|Milano)"
+    max_new_pages: 30
+  careers_url: https://careers.subsea7.com/
+  active: true
+  notes: "SuccessFactors career site (careers.subsea7.com), worldwide offshore and onshore roles; the sitemap is filtered by URL to London, Luxembourg and Milan (the UK office is in Sutton, listed as 'London (Sutton)')."
+
+- name: Simkins
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.simkins.com/careers
+  active: true
+  notes: "Careers page (Webflow) has no vacancy list or ATS link, only a 'Get in touch' button and careers@ address; sitemap.xml lists no vacancy pages. London."
+
+- name: Ashfords
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.ashfords.co.uk/careers
+  active: true
+  notes: "Careers pages (legal, business support, early careers) send applicants to a CIPHR iRecruit portal (ashfordsllp.ciphr-irecruit.com/Applicants/vacancy) that answers HTTP 500 'Object reference not set' to plain clients; ashfords.co.uk sitemap lists no vacancy pages. Offices include London."
+
+- name: RWK Goodman
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://rwkgoodman.allhires.com/
+  active: true
+  notes: "Vacancies are on an AllHires React app (rwkgoodman.allhires.com/app): the served HTML is an empty shell, the vacancy API is not exposed in the page and every guessed path returns the same shell; no sitemap. Would need an AllHires adapter (same platform as Broadfield, Milbank). Offices include London."
+
+- name: HCR Law (Harrison Clark Rickerbys)
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.hcrlawcareers.com/vacancies/vacancy-search-results.aspx
+  active: true
+  notes: "Eploy portal (hcrlawcareers.com) with live-jobs.xml listing ~34 vacancy pages whose JSON-LD has the main office as jobLocation and the full list of offices only in a 'skills' tag (\"Location - London, Location - Worcester\"). A first scan kept roles in Worcester, Leamington Spa and Cardiff with no city, so the entry was set to manual and those rows removed. Needs a sitemap option to read the office tags. hcrlaw.com/careers answers 403."
+
+- name: Broadfield
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://broadfieldlaw.com/uk/careers/
+  active: true
+  notes: "Backlog row for BDB Pitmans, now Broadfield (broadfieldlaw.com; broadfield.com is an unrelated AV company). Vacancies are on an AllHires React app (broadfield.allhires.com): empty HTML shell, no sitemap, API not exposed. Would need an AllHires adapter. London, Cambridge, Reading, Southampton."
+
+- name: Simons Muirhead Burton
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.smb.london/careers/
+  active: true
+  notes: "smb.london answers 'Access Denied' (403, Akamai) to plain HTTP clients on every path; search snippets show a careers page with a trainee solicitor vacancy and a vacation scheme. London."
+
+- name: Gide Loyrette Nouel
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.gide.com/en/career/
+  active: true
+  notes: "gide.com career pages (WordPress) describe the firm and internships but link no ATS or vacancy list; sitemaps (page, expertise, lawyers, news) have no job pages. London trainees apply through HR contact per third-party listings. London and Brussels among its 10 offices; no Milan or Luxembourg office."
+
+- name: Cuatrecasas
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.cuatrecasas.com/en/global/join-up/join
+  active: true
+  notes: "Vacancies are on a Cornerstone OnDemand career site (cuatrecasas.csod.com/ux/ats/careersite/4/home?c=cuatrecasas), a JavaScript app whose API needs a session token (same platform as Spuerkeess). Own sitemaps list no vacancy pages. Spanish and Portuguese firm; no office in the three cities was confirmed."
+
+- name: Cocuzza & Associati
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.cocuzza.it/recruiting/
+  active: true
+  notes: "Now cocuzza.it. The 'Recruiting' page is a spontaneous-application form, no vacancy list or ATS. Milan."
+
+- name: De Berti Jacchia Franchini Forlani
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.dejalex.com/our_firm/careers/
+  active: true
+  notes: "Careers page (WordPress) describes university partnerships and internships; applications by e-mail to a recruiting address, no vacancy list or ATS. Milan, Rome, Brussels."
+
+- name: Hg
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.hgcapital.com/
+  active: true
+  notes: "hgcapital.com has no careers page or vacancy list (/careers and /about-us/careers answer 404, sitemap has no job pages, no ATS link in the served pages). London."
+
+- name: European Parliament (Luxembourg secretariat)
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://ep-stages.gestmax.eu/search
+  active: true
+  notes: "Schuman traineeships are published on a Gestmax portal (ep-stages.gestmax.eu); the listing shows '0 available traineeship', offers are published in May and October only, and the portal has no sitemap. Re-check when offers open (application windows October and March). Staff vacancies are on EPSO, not read. Luxembourg, Brussels, Strasbourg."

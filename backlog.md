@@ -27,18 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Goodman Derrick | law_firm | 1 |  |
-| Simkins | law_firm | 1 |  |
-| Ashfords | law_firm | 1 |  |
-| RWK Goodman | law_firm | 1 |  |
-| HCR Law (Harrison Clark Rickerbys) | law_firm | 1 |  |
-| Broadfield | law_firm | 1 | formerly BDB Pitmans |
-| Lee & Thompson | law_firm | 1 |  |
-| Simons Muirhead Burton | law_firm | 1 |  |
-| Gide Loyrette Nouel | law_firm | 1 |  |
-| Cuatrecasas | law_firm | 1 |  |
-| Garrigues | law_firm | 1 |  |
-| Uría Menéndez | law_firm | 1 |  |
 | Pérez-Llorca | law_firm | 1 |  |
 | De Brauw Blackstone Westbroek | law_firm | 1 |  |
 | Houthoff | law_firm | 1 | London, Luxembourg |
@@ -68,9 +56,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Cocuzza & Associati | law_firm | 1 |  |
-| De Berti Jacchia Franchini Forlani | law_firm | 1 |  |
-| Giliberti Triscornia e Associati | law_firm | 1 |  |
 | SZA Studio Legale | law_firm | 1 |  |
 | Nunziante Magrone | law_firm | 1 |  |
 | Ughi e Nunziante | law_firm | 1 |  |
@@ -89,8 +74,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Quintet Private Bank | bank | 1 | Luxembourg |
-| Banque Raiffeisen | bank | 1 | Luxembourg |
 | Edmond de Rothschild (Europe) | bank | 1 | Luxembourg |
 | Luxembourg Stock Exchange | exchange | 1 |  |
 | Fundsquare | exchange | 1 | Luxembourg |
@@ -110,7 +93,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Hg | asset_manager | 2 |  |
 | PAI Partners | asset_manager | 2 |  |
 | Partners Group | asset_manager | 2 | London, Luxembourg, Milan |
 | Ares Management | asset_manager | 2 | London, Luxembourg |
@@ -201,7 +183,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Subsea 7 | corporate | 2 | London |
 | Unilever | corporate | 2 | London |
 | Diageo | corporate | 2 |  |
 | GSK | corporate | 2 |  |
@@ -252,7 +233,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| European Parliament (Luxembourg secretariat) | corporate | 2 | Schuman traineeships |
 | European Commission (EPSO and Blue Book traineeships) | corporate | 2 | Luxembourg sites |
 | EFTA Court | corporate | 2 | Luxembourg |
 | Banque centrale du Luxembourg | bank | 2 |  |
@@ -291,6 +271,8 @@ Rows whose site could not be reached from the sandbox (connection reset, proxy e
 | 5Lex | law_firm | 1 | 2026-12-18 | 5lex.it: TLS 'unable to get local issuer certificate' from the sandbox |
 | Belvedere Inzaghi & Partners (BIP) | law_firm | 1 | 2026-12-19 | bip-legal.com resets the connection on every attempt (also www and the old studiolegalebelvedere.com address) |
 | CPI Property Group | corporate | 2 | 2026-12-19 | cpipg.com resets the connection on every attempt |
+| Goodman Derrick | law_firm | 1 | 2026-12-20 | goodmanderrick.co.uk resets the connection on every attempt (retried over a minute) |
+| Giliberti Triscornia e Associati | law_firm | 1 | 2026-12-20 | giliberti-triscornia.it: proxy 502 on every attempt (also without www) |
 
 ## Processed
 
@@ -573,3 +555,21 @@ registry" means it was there before.
 | Spuerkeess (BCEE) | 2026-12-19 | manual (Cornerstone OnDemand JavaScript site, API needs a session) |
 | Warburg Pincus | 2026-12-19 | manual (Cloudflare challenge, 403) |
 | European Public Prosecutor's Office | 2026-12-19 | live (sitemap over the vacancy list, 2 postings, 0 in scope) |
+| Simkins | 2026-12-20 | manual (no vacancy list or ATS, e-mail only) |
+| Ashfords | 2026-12-20 | manual (CIPHR iRecruit portal answers HTTP 500) |
+| RWK Goodman | 2026-12-20 | manual (AllHires React app, no readable list) |
+| HCR Law (Harrison Clark Rickerbys) | 2026-12-20 | manual (Eploy feed, offices only in a tag so rows could not be placed) |
+| Broadfield | 2026-12-20 | manual (AllHires React app; broadfieldlaw.com) |
+| Lee & Thompson | 2026-12-20 | live (sitemap, 1 posting, 1 in scope) |
+| Simons Muirhead Burton | 2026-12-20 | manual (smb.london answers 403 Access Denied) |
+| Gide Loyrette Nouel | 2026-12-20 | manual (no ATS or vacancy list) |
+| Cuatrecasas | 2026-12-20 | manual (Cornerstone OnDemand, session token needed) |
+| Garrigues | 2026-12-20 | live (workday, 44 postings, 0 in scope) |
+| Uría Menéndez | 2026-12-20 | live (workday, 8 postings, 0 in scope) |
+| Cocuzza & Associati | 2026-12-20 | manual (spontaneous-application form only) |
+| De Berti Jacchia Franchini Forlani | 2026-12-20 | manual (e-mail applications only) |
+| Quintet Private Bank | 2026-12-20 | live (sitemap over SuccessFactors, 16 postings, 0 in scope) |
+| Banque Raiffeisen | 2026-12-20 | live (sitemap listing, 19 postings, 0 in scope) |
+| Hg | 2026-12-20 | manual (no careers page) |
+| Subsea 7 | 2026-12-20 | live (sitemap over SuccessFactors, 2 postings, 0 in scope) |
+| European Parliament (Luxembourg secretariat) | 2026-12-20 | manual (Gestmax traineeship portal, no offers outside May/October) |
