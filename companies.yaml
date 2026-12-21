@@ -4699,3 +4699,191 @@
   careers_url: https://ep-stages.gestmax.eu/search
   active: true
   notes: "Schuman traineeships are published on a Gestmax portal (ep-stages.gestmax.eu); the listing shows '0 available traineeship', offers are published in May and October only, and the portal has no sitemap. Re-check when offers open (application windows October and March). Staff vacancies are on EPSO, not read. Luxembourg, Brussels, Strasbourg."
+
+# ---- Evening routine 2026-12-21: backlog batch
+
+- name: Pérez-Llorca
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://career55.sapsf.eu/career?company=perezllorc
+  active: true
+  notes: "SuccessFactors career portal (career55.sapsf.eu, company perezllorc) linked from perezllorca.com, a JavaScript app with no sitemap or JobPosting pages readable by plain HTTP. Spanish firm with a London office."
+
+- name: De Brauw Blackstone Westbroek
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.debrauw.com/vacancies
+    job_url_pattern: "debrauw\\.com/vacancies/[a-z0-9-]+$"
+    max_new_pages: 60
+  careers_url: https://www.debrauw.com/vacancies
+  active: true
+  notes: "Own Next.js site, no ATS: /vacancies lists the vacancy pages, each carries JobPosting JSON-LD. Mostly Amsterdam; offices also in Brussels, London, New York, Singapore. No sitemap.xml."
+
+- name: Houthoff
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://werkenbij.houthoff.com/vacancies-sitemap.xml
+    job_url_pattern: "werkenbij\\.houthoff\\.com/vacatures/[^/]+/$"
+    default_location: Amsterdam
+  careers_url: https://werkenbij.houthoff.com/
+  active: true
+  notes: "WordPress careers site (werkenbij.houthoff.com) with a vacancies sitemap (about 20 pages); no JobPosting JSON-LD, title from page metadata, location not stated so default_location is Amsterdam (head office). Support staff apply through a Recruitee board (houthoffsupportstaff.recruitee.com). Offices also in Rotterdam, London, Brussels and New York; nothing in London or Luxembourg was listed."
+
+- name: Noerr
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: noerr
+    wd: wd3
+    site: Careers_Legal_Tax_Advisory
+  careers_url: https://www.noerr.com/en/careers/vacancies
+  active: true
+  notes: "Workday site for lawyers, tax advisers and trainees linked from noerr.com/de/karriere; a second site (Careers_Business_Professionals) holds business-services roles and is not read. German firm with a London office (and Brussels, New York); other cities are dropped by the scope filter."
+
+- name: Hengeler Mueller
+  priority: 1
+  group: law_firm
+  ats: workday
+  config:
+    tenant: hengeler
+    wd: wd502
+    site: HM-Careers-Legal
+  careers_url: https://www.hengeler.com/en/career
+  active: true
+  notes: "Workday site for lawyers linked from hengeler.com (HM-Careers-Business-Professionals holds business-services roles, not read). German firm (offices in Germany, Brussels, London); 64 roles on 2026-12-21, all in Germany, so nothing in scope today."
+
+- name: Arthur Cox
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://arthurcox.pinpointhq.com/sitemap.xml
+    job_url_pattern: "pinpointhq\\.com/postings/"
+  careers_url: https://www.arthurcox.com/careers/
+  active: true
+  notes: "Pinpoint ATS (arthurcox.pinpointhq.com, three lists: associates, other legal roles, business services); sitemap.xml lists the posting pages, which carry JSON-LD. Irish firm: Dublin, Belfast, London, New York, San Francisco."
+
+- name: A&L Goodbody
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://www.algoodbody.com/sitemap.xml
+    job_url_pattern: "algoodbody\\.com/careers/legalprofessionals/[a-z0-9-]+$"
+    default_location: Dublin
+    max_new_pages: 60
+  careers_url: https://www.algoodbody.com/careers/legalprofessionals
+  active: true
+  notes: "Own site, no ATS: each vacancy is a page under /careers/legalprofessionals/ listed in sitemap.xml; no JobPosting JSON-LD and no stated location (the only office list is the site footer), so default_location is Dublin (head office). Offices: Dublin, Belfast, London, New York, San Francisco; a London role would show only if its title or text says so. Trainee and intern programmes are under /careers/trainees-interns, not read."
+
+- name: Mason Hayes & Curran
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://mason-hayes-and-curran.hirehive.com/
+    job_url_pattern: "mason-hayes-and-curran\\.hirehive\\.com/[a-z0-9-]+-[A-Za-z0-9]{6}$"
+  careers_url: https://www.mhc.ie/careers
+  active: true
+  notes: "HireHive board (mason-hayes-and-curran.hirehive.com) embedded in mhc.ie/careers; no HireHive adapter, so the job links are harvested from the board's front page and each job page is read (22 jobs on 2026-12-21, one in London, the rest Dublin). HireHive has no sitemap or RSS; /api/v1/jobs is public JSON but the sitemap adapter cannot take URLs from JSON. Offices: Dublin, Cork, London, Belfast, New York."
+
+- name: McCann FitzGerald
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.mccannfitzgerald.com/careers/jobs
+    job_url_pattern: "mccannfitzgerald\\.com/careers/jobs/[a-z0-9-]+$"
+    default_location: Dublin
+  careers_url: https://www.mccannfitzgerald.com/careers/jobs
+  active: true
+  notes: "Own site, no ATS: /careers/jobs lists the vacancy pages (3 on 2026-12-21); no JobPosting JSON-LD and no stated location, so default_location is Dublin (head office). Offices: Dublin, London, New York, Brussels. Graduate programmes are on /graduates, not read."
+
+- name: William Fry
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.careers.williamfry.com/jobs
+  active: true
+  notes: "Volcanic recruitment site (careers.williamfry.com, lists fee-earner, business-services, trainee and summer-intern jobs). Its job sitemap (/job/sitemap.xml) was empty on 2026-12-21 (the sitemap adapter errors on an empty sitemap) and the listing pages are JavaScript-rendered, so no postings can be read. Re-check when jobs appear: then a sitemap entry with job_url_pattern careers\\.williamfry\\.com/job/ would do. Offices: Dublin, London, New York, San Francisco."
+
+- name: Unilever
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: unilever
+    wd: wd3
+    site: Unilever_Experienced_Professionals
+    search_text: legal
+  careers_url: https://careers.unilever.com/
+  active: true
+  notes: "Workday site Unilever_Experienced_Professionals (linked from careers.unilever.com), worldwide, so the search is limited to the text 'legal' and the scope filter keeps London, Luxembourg and Milan only. Early-careers roles are on a separate site, not read."
+
+- name: Wikborg Rein
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.wr.no/karriere
+  active: true
+  notes: "Norwegian firm with a London office. wr.no/karriere and /en/careers describe the firm and the student programmes but list no vacancies and link to no ATS; no sitemap of jobs (wr.no/sitemap.xml is a page). wikborgrein.com answered 502 from the sandbox. Recheck if a vacancy list appears."
+
+- name: Matheson
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.matheson.com/careers/legal-professionals/
+  active: true
+  notes: "Next.js site; /careers/legal-professionals and /careers/student-and-graduate-careers describe the programmes (trainee lawyer programme, graduate programmes) but carry no vacancy list or ATS link, applications by e-mail to the recruitment address; sitemap.xml has no job pages. Offices: Dublin, London, New York, San Francisco, Palo Alto."
+
+- name: SZA Studio Legale
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://sza.it/
+  active: true
+  notes: "WordPress site (sza.it, www.sza.it redirects): no careers or recruiting page (/carriere, /careers, /lavora-con-noi answer 404), the page sitemap has none, and the home page has no application link. Milan."
+
+- name: Nunziante Magrone
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.nunziantemagrone.it/
+  active: true
+  notes: "WordPress site: no careers page (/carriere, /careers, /lavora-con-noi, /join-us, /recruiting all 404), no job post type in wp-json or in the sitemaps, no ATS link on the home page or the team page. Offices: Rome, Milan, Turin, Bari, London."
+
+- name: Edmond de Rothschild (Europe)
+  priority: 1
+  group: bank
+  ats: manual
+  careers_url: https://www.edmond-de-rothschild.com/en/careers
+  active: true
+  notes: "The careers page shows no job list in the served HTML (JavaScript app); the only job link is to the company page on JobTeaser, a third-party job board, which is not read. Luxembourg is the Europe holding's seat."
+
+- name: Luxembourg Stock Exchange
+  priority: 1
+  group: exchange
+  ats: manual
+  careers_url: https://www.luxse.com/about-us/careers
+  active: true
+  notes: "luxse.com/about-us/careers shows its openings as blocks on the one page (one on 2026-12-21, a Product Manager Digital Assets) with an Apply button that mails the HR address; no per-job URL, sitemap or ATS. Luxembourg."
+
+- name: European Commission (EPSO and Blue Book traineeships)
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://eu-careers.europa.eu/en/jobs_en
+  active: true
+  notes: "EU Careers site (eu-careers.europa.eu): job search is a filtered form rendered for browsers (no per-job sitemap; sitemap.xml lists site pages only); Blue Book traineeships open in application windows (spring and autumn) through a separate portal. Luxembourg sites exist alongside Brussels."

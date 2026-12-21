@@ -767,3 +767,35 @@ Manual:
 | European Parliament (Luxembourg secretariat) | Gestmax traineeship portal, 0 offers outside May and October windows. | Re-check when offers open. |
 
 Seen on the way: AllHires twice (RWK Goodman, Broadfield, like Milbank), Eploy again (HCR, like Blake Morgan and Gateley), Cornerstone again (Cuatrecasas, like Spuerkeess), SuccessFactors three times (Quintet, Subsea 7, plus Pérez-Llorca's sapsf portal seen, not in tonight's rows); no new adapter was written since none of these has a reading adapter that fits within the rules. Non-legal rows among the kept ones: none noticed.
+
+## Added on 2026-12-21 (evening routine)
+
+Wishlist empty; tier 2 empty, so tier 1 took its share (12 rows). Two rows could not be reached from the sandbox (connection reset or proxy 502 on every attempt, also after retries over several minutes) and went to the "Retry from another network" table of `backlog.md` without an entry: Ughi e Nunziante (ughi-nunziante.it) and PAI Partners (pai-partners.com).
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| De Brauw Blackstone Westbroek | sitemap | `/vacancies` as index page, pattern `/vacancies/<slug>` | 12 | 0 | Next.js site without sitemap.xml; vacancy pages carry JobPosting JSON-LD. All Amsterdam or Brussels today. |
+| Houthoff | sitemap | werkenbij.houthoff.com `vacancies-sitemap.xml`, `default_location` Amsterdam | 22 | 0 | WordPress careers site, no JSON-LD and no stated location. Support-staff roles sit on a separate Recruitee board. |
+| Noerr | workday | `noerr` / wd3 / `Careers_Legal_Tax_Advisory` | 67 | 0 | Sites for lawyers and business professionals; only the first is read. Workday answered 429 several times, the adapter retried. German offices only today. |
+| Hengeler Mueller | workday | `hengeler` / wd502 / `HM-Careers-Legal` | 64 | 0 | A second site (`HM-Careers-Business-Professionals`) is not read. German roles only today. |
+| Arthur Cox | sitemap | arthurcox.pinpointhq.com `sitemap.xml`, `/postings/` | 13 | 0 | Pinpoint ATS, same pattern as Cinven and Ogier. Dublin roles today. |
+| A&L Goodbody | sitemap | `sitemap.xml`, `/careers/legalprofessionals/<slug>`, `default_location` Dublin | 25 | 0 | No JSON-LD and no stated location, so a London or Belfast role would not be recognised as such. |
+| Mason Hayes & Curran | sitemap | HireHive board front page as index, pattern `hirehive.com/<slug>-<6 chars>` | 22 | 1 | One London role (Senior Associate, Debt Capital Markets); the rest Dublin. `/api/v1/jobs` is public JSON but the sitemap adapter cannot take job URLs from JSON. |
+| McCann FitzGerald | sitemap | `/careers/jobs` as index page, `default_location` Dublin | 3 | 0 | No JSON-LD and no stated location; graduate programmes not read. |
+| Unilever | workday | `unilever` / wd3 / `Unilever_Experienced_Professionals`, `search_text` legal | 32 | 0 | Worldwide board narrowed by search text; early-careers site not read. Workday rate-limited this host for several minutes after repeated probes. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Pérez-Llorca | SuccessFactors legacy portal (career55.sapsf.eu, company perezllorc), JavaScript-rendered, no sitemap. | Hard (same family as Chiomenti, Ferrero). |
+| Wikborg Rein | wr.no/karriere describes student programmes only; no vacancy list or ATS link. wikborgrein.com answered 502. | Not possible today. |
+| Matheson | Programme pages only, e-mail applications, no job pages in the sitemap. | Not possible. |
+| William Fry | Volcanic site (careers.williamfry.com); `/job/sitemap.xml` empty today, listing JavaScript-only. | Easy once jobs are published: sitemap entry. The sitemap adapter errors on an empty sitemap. |
+| SZA Studio Legale | No careers page (404s), none in the sitemap. | Not possible. |
+| Nunziante Magrone | No careers page (404s), no job type in wp-json. | Not possible. |
+| Edmond de Rothschild (Europe) | Careers page shows no list; only a JobTeaser company link (third-party board, not read). | Hard. |
+| Luxembourg Stock Exchange | One opening shown as a block on the careers page, mail application. | Not possible (like Kleyr Grasso). |
+| European Commission (EPSO and Blue Book traineeships) | EU Careers search is a browser form; no per-job sitemap; traineeships by application window. | Hard. |
+
+Seen on the way: Workday for three employers (Noerr, Hengeler, Unilever), all read by the existing adapter; SuccessFactors again (Pérez-Llorca, like Chiomenti and Ferrero); no new adapter was written. A HireHive adapter would let Mason Hayes & Curran use its JSON feed (only Mason Hayes uses it so far). Non-legal rows among the kept ones: none noticed (the single kept row is a legal Senior Associate).

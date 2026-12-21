@@ -27,18 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Pérez-Llorca | law_firm | 1 |  |
-| De Brauw Blackstone Westbroek | law_firm | 1 |  |
-| Houthoff | law_firm | 1 | London, Luxembourg |
-| Noerr | law_firm | 1 |  |
-| Hengeler Mueller | law_firm | 1 |  |
-| Arthur Cox | law_firm | 1 |  |
-| A&L Goodbody | law_firm | 1 |  |
-| Matheson | law_firm | 1 |  |
-| William Fry | law_firm | 1 |  |
-| Mason Hayes & Curran | law_firm | 1 |  |
-| McCann FitzGerald | law_firm | 1 |  |
-| Wikborg Rein | law_firm | 1 |  |
 | Schjødt | law_firm | 1 |  |
 | King & Wood Mallesons | law_firm | 1 |  |
 | MinterEllison | law_firm | 1 |  |
@@ -56,9 +44,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| SZA Studio Legale | law_firm | 1 |  |
-| Nunziante Magrone | law_firm | 1 |  |
-| Ughi e Nunziante | law_firm | 1 |  |
 | Macchi di Cellere Gangemi | law_firm | 1 |  |
 | Rucellai & Raffaelli | law_firm | 1 |  |
 | Negri-Clementi | law_firm | 1 |  |
@@ -74,8 +59,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Edmond de Rothschild (Europe) | bank | 1 | Luxembourg |
-| Luxembourg Stock Exchange | exchange | 1 |  |
 | Fundsquare | exchange | 1 | Luxembourg |
 | Flex Legal | corporate | 1 | paralegal and trainee placements, London |
 | Lawyers On Demand (LOD) | corporate | 1 |  |
@@ -93,7 +76,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| PAI Partners | asset_manager | 2 |  |
 | Partners Group | asset_manager | 2 | London, Luxembourg, Milan |
 | Ares Management | asset_manager | 2 | London, Luxembourg |
 | Oaktree | asset_manager | 2 | London, Luxembourg |
@@ -183,7 +165,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Unilever | corporate | 2 | London |
 | Diageo | corporate | 2 |  |
 | GSK | corporate | 2 |  |
 | Haleon | corporate | 2 |  |
@@ -233,7 +214,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| European Commission (EPSO and Blue Book traineeships) | corporate | 2 | Luxembourg sites |
 | EFTA Court | corporate | 2 | Luxembourg |
 | Banque centrale du Luxembourg | bank | 2 |  |
 | Commissariat aux Assurances | corporate | 2 | Luxembourg |
@@ -273,6 +253,8 @@ Rows whose site could not be reached from the sandbox (connection reset, proxy e
 | CPI Property Group | corporate | 2 | 2026-12-19 | cpipg.com resets the connection on every attempt |
 | Goodman Derrick | law_firm | 1 | 2026-12-20 | goodmanderrick.co.uk resets the connection on every attempt (retried over a minute) |
 | Giliberti Triscornia e Associati | law_firm | 1 | 2026-12-20 | giliberti-triscornia.it: proxy 502 on every attempt (also without www) |
+| Ughi e Nunziante | law_firm | 1 | 2026-12-21 | ughi-nunziante.it: proxy 502 on every attempt (retried over several minutes) |
+| PAI Partners | asset_manager | 2 | 2026-12-21 | pai-partners.com resets the connection on every attempt (also /careers/) |
 
 ## Processed
 
@@ -573,3 +555,21 @@ registry" means it was there before.
 | Hg | 2026-12-20 | manual (no careers page) |
 | Subsea 7 | 2026-12-20 | live (sitemap over SuccessFactors, 2 postings, 0 in scope) |
 | European Parliament (Luxembourg secretariat) | 2026-12-20 | manual (Gestmax traineeship portal, no offers outside May/October) |
+| De Brauw Blackstone Westbroek | 2026-12-21 | live (sitemap over the vacancies page, 12 postings, 0 in scope) |
+| Houthoff | 2026-12-21 | live (sitemap, 22 postings, 0 in scope) |
+| Noerr | 2026-12-21 | live (workday, 67 postings, 0 in scope) |
+| Hengeler Mueller | 2026-12-21 | live (workday, 64 postings, 0 in scope) |
+| Arthur Cox | 2026-12-21 | live (sitemap over Pinpoint, 13 postings, 0 in scope) |
+| A&L Goodbody | 2026-12-21 | live (sitemap, 25 postings, 0 in scope) |
+| Mason Hayes & Curran | 2026-12-21 | live (sitemap over the HireHive board, 22 postings, 1 in scope) |
+| McCann FitzGerald | 2026-12-21 | live (sitemap over the jobs page, 3 postings, 0 in scope) |
+| Unilever | 2026-12-21 | live (workday, search "legal", 32 postings, 0 in scope) |
+| Pérez-Llorca | 2026-12-21 | manual (SuccessFactors portal rendered by JavaScript) |
+| Wikborg Rein | 2026-12-21 | manual (no vacancy list or ATS link on wr.no) |
+| Matheson | 2026-12-21 | manual (no vacancy list, e-mail applications) |
+| William Fry | 2026-12-21 | manual (Volcanic site, job sitemap empty, listing JavaScript-only) |
+| SZA Studio Legale | 2026-12-21 | manual (no careers page) |
+| Nunziante Magrone | 2026-12-21 | manual (no careers page) |
+| Edmond de Rothschild (Europe) | 2026-12-21 | manual (JavaScript careers page, only a JobTeaser link) |
+| Luxembourg Stock Exchange | 2026-12-21 | manual (openings are blocks on one page, mail application) |
+| European Commission (EPSO and Blue Book traineeships) | 2026-12-21 | manual (EU Careers search is a browser form, no per-job feed) |
