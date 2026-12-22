@@ -799,3 +799,31 @@ Manual:
 | European Commission (EPSO and Blue Book traineeships) | EU Careers search is a browser form; no per-job sitemap; traineeships by application window. | Hard. |
 
 Seen on the way: Workday for three employers (Noerr, Hengeler, Unilever), all read by the existing adapter; SuccessFactors again (Pérez-Llorca, like Chiomenti and Ferrero); no new adapter was written. A HireHive adapter would let Mason Hayes & Curran use its JSON feed (only Mason Hayes uses it so far). Non-legal rows among the kept ones: none noticed (the single kept row is a legal Senior Associate).
+
+## Added on 2026-12-22 (evening routine)
+
+Wishlist empty; tier 2 is empty, so its share and the one row missing from tier 1 went to tier 3 (8 rows). Six Milan rows could not be reached from the sandbox (connection reset, proxy 502, empty reply or TLS handshake failure on every attempt, also after three retries a minute apart) and went to the "Retry from another network" table in `backlog.md` without an entry. No kept rows anywhere tonight: every new live source is outside the three cities today, so no non-legal rows were seen either.
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| MinterEllison | sitemap | careers.minterellison.com `sitemap.xml`, `/job/`, `url_location_regex` city prefix | 45 | 0 | SuccessFactors career site; every role is Australian today. A London role would be picked up. |
+| Blakes (Blake Cassels & Graydon) | sitemap | joinblakes.com `googlesitemap.xml`, `/jobs/<slug>/` | 33 | 0 | Careers site has its own domain; JobPosting JSON-LD. Canadian roles only today. |
+| FE fundinfo (backlog row Fundsquare) | workable | `fe-fundinfo` | 14 | 0 | Fundsquare was acquired by FE fundinfo; fundsquare.net/careers redirects to its careers page. Group-wide board. |
+| Partners Group | sitemap | open-positions page as `index_urls`, pattern `job-details/<id>`, `location_regex` on the "Location:" line | 26 | 0 | Own site, no JSON-LD, no job sitemap. Baar and other offices today. |
+| Diageo | workday | `diageo` / wd3 / `Diageo_Careers`, `search_text` legal | 27 | 0 | Worldwide board narrowed by search text. Workday answered 429 twice, the adapter retried. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Schjødt | Careers page lists vacancies (Oslo, Stockholm, Copenhagen) with HR Manager forms; London is only an open application. | Hard (HR Manager has no adapter); nothing in London anyway. |
+| King & Wood Mallesons | kingandwood.com answers 403 to plain clients on every page; no other portal found. | Not possible. |
+| Fasken | fasken.com answers 403 on every URL; no portal found. | Not possible. |
+| Stikeman Elliott | UltiPro portal (recruiting.ultipro.ca), JavaScript; careers pages only for Canadian cities. | Hard; no London page. |
+| McCarthy Tétrault | mccarthy.ca answers 429 on every URL, retried over about 15 minutes. | Not possible today; recheck. |
+| Macchi di Cellere Gangemi | Squarespace site without a careers page. | Not possible. |
+| BLF Studio Legale | WordPress; "Lavora con noi" asks for a CV by e-mail, no list. | Not possible. |
+| Flex Legal | Recruitee board (jobs.flex.legal) with no offers today; the sitemap adapter errors on an empty sitemap. | Easy once offers appear: AKD-style entry. |
+| EFTA Court | JavaScript single-page site; vacancies announced on it, one via Randstad. | Hard. |
+
+Seen on the way: Workday again (Diageo) and a second Recruitee board (Flex Legal; AKD is the first) read with the JSON-regex trick, which fails when the board is empty. No new adapter was written.

@@ -27,13 +27,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Schjødt | law_firm | 1 |  |
-| King & Wood Mallesons | law_firm | 1 |  |
-| MinterEllison | law_firm | 1 |  |
-| Fasken | law_firm | 1 |  |
-| Stikeman Elliott | law_firm | 1 |  |
-| Blake, Cassels & Graydon | law_firm | 1 |  |
-| McCarthy Tétrault | law_firm | 1 |  |
 
 ## Tier 2: Luxembourg law firms
 
@@ -44,14 +37,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Macchi di Cellere Gangemi | law_firm | 1 |  |
-| Rucellai & Raffaelli | law_firm | 1 |  |
-| Negri-Clementi | law_firm | 1 |  |
-| Mondini Bonora Ginevra | law_firm | 1 |  |
-| CBA Studio Legale e Tributario | law_firm | 1 |  |
-| BLF Studio Legale | law_firm | 1 |  |
-| Gim Legal | law_firm | 1 |  |
-| Loconte & Partners | law_firm | 1 |  |
 | Studio Legale Sutti | law_firm | 1 |  |
 | ArbLit | law_firm | 1 | disputes |
 
@@ -59,8 +44,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Fundsquare | exchange | 1 | Luxembourg |
-| Flex Legal | corporate | 1 | paralegal and trainee placements, London |
 | Lawyers On Demand (LOD) | corporate | 1 |  |
 | Axiom | corporate | 1 |  |
 | Elevate | corporate | 1 |  |
@@ -76,7 +59,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Partners Group | asset_manager | 2 | London, Luxembourg, Milan |
 | Ares Management | asset_manager | 2 | London, Luxembourg |
 | Oaktree | asset_manager | 2 | London, Luxembourg |
 | Brookfield | asset_manager | 2 | London, Luxembourg |
@@ -165,7 +147,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Diageo | corporate | 2 |  |
 | GSK | corporate | 2 |  |
 | Haleon | corporate | 2 |  |
 | BT Group | corporate | 2 |  |
@@ -214,7 +195,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| EFTA Court | corporate | 2 | Luxembourg |
 | Banque centrale du Luxembourg | bank | 2 |  |
 | Commissariat aux Assurances | corporate | 2 | Luxembourg |
 | Luxembourg Chamber of Commerce | corporate | 2 |  |
@@ -255,6 +235,12 @@ Rows whose site could not be reached from the sandbox (connection reset, proxy e
 | Giliberti Triscornia e Associati | law_firm | 1 | 2026-12-20 | giliberti-triscornia.it: proxy 502 on every attempt (also without www) |
 | Ughi e Nunziante | law_firm | 1 | 2026-12-21 | ughi-nunziante.it: proxy 502 on every attempt (retried over several minutes) |
 | PAI Partners | asset_manager | 2 | 2026-12-21 | pai-partners.com resets the connection on every attempt (also /careers/) |
+| Rucellai & Raffaelli | law_firm | 1 | 2026-12-22 | rucellai-raffaelli.it: proxy 502 on every attempt |
+| Negri-Clementi | law_firm | 1 | 2026-12-22 | negri-clementi.it resets the connection on every attempt |
+| Mondini Bonora Ginevra | law_firm | 1 | 2026-12-22 | mondinibonoraginevra.it: proxy 502 on every attempt |
+| CBA Studio Legale e Tributario | law_firm | 1 | 2026-12-22 | cbalex.com: server disconnects without a reply on every attempt |
+| Gim Legal | law_firm | 1 | 2026-12-22 | gimlegal.com: server disconnects without a reply on every attempt |
+| Loconte & Partners | law_firm | 1 | 2026-12-22 | loconte.it: TLS handshake failure on every attempt |
 
 ## Processed
 
@@ -573,3 +559,17 @@ registry" means it was there before.
 | Edmond de Rothschild (Europe) | 2026-12-21 | manual (JavaScript careers page, only a JobTeaser link) |
 | Luxembourg Stock Exchange | 2026-12-21 | manual (openings are blocks on one page, mail application) |
 | European Commission (EPSO and Blue Book traineeships) | 2026-12-21 | manual (EU Careers search is a browser form, no per-job feed) |
+| MinterEllison | 2026-12-22 | live (sitemap over the SuccessFactors job sitemap, 45 postings, 0 in scope: all Australian today) |
+| Blake, Cassels & Graydon | 2026-12-22 | live (sitemap over joinblakes.com, 33 postings, 0 in scope: all Canadian today) |
+| Fundsquare | 2026-12-22 | live as FE fundinfo, which acquired it (Workable, 14 postings, 0 in scope) |
+| Partners Group | 2026-12-22 | live (sitemap with the open-positions page as index, 26 postings, 0 in scope: Baar and other offices) |
+| Diageo | 2026-12-22 | live (workday, search text legal, 27 postings, 0 in scope) |
+| Schjødt | 2026-12-22 | manual (London only as open application; vacancies go to HR Manager forms) |
+| King & Wood Mallesons | 2026-12-22 | manual (site answers 403) |
+| Fasken | 2026-12-22 | manual (site answers 403) |
+| Stikeman Elliott | 2026-12-22 | manual (UltiPro portal, no London careers page) |
+| McCarthy Tétrault | 2026-12-22 | manual (site answers 429 to plain clients) |
+| Macchi di Cellere Gangemi | 2026-12-22 | manual (no careers page) |
+| BLF Studio Legale | 2026-12-22 | manual (CV by e-mail, no vacancy list) |
+| Flex Legal | 2026-12-22 | manual (Recruitee board empty today; sitemap adapter errors on no jobs) |
+| EFTA Court | 2026-12-22 | manual (JavaScript single-page site, no feed) |

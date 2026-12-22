@@ -4887,3 +4887,140 @@
   careers_url: https://eu-careers.europa.eu/en/jobs_en
   active: true
   notes: "EU Careers site (eu-careers.europa.eu): job search is a filtered form rendered for browsers (no per-job sitemap; sitemap.xml lists site pages only); Blue Book traineeships open in application windows (spring and autumn) through a separate portal. Luxembourg sites exist alongside Brussels."
+
+# ---- Evening routine 2026-12-22: backlog batch
+
+- name: MinterEllison
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.minterellison.com/sitemap.xml
+    job_url_pattern: "careers\\.minterellison\\.com/job/"
+    url_location_regex: "/job/([A-Za-z]+)-"
+    max_new_pages: 60
+  careers_url: https://careers.minterellison.com/
+  active: true
+  notes: "SuccessFactors career site (careers.minterellison.com, Legal / Consulting / Early Careers / Flex vacancy lists) with a job sitemap of about 45 pages on 2026-12-22, all of them Australian (Sydney, Melbourne, Brisbane, Perth, Canberra, Adelaide) and none in London. The firm has a London office, so a London role will show up when one is posted."
+
+- name: Blakes (Blake Cassels & Graydon)
+  priority: 1
+  group: law_firm
+  ats: sitemap
+  config:
+    sitemap_url: https://www.joinblakes.com/googlesitemap.xml
+    job_url_pattern: "joinblakes\\.com/jobs/[^/]+/$"
+    max_new_pages: 60
+  careers_url: https://www.joinblakes.com/legal-professionals/
+  active: true
+  notes: "joinblakes.com (Blakes' careers site; /careers on blakes.com is a 404): about 33 job pages listed in googlesitemap.xml, each with JobPosting JSON-LD. Almost all roles are Canadian (Toronto, Calgary, Ottawa, Vancouver, Montreal); the firm's London office is small, so UK roles are rare."
+
+- name: FE fundinfo
+  priority: 1
+  group: exchange
+  ats: workable
+  config:
+    account: fe-fundinfo
+  careers_url: https://www.fefundinfo.com/about-us/careers
+  active: true
+  notes: "Backlog row \"Fundsquare\" (Luxembourg fund-data platform): FE fundinfo has acquired it and fundsquare.net/careers now redirects to the fefundinfo.com careers page, which links the Workable board apply.workable.com/fe-fundinfo/ (group-wide, so the scope filter keeps London, Luxembourg and Milan only)."
+
+- name: Flex Legal
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://flex.legal/about-us/our-careers
+  active: true
+  notes: "Recruitee board (jobs.flex.legal, also flexlegal.recruitee.com) linked from flex.legal/about-us/our-careers; its public JSON (/api/offers/) held no offers on 2026-12-22 and the sitemap lists no job pages, so the sitemap adapter has nothing to match (it errors on that). Trainee placements (Flex and CoSec trainees) are applied for through forms on flex.legal/training-opportunities, not the board. Switch to the sitemap adapter with the JSON regex used for AKD once offers appear."
+
+- name: Partners Group
+  priority: 2
+  group: asset_manager
+  ats: sitemap
+  config:
+    index_urls:
+      - https://www.partnersgroup.com/en/careers/open-positions/partners-group
+    job_url_pattern: "partnersgroup\\.com/en/careers/open-positions/partners-group/job-details/\\d+"
+    location_regex: 'Location:\s*([^<]+?)\s*<'
+    title_strip: " - Partners Group$"
+    max_new_pages: 60
+  careers_url: https://www.partnersgroup.com/en/careers/open-positions/partners-group
+  active: true
+  notes: "Own careers site: the open-positions page lists about 20 roles worldwide as server-rendered links to job-details pages (no sitemap of jobs, no JSON-LD); title comes from the page title, location from the 'Location:' line (mostly Baar, the head office). Group-wide, so the scope filter keeps London, Luxembourg and Milan only. portfolio-jobs.partnersgroup.com is the separate board for portfolio companies, not read."
+
+- name: Diageo
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: diageo
+    wd: wd3
+    site: Diageo_Careers
+    search_text: legal
+  careers_url: https://www.diageo.com/en/careers
+  active: true
+  notes: "Workday site Diageo_Careers (linked from diageo.com/en/careers), worldwide, so the search is limited to the text 'legal' and the scope filter keeps London, Luxembourg and Milan only."
+
+- name: Schjødt
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://schjodt.com/career
+  active: true
+  notes: "Nordic firm with a London office. schjodt.com/career is server-rendered and lists the open positions (Oslo, Stockholm, Copenhagen), each linking to an HR Manager application form (candidate.hr-manager.net, cid=1295); London appears only as an open application. No sitemap of jobs, and HR Manager has no adapter. Recheck for a London vacancy."
+
+- name: King & Wood Mallesons
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.kwm.com/careers
+  active: true
+  notes: "kwm.com redirects to kingandwood.com, which answers 403 to plain HTTP clients on every page (only /robots.txt is served); no sitemap readable and a web search found no separate vacancy portal for the London office (older London roles went through an allhires portal)."
+
+- name: Fasken
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.fasken.com/en/careers
+  active: true
+  notes: "fasken.com answers 403 to plain HTTP clients on every URL including /robots.txt and /sitemap.xml; a web search found fasken.com/en/careers and the London office page (Liverpool Street) but no London vacancy list or ATS link."
+
+- name: Stikeman Elliott
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://stikeman.com/en-CA/careers
+  active: true
+  notes: "stikeman.com careers pages exist only for Calgary, Montreal, Toronto and Vancouver (associates, students, business and professional services); applications go through a UKG/UltiPro portal (recruiting.ultipro.ca), a JavaScript app with no adapter. The London office has no careers page."
+
+- name: McCarthy Tétrault
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.mccarthy.ca/en/careers
+  active: true
+  notes: "mccarthy.ca answers 429 (rate-limit / bot block) to plain HTTP clients on every URL, tried repeatedly over about 15 minutes, including /robots.txt and /sitemap.xml. A web search shows careers pages for professionals and students and a London office page (40 Basinghall Street, Canadian law only) but no London vacancy list."
+
+- name: Macchi di Cellere Gangemi
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.macchidicellere.com/
+  active: true
+  notes: "macchi-gangemi.com redirects to macchidicellere.com (Squarespace); the sitemap lists only home, practices, professionals, news, notices, integrity and two contact pages: no careers page, no vacancies, no application link. Offices: Rome, Milan, Verona, Bologna, London."
+
+- name: BLF Studio Legale
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.blfstudiolegale.it/lavora-con-noi/
+  active: true
+  notes: "WordPress site (blfstudiolegale.it; blf.it is an unrelated cable maker). The 'Lavora con noi' page has no vacancy list: candidates e-mail a CV with their exam record. Offices: Bologna and Milan."
+
+- name: EFTA Court
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://eftacourt.int/the-court/vacancies/
+  active: true
+  notes: "eftacourt.int is a JavaScript single-page app (every path, including /careers and /vacancies, returns the same empty shell); /sitemap.xml lists /the-court/tc-vacancies and /tc-trainees, which are the same shell. Per the court's vacancy and trainee pages (found by web search) vacancies are announced on the site, with a Randstad listing for one finance post, and traineeships go to each judge's cabinet. Luxembourg."
