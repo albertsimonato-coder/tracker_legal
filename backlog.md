@@ -37,34 +37,16 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Studio Legale Sutti | law_firm | 1 |  |
-| ArbLit | law_firm | 1 | disputes |
 
 ## Tier 4: corporate services, fund administration, custody, legal services
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Lawyers On Demand (LOD) | corporate | 1 |  |
-| Axiom | corporate | 1 |  |
-| Elevate | corporate | 1 |  |
-| Factor | corporate | 1 |  |
-| Epiq | corporate | 1 | document review, London |
-| Integreon | corporate | 1 |  |
-| Obelisk Support | corporate | 1 |  |
-| Thomson Reuters | corporate | 1 | Practical Law editors, London |
-| LexisNexis | corporate | 1 | London |
-| Wolters Kluwer | corporate | 1 | London, Milan |
 
 ## Tier 5: in-house legal teams in financial services
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Ares Management | asset_manager | 2 | London, Luxembourg |
-| Oaktree | asset_manager | 2 | London, Luxembourg |
-| Brookfield | asset_manager | 2 | London, Luxembourg |
-| Investindustrial | asset_manager | 2 | London, Luxembourg |
-| Astorg | asset_manager | 2 | Luxembourg, London, Milan |
-| Eurazeo | asset_manager | 2 | London, Luxembourg, Milan |
 | Tikehau Capital | asset_manager | 2 | London, Luxembourg, Milan |
 | Antin Infrastructure Partners | asset_manager | 2 |  |
 | Schroders | asset_manager | 2 | London, Luxembourg |
@@ -147,7 +129,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| GSK | corporate | 2 |  |
 | Haleon | corporate | 2 |  |
 | BT Group | corporate | 2 |  |
 | Vodafone | corporate | 2 | London, Luxembourg, Milan |
@@ -195,7 +176,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Banque centrale du Luxembourg | bank | 2 |  |
 | Commissariat aux Assurances | corporate | 2 | Luxembourg |
 | Luxembourg Chamber of Commerce | corporate | 2 |  |
 | ALFI | corporate | 2 | Luxembourg fund industry association |
@@ -573,3 +553,23 @@ registry" means it was there before.
 | BLF Studio Legale | 2026-12-22 | manual (CV by e-mail, no vacancy list) |
 | Flex Legal | 2026-12-22 | manual (Recruitee board empty today; sitemap adapter errors on no jobs) |
 | EFTA Court | 2026-12-22 | manual (JavaScript single-page site, no feed) |
+| Studio Legale Sutti | 2026-12-23 | manual (no vacancy list or ATS; recruitment pages only) |
+| ArbLit | 2026-12-23 | manual (contact form, no vacancy list) |
+| Lawyers On Demand (LOD) | 2026-12-23 | live (greenhouse consilio-lod, 0 postings today, board empty) |
+| Axiom | 2026-12-23 | live (greenhouse, 18 postings, 0 in scope) |
+| Elevate | 2026-12-23 | manual (no feed or vacancy list readable) |
+| Factor | 2026-12-23 | live (lever, 10 postings, 2 in scope) |
+| Epiq | 2026-12-23 | live (workday, search legal, 68 postings, 0 in scope) |
+| Integreon | 2026-12-23 | manual (ASP.NET postback listing, needs adapter) |
+| Obelisk Support | 2026-12-23 | live (sitemap over jobs-sitemap1.xml, 11 postings, 9 in scope) |
+| Thomson Reuters | 2026-12-23 | live (workday, search legal, 603 postings, 11 in scope) |
+| LexisNexis | 2026-12-23 | live (workday relx, search legal, 184 postings, 0 in scope) |
+| Wolters Kluwer | 2026-12-23 | live (workday, search legal, 176 postings, 1 in scope) |
+| Ares Management | 2026-12-23 | manual (aresmgmt.com answers 403) |
+| Oaktree | 2026-12-23 | live (workday brookfield/oaktree, 43 postings, 0 in scope) |
+| Brookfield | 2026-12-23 | live (workday, search legal, 65 postings, 1 in scope) |
+| Investindustrial | 2026-12-23 | manual (no careers page) |
+| Astorg | 2026-12-23 | manual (Pinpoint board empty today; site 429) |
+| Eurazeo | 2026-12-23 | manual (Cornerstone JavaScript portal) |
+| GSK | 2026-12-23 | live (phenom, 866 postings, 0 in scope) |
+| Banque centrale du Luxembourg | 2026-12-23 | manual (static job-openings page, none listed) |

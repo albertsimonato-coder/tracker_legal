@@ -5024,3 +5024,209 @@
   careers_url: https://eftacourt.int/the-court/vacancies/
   active: true
   notes: "eftacourt.int is a JavaScript single-page app (every path, including /careers and /vacancies, returns the same empty shell); /sitemap.xml lists /the-court/tc-vacancies and /tc-trainees, which are the same shell. Per the court's vacancy and trainee pages (found by web search) vacancies are announced on the site, with a Randstad listing for one finance post, and traineeships go to each judge's cabinet. Luxembourg."
+
+# ---- Evening routine 2026-12-23: backlog batch
+
+- name: Studio Legale Sutti
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://www.sutti.com/
+  active: true
+  notes: "WordPress site (sutti.com); the menu has a 'Recruitment' section with pages per country (Italian, Bulgarian, Serbian, Romanian, foreign lawyers) but no vacancy list or ATS; /careers/ and /lavora-con-noi/ are 404 and studiolegale.sutti.com has a certificate hostname mismatch. Offices include Milan, Rome, London."
+
+- name: ArbLit
+  priority: 1
+  group: law_firm
+  ats: manual
+  careers_url: https://arblit.com/it/lavora-con-noi/
+  active: true
+  notes: "WordPress boutique (Milan, disputes); 'Lavora con noi' / 'Join us' is a contact form (name, e-mail, CV upload) with no vacancy list or ATS."
+
+- name: Lawyers On Demand (LOD)
+  priority: 1
+  group: corporate
+  ats: greenhouse
+  config:
+    board: consilio-lod
+  careers_url: https://www.lodlaw.com/your-legal-career
+  active: true
+  notes: "lawyersondemand.com redirects to lodlaw.com (now part of Consilio); its career page links the Greenhouse board consilio-lod, which is empty today (the wider 'consilio' board is the parent's staff roles). Flexible lawyer assignments are on talentconnect.consilio.com, a separate portal not read."
+
+- name: Axiom
+  priority: 1
+  group: corporate
+  ats: greenhouse
+  config:
+    board: axiom
+  careers_url: https://www.axiomlaw.com/careers
+  active: true
+  notes: "Greenhouse board axiom (18 roles, internal staff: Chicago, Belfast). Lawyer assignments are listed by practice on axiomlaw.com/careers/lawyers (own site, no feed found) so only Axiom's own hires are read."
+
+- name: Elevate
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://elevate.law/careers/
+  active: true
+  notes: "elevate.law (WordPress) careers page points to per-region 'explore-elevate' pages with an Eploy-type application link and no job post type in the REST API (types list has none); no feed or sitemap of vacancies found."
+
+- name: Factor
+  priority: 1
+  group: corporate
+  ats: lever
+  config:
+    company: factor
+  careers_url: https://jobs.lever.co/factor
+  active: true
+  notes: "Factor (legal services, Chicago/Belfast/London/New York) Lever board, 10 postings."
+
+- name: Epiq
+  priority: 1
+  group: corporate
+  ats: workday
+  config:
+    tenant: epiqsystems
+    wd: wd503
+    site: Epiq_Careers
+    search_text: legal
+  careers_url: https://www.epiqglobal.com/en-us/careers
+  active: true
+  notes: "Workday tenant epiqsystems on wd503, worldwide board narrowed by search text legal."
+
+- name: Integreon
+  priority: 1
+  group: corporate
+  ats: manual
+  careers_url: https://careers.integreon.com/
+  active: true
+  notes: "careers.integreon.com is an ASP.NET portal (Vacancy/SearchApplyVacancies.aspx) with a postback search form; would need a custom adapter for a paginated postback listing."
+
+- name: Obelisk Support
+  priority: 1
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://obelisksupport.com/jobs-sitemap1.xml
+    job_url_pattern: "obelisksupport\\.com/be-a-consultant/jobs/[^/]+/?$"
+    default_location: London
+  careers_url: https://obelisksupport.com/be-a-consultant/jobs/
+  active: true
+  notes: "WordPress site; interim/consultant lawyer assignments are a 'jobs' post type listed in jobs-sitemap1.xml (~11), pages carry JobPosting JSON-LD but location is mostly 'Remote' (UK clients), hence default_location London. Interim roles for experienced lawyers, few junior."
+
+- name: Thomson Reuters
+  priority: 1
+  group: corporate
+  ats: workday
+  config:
+    tenant: thomsonreuters
+    wd: wd5
+    site: External_Career_Site
+    search_text: legal
+  careers_url: https://careers.thomsonreuters.com/
+  active: true
+  notes: "Workday tenant thomsonreuters on wd5, worldwide board narrowed by search text legal (Practical Law editors etc.)."
+
+- name: LexisNexis
+  priority: 1
+  group: corporate
+  ats: workday
+  config:
+    tenant: relx
+    wd: wd3
+    site: LexisNexisLegal
+    search_text: legal
+  careers_url: https://www.lexisnexis.co.uk/careers
+  active: true
+  notes: "RELX Workday tenant relx on wd3, site LexisNexisLegal (~200 roles, mostly US), narrowed by search text legal."
+
+- name: Wolters Kluwer
+  priority: 1
+  group: corporate
+  ats: workday
+  config:
+    tenant: wk
+    wd: wd3
+    site: External
+    search_text: legal
+  careers_url: https://careers.wolterskluwer.com/
+  active: true
+  notes: "Workday tenant wk on wd3, worldwide board narrowed by search text legal."
+
+- name: Ares Management
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.aresmgmt.com/careers
+  active: true
+  notes: "aresmgmt.com answers 403 to plain HTTP clients on every page (careers, home); aresmgmt.wd1/ares.wd1 Workday guesses answer 406; no portal found by web search (only aggregators listing London Counsel roles)."
+
+- name: Oaktree
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: brookfield
+    wd: wd5
+    site: oaktree
+  careers_url: https://www.oaktreecapital.com/careers
+  active: true
+  notes: "Oaktree's careers page links the Brookfield Workday tenant (brookfield / wd5), site oaktree."
+
+- name: Brookfield
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: brookfield
+    wd: wd5
+    site: brookfield
+    search_text: legal
+  careers_url: https://www.brookfield.com/careers/career-opportunities
+  active: true
+  notes: "Workday tenant brookfield on wd5, site brookfield (worldwide), narrowed by search text legal."
+
+- name: Investindustrial
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.investindustrial.com/
+  active: true
+  notes: "investindustrial.com has no careers page (/careers is 404) and no vacancy list or ATS link; investindustrial.pinpointhq.com does not exist. Offices London, Milan, Luxembourg."
+
+- name: Astorg
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.astorg.com/careers
+  active: true
+  notes: "Pinpoint board (astorg.pinpointhq.com/postings.json) exists but is empty today and the sitemap adapter errors on an empty board; astorg.com itself answers 429 (Vercel checkpoint). Recheck when it has offers (Arthur Cox-style sitemap entry)."
+
+- name: Eurazeo
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.eurazeo.com/en/group/careers/championing-your-talent/career-management
+  active: true
+  notes: "Applications go through Cornerstone OnDemand (eurazeo.csod.com), a JavaScript careers site with no public feed; jobs also on JobTeaser. Most roles are Paris."
+
+- name: GSK
+  priority: 2
+  group: corporate
+  ats: custom
+  config:
+    kind: phenom
+    host: jobs.gsk.com
+    lang: en_gb
+    country: gb
+  careers_url: https://jobs.gsk.com/gb/en
+  active: true
+  notes: "Phenom People site jobs.gsk.com (gb/en)."
+
+- name: Banque centrale du Luxembourg
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.bcl.lu/en/About/carrieres/Vacances/index.html
+  active: true
+  notes: "Job-openings page on bcl.lu is static text with no vacancy listed today (applications by e-mail with CV and diplomas); no ATS or feed."

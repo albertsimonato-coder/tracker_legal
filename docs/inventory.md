@@ -827,3 +827,37 @@ Manual:
 | EFTA Court | JavaScript single-page site; vacancies announced on it, one via Randstad. | Hard. |
 
 Seen on the way: Workday again (Diageo) and a second Recruitee board (Flex Legal; AKD is the first) read with the JSON-regex trick, which fails when the board is empty. No new adapter was written.
+
+## Added on 2026-12-23 (evening routine)
+
+Wishlist empty; tiers 1 and 2 are empty, so their shares went to tier 4 (all 10 rows), tier 5 (six rows) and tiers 3, 6, 7 (one row beyond tier 3's two). Workday answered 429 repeatedly from the sandbox; the adapter retried and all sources came through. Non-legal rows noticed among the kept ones: Thomson Reuters "Practice Innovation Advisor, AI & Legal Transformation", "Implementation Consultant - Legal AI Solutions", "AI Sales Specialist - Legal", "Legal Engineer, AI Adoption", "Senior Legal Engineer, CoCounsel FDE"; Factor "Senior Manager, Legal Engineer" (London, Luxembourg); Brookfield "Administrative Assistant (CoSec)" (Luxembourg). Obelisk Support rows are mostly "Remote" (UK interim assignments).
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Lawyers On Demand (LOD) | greenhouse | `consilio-lod` | 0 | 0 | Now part of Consilio; lodlaw.com links this board, empty today. |
+| Axiom | greenhouse | `axiom` | 18 | 0 | Axiom's own staff roles (Chicago, Belfast); lawyer assignments are on axiomlaw.com only. |
+| Factor | lever | `factor` | 10 | 2 | |
+| Epiq | workday | `epiqsystems` / wd503 / `Epiq_Careers`, search `legal` | 68 | 0 | |
+| Obelisk Support | sitemap | `jobs-sitemap1.xml`, `default_location` London | 11 | 9 | JSON-LD; location mostly Remote. |
+| Thomson Reuters | workday | `thomsonreuters` / wd5 / `External_Career_Site`, search `legal` | 603 | 11 | London Practical Law editors and counsel. |
+| LexisNexis | workday | `relx` / wd3 / `LexisNexisLegal`, search `legal` | 184 | 0 | |
+| Wolters Kluwer | workday | `wk` / wd3 / `External`, search `legal` | 176 | 1 | Junior Legal Counsel, Milan. |
+| Oaktree | workday | `brookfield` / wd5 / `oaktree` | 43 | 0 | Brookfield tenant. |
+| Brookfield | workday | `brookfield` / wd5 / `brookfield`, search `legal` | 65 | 1 | |
+| GSK | custom (phenom) | `jobs.gsk.com` gb/en | 866 | 0 | No UK, Luxembourg or Milan legal role today. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Studio Legale Sutti | Recruitment pages without vacancy list or ATS; studiolegale.sutti.com has a certificate mismatch. | Not possible. |
+| ArbLit | Contact form only. | Not possible. |
+| Elevate | Careers pages without a readable feed; REST API has no job type. | Hard. |
+| Integreon | ASP.NET postback listing (careers.integreon.com). | Hard (paginated postback adapter). |
+| Ares Management | aresmgmt.com answers 403 to plain clients; Workday guesses 406. | Not possible. |
+| Investindustrial | No careers page. | Not possible. |
+| Astorg | Pinpoint board empty today (sitemap adapter errors when empty); site 429. | Easy once offers appear. |
+| Eurazeo | Cornerstone (csod) JavaScript portal. | Hard. |
+| Banque centrale du Luxembourg | Static job-openings page, none listed, e-mail applications. | Not possible. |
+
+Seen on the way: a second Pinpoint board (Astorg, besides Arthur Cox) left manual because it is empty. No new adapter was written.
