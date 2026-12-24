@@ -861,3 +861,35 @@ Manual:
 | Banque centrale du Luxembourg | Static job-openings page, none listed, e-mail applications. | Not possible. |
 
 Seen on the way: a second Pinpoint board (Astorg, besides Arthur Cox) left manual because it is empty. No new adapter was written.
+
+## Added on 2026-12-24 (evening routine)
+
+Wishlist empty; tiers 1 to 4 are empty, so their shares went to tier 5 (18 rows), plus one row each from tiers 6 and 7. Columbia Threadneedle and AXA Investment Managers could not be reached from the sandbox (no connection / proxy 502 on every attempt over several minutes) and went to "Retry from another network" in `backlog.md` without an entry. Kept rows were all legal roles (Legal Counsel, Senior Legal Counsel, International Legal Lead, Corporate Counsel, économiste / juriste); no non-legal rows noticed.
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Schroders | custom (oracle) | `ekbq.fa.em2.oraclecloud.com` / `CX_2` | 47 | 1 | Legal Counsel, London. |
+| abrdn (Aberdeen) | workday | `abrdn` / wd3 / `abrdn`, search `legal` | 11 | 0 | |
+| M&G | workday | `mgpru` / wd3 / `mandgprudential`, search `legal` | 16 | 1 | Legal Counsel (Regulatory), London. |
+| Fidelity International | workday | `fil` / wd3 / `001`, search `legal` | 19 | 0 | A second portal, fidelityinternational.tal.net, is not read. |
+| Invesco | workday | `invesco` / wd1 / `IVZ`, search `legal` | 52 | 1 | Workday answered 429 four times, the adapter retried. |
+| T. Rowe Price | workday | `troweprice` / wd5 / `TRowePriceInternational`, search `legal` | 9 | 0 | International (non-US) site only. |
+| Legal & General | sitemap | `careers.legalandgeneral.com/vacanciessitemap.xml`, `/job/...-jid-<id>` | 27 | 2 | Attrax site; two Senior Legal Counsel roles, London. |
+| Janus Henderson | sitemap | `jobs.janushenderson.com/sitemap.xml`, city from URL | 87 | 1 | SuccessFactors site. |
+| Franklin Templeton | custom (phenom) | `careers.franklintempleton.com`, country filter UK/LU/IT | 13 | 2 | |
+| Allianz Global Investors | custom (phenom) | `careers.allianz.com`, country filter UK/LU/IT | 119 | 0 | Group-wide Allianz site; also covers the backlog's Allianz rows. |
+| DWS | workday | `db` / wd3 / `DWSWebsite`, GB/IT/LU/CH/FR/IE facet | 9 | 0 | Site on the Deutsche Bank tenant. |
+| Haleon | sitemap | `careers.haleon.com/careers/sitemap.xml?domain=haleon.com` | 100 of ~225 read | 0 | Eightfold; job pages have JSON-LD. `max_new_pages` 100, so the rest is read over the next runs. |
+| Commissariat aux Assurances | sitemap | `index_urls` caa.lu/fr/recrutement, `default_location` Luxembourg | 3 | 1 | Économiste / juriste. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Tikehau Capital | Talentview board (tikehau-capital-career.talentview.io), Vue single-page app; job sitemap only as .gz on S3, no server-rendered JSON-LD. | Hard (Talentview JSON API adapter). |
+| Antin Infrastructure Partners | Teamtailor board antininfrastructurepartners-1655458195.teamtailor.com, empty today. | Easy once offers appear (Trustmoore-style entry). |
+| Jupiter Asset Management | No sitemap, no careers link or ATS in the served pages. | Not possible. |
+| Ninety One | ninetyone.com answers 403 on every page. | Not possible. |
+| Amundi | jobs.amundi.com (Talentsoft) answers a waiting-room page on every path. | Not possible. |
+
+Seen on the way: a second Eightfold site (Haleon) whose JSON API refuses access but whose sitemap pages carry JSON-LD; the existing `manual` Eightfold entries were not rewritten. Vanguard (next in tier 5) is a WordPress site on the m-cloud JSON API; it was probed but not entered, since it is not one of tonight's 20. No new adapter was written.

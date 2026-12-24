@@ -47,24 +47,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Tikehau Capital | asset_manager | 2 | London, Luxembourg, Milan |
-| Antin Infrastructure Partners | asset_manager | 2 |  |
-| Schroders | asset_manager | 2 | London, Luxembourg |
-| abrdn (Aberdeen) | asset_manager | 2 | London, Luxembourg |
-| Legal & General | asset_manager | 2 |  |
-| M&G | asset_manager | 2 | London, Luxembourg |
-| Fidelity International | asset_manager | 2 | London, Luxembourg |
-| Invesco | asset_manager | 2 |  |
-| Janus Henderson | asset_manager | 2 | London, Luxembourg |
-| Jupiter Asset Management | asset_manager | 2 |  |
-| Ninety One | asset_manager | 2 | London, Luxembourg |
-| Columbia Threadneedle | asset_manager | 2 | London, Luxembourg |
-| Amundi | asset_manager | 2 | Luxembourg, Milan, London |
-| AXA Investment Managers | asset_manager | 2 |  |
-| Allianz Global Investors | asset_manager | 2 | London, Luxembourg, Milan |
-| DWS | asset_manager | 2 | Luxembourg, London |
-| Franklin Templeton | asset_manager | 2 | Luxembourg, London |
-| T. Rowe Price | asset_manager | 2 | London, Luxembourg |
 | Vanguard | asset_manager | 2 | London |
 | Capital Group | asset_manager | 2 | London, Luxembourg |
 | Wellington Management | asset_manager | 2 |  |
@@ -129,7 +111,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Haleon | corporate | 2 |  |
 | BT Group | corporate | 2 |  |
 | Vodafone | corporate | 2 | London, Luxembourg, Milan |
 | Sky | corporate | 2 | London, Milan |
@@ -176,7 +157,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Commissariat aux Assurances | corporate | 2 | Luxembourg |
 | Luxembourg Chamber of Commerce | corporate | 2 |  |
 | ALFI | corporate | 2 | Luxembourg fund industry association |
 | ABBL | corporate | 2 | Luxembourg bankers' association |
@@ -221,6 +201,8 @@ Rows whose site could not be reached from the sandbox (connection reset, proxy e
 | CBA Studio Legale e Tributario | law_firm | 1 | 2026-12-22 | cbalex.com: server disconnects without a reply on every attempt |
 | Gim Legal | law_firm | 1 | 2026-12-22 | gimlegal.com: server disconnects without a reply on every attempt |
 | Loconte & Partners | law_firm | 1 | 2026-12-22 | loconte.it: TLS handshake failure on every attempt |
+| Columbia Threadneedle | asset_manager | 2 | 2026-12-24 | jobs.ameriprise.com (careers portal) gives no connection from the sandbox on every attempt; columbiathreadneedle.com itself has no careers page |
+| AXA Investment Managers | asset_manager | 2 | 2026-12-24 | careers.axa-im.com: proxy 502 on every attempt over several minutes; axa-im.com now redirects to bnpparibas-am.com (BNP Paribas AM) |
 
 ## Processed
 
@@ -573,3 +555,21 @@ registry" means it was there before.
 | Eurazeo | 2026-12-23 | manual (Cornerstone JavaScript portal) |
 | GSK | 2026-12-23 | live (phenom, 866 postings, 0 in scope) |
 | Banque centrale du Luxembourg | 2026-12-23 | manual (static job-openings page, none listed) |
+| Tikehau Capital | 2026-12-24 | manual (Talentview single-page app, job sitemap only as .gz on S3) |
+| Antin Infrastructure Partners | 2026-12-24 | manual (Teamtailor board empty today) |
+| Schroders | 2026-12-24 | live (custom oracle, 47 postings, 1 in scope) |
+| abrdn (Aberdeen) | 2026-12-24 | live (workday abrdn, 11 postings, 0 in scope) |
+| Legal & General | 2026-12-24 | live (sitemap over the Attrax vacancies sitemap, 27 postings, 2 in scope) |
+| M&G | 2026-12-24 | live (workday mgpru, 16 postings, 1 in scope) |
+| Fidelity International | 2026-12-24 | live (workday fil, 19 postings, 0 in scope) |
+| Invesco | 2026-12-24 | live (workday, 52 postings, 1 in scope) |
+| Janus Henderson | 2026-12-24 | live (sitemap over SuccessFactors, 87 postings, 1 in scope) |
+| Jupiter Asset Management | 2026-12-24 | manual (no sitemap, no careers link or ATS found) |
+| Ninety One | 2026-12-24 | manual (site answers 403 to plain HTTP clients) |
+| Amundi | 2026-12-24 | manual (Talentsoft waiting-room page on every path) |
+| Allianz Global Investors | 2026-12-24 | live (custom phenom on careers.allianz.com, UK/LU/IT filter, 119 postings, 0 in scope) |
+| DWS | 2026-12-24 | live (workday DWSWebsite on the db tenant, 9 postings, 0 in scope) |
+| Franklin Templeton | 2026-12-24 | live (custom phenom, UK/LU/IT filter, 13 postings, 2 in scope) |
+| T. Rowe Price | 2026-12-24 | live (workday TRowePriceInternational, 9 postings, 0 in scope) |
+| Haleon | 2026-12-24 | live (sitemap over Eightfold JSON-LD pages, first 100 of ~225 read, 0 in scope so far) |
+| Commissariat aux Assurances | 2026-12-24 | live (sitemap over the Postes vacants page, 3 postings, 1 in scope) |

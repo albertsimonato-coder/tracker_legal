@@ -5230,3 +5230,216 @@
   careers_url: https://www.bcl.lu/en/About/carrieres/Vacances/index.html
   active: true
   notes: "Job-openings page on bcl.lu is static text with no vacancy listed today (applications by e-mail with CV and diplomas); no ATS or feed."
+
+# ---- Evening routine 2026-12-24: backlog batch
+- name: Schroders
+  priority: 2
+  group: asset_manager
+  ats: custom
+  config:
+    kind: oracle
+    host: ekbq.fa.em2.oraclecloud.com
+    site: CX_2
+  careers_url: https://www.schroders.com/en/careers/
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (ekbq.fa.em2.oraclecloud.com, site CX_2) linked from schroders.com careers, read through its public REST API; worldwide, London and Luxembourg among them."
+
+- name: abrdn (Aberdeen)
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: abrdn
+    wd: wd3
+    site: abrdn
+    search_text: legal
+  careers_url: https://www.aberdeenplc.com/en-gb/careers
+  active: true
+  notes: "Workday site abrdn linked from aberdeenplc.com/en-gb/careers; search text legal narrows the worldwide board."
+
+- name: M&G
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: mgpru
+    wd: wd3
+    site: mandgprudential
+    search_text: legal
+  careers_url: https://group.mandg.com/careers
+  active: true
+  notes: "Workday site mandgprudential (tenant mgpru) linked from group.mandg.com/careers; search text legal narrows it."
+
+- name: Fidelity International
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: fil
+    wd: wd3
+    site: "001"
+    search_text: legal
+  careers_url: https://careers.fidelityinternational.com/
+  active: true
+  notes: "Workday site 001 (tenant fil) linked from careers.fidelityinternational.com; search text legal narrows it. A second portal, fidelityinternational.tal.net (early careers), is not read."
+
+- name: Invesco
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: invesco
+    wd: wd1
+    site: IVZ
+    search_text: legal
+  careers_url: https://careers.invesco.com/
+  active: true
+  notes: "Workday site IVZ linked from careers.invesco.com; search text legal narrows the worldwide board."
+
+- name: T. Rowe Price
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: troweprice
+    wd: wd5
+    site: TRowePriceInternational
+    search_text: legal
+  careers_url: https://www.troweprice.com/en/us/careers
+  active: true
+  notes: "Workday site TRowePriceInternational (non-US roles incl. London, Luxembourg) linked from the careers page; the US site TRowePrice is not read."
+
+- name: Legal & General
+  priority: 2
+  group: asset_manager
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.legalandgeneral.com/vacanciessitemap.xml
+    job_url_pattern: "careers\\.legalandgeneral\\.com/job/.*-jid-\\d+"
+  careers_url: https://careers.legalandgeneral.com/jobs
+  active: true
+  notes: "Attrax careers site careers.legalandgeneral.com read through vacanciessitemap.xml (job pages /job/<slug>-in-<city>-jid-<id>); mostly UK roles."
+
+- name: Antin Infrastructure Partners
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.antin-ip.com/careers
+  active: true
+  notes: "antin-ip.com/careers links a Teamtailor board (antininfrastructurepartners-1655458195.teamtailor.com) whose sitemap lists no job pages today (empty board; the sitemap adapter errors on an empty board). Recheck when it has offers (Trustmoore-style entry)."
+
+- name: Franklin Templeton
+  priority: 2
+  group: asset_manager
+  ats: custom
+  config:
+    kind: phenom
+    host: careers.franklintempleton.com
+    lang: en_us
+    country: us
+    selected_fields:
+      country: [United Kingdom, Luxembourg, Italy]
+  careers_url: https://careers.franklintempleton.com/us/en
+  active: true
+  notes: "Phenom People site; country filter applied server-side to the United Kingdom, Luxembourg and Italy."
+
+- name: Allianz Global Investors
+  priority: 2
+  group: asset_manager
+  ats: custom
+  config:
+    kind: phenom
+    host: careers.allianz.com
+    lang: en_global
+    country: global
+    selected_fields:
+      country: [United Kingdom, Luxembourg, Italy]
+  careers_url: https://careers.allianz.com/global/en/search-results?keywords=Allianz%20Global%20Investors
+  active: true
+  notes: "allianzgi.com sends applicants to the Allianz group Phenom site careers.allianz.com; the whole group's roles in the United Kingdom, Luxembourg and Italy are read, so Allianz SE and Allianz Italia roles appear too (the backlog's Allianz row is covered by this entry)."
+
+- name: Janus Henderson
+  priority: 2
+  group: asset_manager
+  ats: sitemap
+  config:
+    sitemap_url: https://jobs.janushenderson.com/sitemap.xml
+    job_url_pattern: "jobs\\.janushenderson\\.com/job/"
+    url_location_regex: "/job/([A-Za-z]+)-"
+    max_new_pages: 150
+  careers_url: https://jobs.janushenderson.com/
+  active: true
+  notes: "SuccessFactors career site jobs.janushenderson.com (linked from janushenderson.com/corporate/careers) read through sitemap.xml; city is the first word of the job URL."
+
+- name: DWS
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: db
+    wd: wd3
+    site: DWSWebsite
+    applied_facets:
+      Country: [29247e57dbaf46fb855b224e03170bc7, 8cd04a563fd94da7b06857a79faaf815, 328b82f597514643a7683a78fc67c3f1, 187134fccb084a0ea9b4b95f23890dbe, 54c5b6971ffb4bf0b116fe7651ec789a, 04a05835925f45b3a59406a2a6b72c8a]   # GB, IT, LU, CH, FR, IE
+  careers_url: https://www.dws.com/careers/
+  active: true
+  notes: "Workday site DWSWebsite on the Deutsche Bank tenant (db.wd3), ~80 roles worldwide; country facet keeps GB, IT, LU and neighbours. careers.dws.com itself was unreachable from the sandbox."
+
+- name: Haleon
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: "https://careers.haleon.com/careers/sitemap.xml?domain=haleon.com"
+    job_url_pattern: "careers\\.haleon\\.com/careers/job/"
+    max_new_pages: 100
+  careers_url: https://careers.haleon.com/careers
+  active: true
+  notes: "Eightfold careers site (haleon.com, the www site answers 403); the Eightfold JSON API is not authorised, but robots.txt points to a sitemap whose job pages carry JobPosting JSON-LD (~225 roles worldwide)."
+
+- name: Tikehau Capital
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://tikehau-capital-career.talentview.io/en
+  active: true
+  notes: "tikehaucapital.com/en/careers/join-us links the Talentview board tikehau-capital-career.talentview.io, a Vue single-page app; its job sitemap sits on s3-eu-west-1.amazonaws.com as a .gz file and the job pages have no server-rendered JSON-LD. Needs a Talentview adapter (JSON API) to read."
+
+- name: Jupiter Asset Management
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.jupiteram.com/global/en/corporate/
+  active: true
+  notes: "jupiteram.com has no sitemap (404) and no careers link in the served pages (jupiteram.co.uk does not connect); no vacancy list or ATS found without a browser."
+
+- name: Ninety One
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://ninetyone.com/en/about-ninety-one/careers
+  active: true
+  notes: "ninetyone.com answers 403 to plain HTTP clients on every page."
+
+- name: Amundi
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://about.amundi.com/our-job-board
+  active: true
+  notes: "Job board page links jobs.amundi.com (Talentsoft), which answers a waiting-room page ('Page d'attente') to plain HTTP clients on every path including sitemap.xml and robots.txt."
+
+- name: Commissariat aux Assurances
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - https://www.caa.lu/fr/recrutement
+    job_url_pattern: "caa\\.lu/fr/recrutement/[a-z]"
+    default_location: Luxembourg
+    title_strip: " - Postes vacants - Commissariat aux Assurances$"
+  careers_url: https://www.caa.lu/fr/recrutement
+  active: true
+  notes: "Luxembourg insurance regulator; the 'Postes vacants' page is server-rendered with one page per vacancy (3 today, e.g. 'économiste / juriste'); no sitemap, so the listing page is harvested. Single office, default_location Luxembourg."
