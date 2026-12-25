@@ -893,3 +893,37 @@ Manual:
 | Amundi | jobs.amundi.com (Talentsoft) answers a waiting-room page on every path. | Not possible. |
 
 Seen on the way: a second Eightfold site (Haleon) whose JSON API refuses access but whose sitemap pages carry JSON-LD; the existing `manual` Eightfold entries were not rewritten. Vanguard (next in tier 5) is a WordPress site on the m-cloud JSON API; it was probed but not entered, since it is not one of tonight's 20. No new adapter was written.
+
+## Added on 2026-12-25 (evening routine)
+
+Wishlist empty; tiers 1 to 4 are empty, so their shares went to tier 5 (19 rows, Santander UK being already in the registry), plus one row each from tiers 6 and 7.
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Capital Group | workday | `capgroup` / wd1 / `capitalgroupcareers`, search `legal` | 35 | 0 | Legal roles seen are US-based. |
+| Wellington Management | workday | `wellington` / wd5 / `External`, search `legal` | 24 | 0 | Counsel roles seen are Boston. |
+| Monzo | greenhouse | `monzo` | 63 | 0 | |
+| Wise | smartrecruiters | `wise` | 265 | 2 | Senior Legal Counsel (Corporate); Senior Company Secretarial Assistant, both London. The Greenhouse board `wise` is an unrelated US firm. |
+| BT Group | sitemap | `jobs.bt.com/sitemap.xml`, city from URL | 148 | 0 | SuccessFactors (jobs2web) site. |
+| Commerzbank | sitemap | `jobs.commerzbank.com/sitemap.xml`, `ac=jobad` pages | 150 of ~370 read | 0 | JSON-LD on job pages; `max_new_pages` 150, the rest is read over the next runs. |
+
+Manual:
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Vanguard | WordPress front end; job list comes from a JSON API (m-cloud / Radancy). | Medium (JSON adapter). |
+| Neuberger Berman | nb.com answers 429 on every path; ads seen elsewhere point to Workable but its API also answered 429 from the sandbox. | Retry later; probably Easy (Workable account). |
+| Candriam | jobs.candriam.com (Talentsoft): 17 offers, server-rendered list, no location in list or job pages (facet only; Luxembourg facet 119 has 2). | Medium (facet-aware listing). |
+| Carmignac | JavaScript redirect stub. | Not possible. |
+| Generali Investments | Links gogenerali.com, a JavaScript app. | Hard. |
+| Anima | No careers page or sitemap found. | Not possible. |
+| Azimut | Descriptive careers page only. | Not possible. |
+| Kairos | No careers page found. | Not possible. |
+| Investec | 403 on vacancies page and sitemap. | Not possible. |
+| Close Brothers | JavaScript Salesforce page, sitemap 401. | Hard. |
+| Revolut | 403 on careers page and sitemap. | Not possible. |
+| Banco BPM | Lavora con noi links only LinkedIn and a CV form. | Not possible. |
+| Banca Mediolanum | 403 on lavora-con-noi. | Not possible. |
+| Luxembourg Chamber of Commerce | No vacancy list. | Not possible. |
+
+Already in registry: Santander UK (the Santander group Workday board `SantanderCareers` is read by the Santander CIB entry).

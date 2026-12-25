@@ -47,25 +47,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Vanguard | asset_manager | 2 | London |
-| Capital Group | asset_manager | 2 | London, Luxembourg |
-| Wellington Management | asset_manager | 2 |  |
-| Neuberger Berman | asset_manager | 2 | London, Luxembourg, Milan |
-| Candriam | asset_manager | 2 | Luxembourg |
-| Carmignac | asset_manager | 2 | Luxembourg, London |
-| Generali Investments | asset_manager | 2 | Milan |
-| Anima | asset_manager | 2 | Milan |
-| Azimut | asset_manager | 2 | Milan, Luxembourg |
-| Kairos | asset_manager | 2 | Milan |
-| Investec | bank | 2 | London |
-| Close Brothers | bank | 2 |  |
-| Santander UK | bank | 2 |  |
-| Commerzbank | bank | 2 | London, Luxembourg |
-| Monzo | bank | 2 |  |
-| Revolut | bank | 2 |  |
-| Wise | bank | 2 |  |
-| Banco BPM | bank | 2 | Milan |
-| Banca Mediolanum | bank | 2 | Milan |
 | FinecoBank | bank | 2 | Milan |
 | Banca Generali | bank | 2 | Milan |
 | illimity Bank | bank | 2 | Milan |
@@ -111,7 +92,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| BT Group | corporate | 2 |  |
 | Vodafone | corporate | 2 | London, Luxembourg, Milan |
 | Sky | corporate | 2 | London, Milan |
 | RELX | corporate | 2 |  |
@@ -157,7 +137,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Luxembourg Chamber of Commerce | corporate | 2 |  |
 | ALFI | corporate | 2 | Luxembourg fund industry association |
 | ABBL | corporate | 2 | Luxembourg bankers' association |
 | Consob | corporate | 2 | Rome, Milan |
@@ -573,3 +552,24 @@ registry" means it was there before.
 | T. Rowe Price | 2026-12-24 | live (workday TRowePriceInternational, 9 postings, 0 in scope) |
 | Haleon | 2026-12-24 | live (sitemap over Eightfold JSON-LD pages, first 100 of ~225 read, 0 in scope so far) |
 | Commissariat aux Assurances | 2026-12-24 | live (sitemap over the Postes vacants page, 3 postings, 1 in scope) |
+| Vanguard | 2026-12-25 | manual (WordPress front end, job list from a JSON API) |
+| Capital Group | 2026-12-25 | live (workday, 35 postings, 0 in scope) |
+| Wellington Management | 2026-12-25 | live (workday, 24 postings, 0 in scope) |
+| Neuberger Berman | 2026-12-25 | manual (nb.com and Workable answer 429) |
+| Candriam | 2026-12-25 | manual (jobs.candriam.com lists 17 offers but gives no location) |
+| Carmignac | 2026-12-25 | manual (JavaScript redirect stub) |
+| Generali Investments | 2026-12-25 | manual (gogenerali.com JavaScript app) |
+| Anima | 2026-12-25 | manual (no careers page or job list found) |
+| Azimut | 2026-12-25 | manual (descriptive careers page, no job list) |
+| Kairos | 2026-12-25 | manual (no careers page found) |
+| Investec | 2026-12-25 | manual (investec.com answers 403) |
+| Close Brothers | 2026-12-25 | manual (JavaScript Salesforce page, sitemap 401) |
+| Santander UK | 2026-12-25 | already in registry (Santander group Workday board, covered by Santander CIB) |
+| Commerzbank | 2026-12-25 | live (sitemap, 150 of ~370 read, 0 in scope) |
+| Monzo | 2026-12-25 | live (greenhouse, 63 postings, 0 in scope) |
+| Revolut | 2026-12-25 | manual (revolut.com answers 403) |
+| Wise | 2026-12-25 | live (smartrecruiters, 265 postings, 2 in scope) |
+| Banco BPM | 2026-12-25 | manual (only a LinkedIn link, no own job list) |
+| Banca Mediolanum | 2026-12-25 | manual (bancamediolanum.it answers 403) |
+| BT Group | 2026-12-25 | live (sitemap, 148 postings, 0 in scope) |
+| Luxembourg Chamber of Commerce | 2026-12-25 | manual (no vacancy list or ATS) |

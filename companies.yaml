@@ -5443,3 +5443,187 @@
   careers_url: https://www.caa.lu/fr/recrutement
   active: true
   notes: "Luxembourg insurance regulator; the 'Postes vacants' page is server-rendered with one page per vacancy (3 today, e.g. 'économiste / juriste'); no sitemap, so the listing page is harvested. Single office, default_location Luxembourg."
+
+# ---- Evening routine 2026-12-25: backlog batch
+- name: Capital Group
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: capgroup
+    wd: wd1
+    site: capitalgroupcareers
+    search_text: legal
+  careers_url: https://www.capitalgroup.com/about-us/careers.html
+  active: true
+  notes: Workday board linked from capitalgroup.com/about-us/careers.html; search text legal keeps the list short (35 hits), the scope filter keeps London/Luxembourg.
+
+- name: Wellington Management
+  priority: 2
+  group: asset_manager
+  ats: workday
+  config:
+    tenant: wellington
+    wd: wd5
+    site: External
+    search_text: legal
+  careers_url: https://www.wellington.com/en/careers
+  active: true
+  notes: Workday board linked from wellington.com/en/careers; search text legal (24 hits).
+
+- name: Monzo
+  priority: 2
+  group: bank
+  ats: greenhouse
+  config:
+    board: monzo
+  careers_url: https://monzo.com/careers/
+  active: true
+  notes: Greenhouse board monzo (63 postings on 2026-12-25).
+
+- name: Wise
+  priority: 2
+  group: bank
+  ats: smartrecruiters
+  config:
+    company: wise
+  careers_url: https://wise.jobs/
+  active: true
+  notes: SmartRecruiters company wise (265 postings on 2026-12-25; the Greenhouse board named wise belongs to an unrelated US firm).
+
+- name: BT Group
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://jobs.bt.com/sitemap.xml
+    job_url_pattern: "jobs\\.bt\\.com/BT/job/"
+    url_location_regex: "/BT/job/([A-Za-z]+)-"
+    max_new_pages: 150
+  careers_url: https://jobs.bt.com/
+  active: true
+  notes: "SuccessFactors career site (jobs2web) read through sitemap.xml; city is the first word of the job URL."
+
+- name: Commerzbank
+  priority: 2
+  group: bank
+  ats: sitemap
+  config:
+    sitemap_url: https://jobs.commerzbank.com/sitemap.xml
+    job_url_pattern: "jobs\\.commerzbank\\.com/index\\.php\\?ac=jobad"
+    max_new_pages: 150
+  careers_url: https://jobs.commerzbank.com/
+  active: true
+  notes: "Commerzbank career portal (index.php?ac=jobad&id=N pages with JSON-LD) read through sitemap.xml (~370 postings, mostly Germany); the scope filter keeps London and Luxembourg."
+
+- name: Candriam
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://jobs.candriam.com/
+  active: true
+  notes: "Own Talentsoft-hosted site jobs.candriam.com: server-rendered list (list-of-jobs.aspx, 17 offers on 2026-12-25, 2 in Luxembourg by its facet) but neither list nor job pages state a location in the served HTML (it is a facet filter), so the sitemap adapter cannot scope them; www.candriam.com answers 403. Would need a facet-aware listing read (facet_JobGeographicalArea=119)."
+
+- name: Vanguard
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.vanguardjobs.com/
+  active: true
+  notes: "vanguardjobs.com is a WordPress front end whose job list is loaded from a JSON API (m-cloud / Radancy); the WordPress sitemaps hold no job pages. Would need a JSON adapter."
+
+- name: Neuberger Berman
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.nb.com/en/global/careers
+  active: true
+  notes: "nb.com answers 429 to plain HTTP clients on every path including robots.txt; job ads seen elsewhere point to Workable, but the account slug could not be probed (Workable also answered 429)."
+
+- name: Carmignac
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.carmignac.com/en_GB/careers
+  active: true
+  notes: "The careers page is a JavaScript redirect stub (needs cookies and JS); no feed reachable."
+
+- name: Generali Investments
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.generali-investments.com/global/en/institutional/career
+  active: true
+  notes: "Careers page links the Generali group portal gogenerali.com/home/jobs, a JavaScript single-page app (same HTML on every path, sitemap.xml included)."
+
+- name: Anima
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.animasgr.it/
+  active: true
+  notes: "animasgr.it has no sitemap (404) and no careers page or job list reachable; web search shows no vacancy portal."
+
+- name: Azimut
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.azimut-group.com/careers
+  active: true
+  notes: "azimut-group.com/careers is a descriptive page with no job list or ATS link; the sitemap has no job pages."
+
+- name: Kairos
+  priority: 2
+  group: asset_manager
+  ats: manual
+  careers_url: https://www.kairospartners.com/
+  active: true
+  notes: "No careers page or job list found on kairospartners.com (the /it/lavora-con-noi path is a 404, no job links on the home page)."
+
+- name: Investec
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.investec.com/en_gb/welcome-to-investec/Careers/vacancies.html
+  active: true
+  notes: "investec.com answers 403 to plain HTTP clients on the vacancies page and sitemap.xml."
+
+- name: Close Brothers
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.closebrothers.com/s/careers
+  active: true
+  notes: "closebrothers.com/s/careers is a JavaScript (Salesforce community) page; sitemap.xml answers 401 and careers.closebrothers.com does not connect."
+
+- name: Revolut
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.revolut.com/careers/
+  active: true
+  notes: "revolut.com answers 403 to plain HTTP clients (careers page and sitemap.xml)."
+
+- name: Banco BPM
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://gruppo.bancobpm.it/persone-e-valori/lavora-con-noi/
+  active: true
+  notes: "The Lavora con noi page only links LinkedIn jobs and a CV form; no own job list, no sitemap (404)."
+
+- name: Banca Mediolanum
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.bancamediolanum.it/lavora-con-noi
+  active: true
+  notes: "bancamediolanum.it answers 403 to plain HTTP clients."
+
+- name: Luxembourg Chamber of Commerce
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.cc.lu/en/recruitment
+  active: true
+  notes: "The Recruitment page of cc.lu is a general services page for employers, with no vacancy list or ATS; no sitemap (404)."
