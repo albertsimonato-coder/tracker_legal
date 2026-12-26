@@ -927,3 +927,33 @@ Manual:
 | Luxembourg Chamber of Commerce | No vacancy list. | Not possible. |
 
 Already in registry: Santander UK (the Santander group Workday board `SantanderCareers` is read by the Santander CIB entry).
+
+## Added on 2026-12-26 (evening routine)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Checkout.com | ashby | board `checkout.com` | 133 | 6 | Worldwide board. |
+| Stripe | greenhouse | board `stripe` | 721 | 0 | Worldwide board. |
+| PayPal | sitemap | Eightfold sitemap, URL pattern London/Luxembourg/Milan | 19 | 0 | JSON API not authorised; job pages read. |
+| Lloyd's of London | workday | `lloyds` / wd3 / `Lloyds-of-London` | 9 | 0 | Corporation of Lloyd's. |
+| Marsh McLennan | custom phenom | careers.marsh.com, country filter UK/LU/IT | 192 | 3 |  |
+| WTW | sitemap | careers.wtwco.com sitemap, URL pattern London/Luxembourg/Milan | 47 | 0 |  |
+| Howden | workday | `hyperiongrp` / wd3 / `hyperion_external` | 288 | 2 | Hyperion group board. |
+| Hiscox | workday | `hiscox` / wd3 / `Hiscox_External_Site` | 99 | 1 |  |
+
+### Manual
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| FinecoBank | only a LinkedIn link, no own job list | No feed exists |
+| Banca Generali | no careers page found | No feed exists |
+| illimity Bank | illimity.com answers 403 | Blocked (403) |
+| Crédit Agricole Italia | no careers page or job list found | No feed found |
+| Cassa Depositi e Prestiti | Radware bot captcha | Blocked (bot captcha) |
+| Nexi | site resets connection, no readable job list | Unreachable from here; retry from another network |
+| Bitstamp | Incapsula bot wall, no ATS found | Blocked (bot wall) |
+| Beazley | no job list, careers.beazley.com resets connection | No job list found |
+| Aviva | careers.aviva.co.uk answers 403 | Blocked (403) |
+| Aon | JavaScript app, no readable feed | Needs a bespoke adapter (JavaScript app) |
+| Vodafone | WordPress careers site, wp-sitemap answers 403 | Blocked (403 on wp-sitemap) |
+| ALFI | no careers page found | No vacancies page |

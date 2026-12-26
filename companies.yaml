@@ -5627,3 +5627,195 @@
   careers_url: https://www.cc.lu/en/recruitment
   active: true
   notes: "The Recruitment page of cc.lu is a general services page for employers, with no vacancy list or ATS; no sitemap (404)."
+
+# ---- Evening routine 2026-12-26: backlog batch
+- name: Checkout.com
+  priority: 2
+  group: corporate
+  ats: ashby
+  config:
+    board: checkout.com
+  careers_url: https://www.checkout.com/careers
+  active: true
+  notes: "Ashby board (jobs.ashbyhq.com/checkout.com) linked from the careers page; worldwide board, the scope filter keeps London, Luxembourg and Milan."
+
+- name: Stripe
+  priority: 2
+  group: corporate
+  ats: greenhouse
+  config:
+    board: stripe
+  careers_url: https://stripe.com/jobs
+  active: true
+  notes: "Greenhouse board stripe (jobs open at stripe.com/jobs/search?gh_jid=...); worldwide, the scope filter keeps London, Luxembourg and Milan."
+
+- name: PayPal
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://paypal.eightfold.ai/careers/sitemap.xml
+    job_url_pattern: "paypal\\.eightfold\\.ai/careers/job/\\d+-.*(london|luxembourg|milan)"
+    max_new_pages: 100
+  careers_url: https://paypal.eightfold.ai/careers
+  active: true
+  notes: "Eightfold careers site; the JSON API is not authorised, but robots.txt allows /careers and the sitemap lists ~490 job pages whose URL ends in the location, so only London, Luxembourg and Milan URLs are read."
+
+- name: Lloyd's of London
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: lloyds
+    wd: wd3
+    site: Lloyds-of-London
+  careers_url: https://www.lloyds.com/about-lloyds/careers
+  active: true
+  notes: "Workday board linked from lloyds.com/about-lloyds/careers (the Corporation of Lloyd's, London)."
+
+- name: Hiscox
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: hiscox
+    wd: wd3
+    site: Hiscox_External_Site
+  careers_url: https://www.hiscoxgroup.com/careers
+  active: true
+  notes: "Workday board linked from hiscoxgroup.com/careers."
+
+- name: Howden
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: hyperiongrp
+    wd: wd3
+    site: hyperion_external
+  careers_url: https://www.howdengroup.com/uk-en/culture-and-careers
+  active: true
+  notes: "Workday board of Hyperion (Howden's parent group) linked from the Howden careers page."
+
+- name: Marsh McLennan
+  priority: 2
+  group: corporate
+  ats: custom
+  config:
+    kind: phenom
+    host: careers.marsh.com
+    lang: en_global
+    country: global
+    selected_fields:
+      country: [United Kingdom, Luxembourg, Italy]
+  careers_url: https://careers.marsh.com/global/en
+  active: true
+  notes: "Phenom People site; country filter applied server-side to the United Kingdom, Luxembourg and Italy."
+
+- name: WTW
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.wtwco.com/sitemap.xml
+    job_url_pattern: "careers\\.wtwco\\.com/jobs/.*(london|luxembourg|milan)"
+    max_new_pages: 100
+  careers_url: https://careers.wtwco.com
+  active: true
+  notes: "WTW careers site; sitemap.xml lists job pages whose URL ends in the location, so only London, Luxembourg and Milan URLs are read."
+
+- name: FinecoBank
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://finecobank.com/it/online/careers/
+  active: true
+  notes: "The careers page only links to LinkedIn jobs; no own job list or ATS found."
+
+- name: Banca Generali
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.bancagenerali.com/
+  active: true
+  notes: "No careers or Lavora con noi page found (the usual paths answer 404); robots.txt sets a 20 s crawl delay and lists no job sitemap."
+
+- name: illimity Bank
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.illimity.com/it/carriere
+  active: true
+  notes: "illimity.com answers 403 to plain HTTP clients (page and robots.txt); careers.illimity.com resets the connection."
+
+- name: Crédit Agricole Italia
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.credit-agricole.it/
+  active: true
+  notes: "Careers paths answer 404 and the home page links no job list or ATS; the robots.txt sitemap lists no vacancies."
+
+- name: Cassa Depositi e Prestiti
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.cdp.it/sitointernet/it/lavora_con_noi.page
+  active: true
+  notes: "The Lavora con noi page sits behind a Radware bot captcha."
+
+- name: Nexi
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.nexigroup.com/en/careers/
+  active: true
+  notes: "nexigroup.com resets the connection on the careers page; the Italian careers path answers 404, careers/jobs hosts answer 502 and the SmartRecruiters board is empty."
+
+- name: Bitstamp
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.bitstamp.net/careers/
+  active: true
+  notes: "The careers page is a stub and the site sits behind an Incapsula bot wall (sitemap.xml blocked); no ATS found, the Lever board does not exist."
+
+- name: Beazley
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.beazley.com/en-gb/careers
+  active: true
+  notes: "The public careers page lists no jobs and careers.beazley.com resets the connection; no ATS link found."
+
+- name: Aviva
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.aviva.com/careers/
+  active: true
+  notes: "careers.aviva.co.uk (the job site) answers 403 to plain HTTP clients, sitemap included."
+
+- name: Aon
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://jobs.aon.com/
+  active: true
+  notes: "jobs.aon.com serves the same JavaScript app (HTML) on every path including /api/jobs and /sitemap.xml; the Jibe adapter gets no JSON, so a bespoke adapter would be needed."
+
+- name: Vodafone
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://careers.vodafone.com
+  active: true
+  notes: "WordPress careers site whose sitemap index points to wp-sitemap.xml, which answers 403; no ATS link found on the page."
+
+- name: ALFI
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.alfi.lu/
+  active: true
+  notes: "No careers or vacancies page found on alfi.lu (candidate paths answer 404)."

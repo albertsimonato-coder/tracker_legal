@@ -47,24 +47,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| FinecoBank | bank | 2 | Milan |
-| Banca Generali | bank | 2 | Milan |
-| illimity Bank | bank | 2 | Milan |
-| Crédit Agricole Italia | bank | 2 |  |
-| Cassa Depositi e Prestiti | bank | 2 | Rome, Milan |
-| Nexi | corporate | 2 | payments, Milan |
-| Checkout.com | corporate | 2 | London |
-| Stripe | corporate | 2 |  |
-| PayPal | corporate | 2 | European bank in Luxembourg |
-| Bitstamp | corporate | 2 | Luxembourg |
-| Lloyd's of London | corporate | 2 |  |
-| Aon | corporate | 2 | London, Luxembourg, Milan |
-| Marsh McLennan | corporate | 2 |  |
-| WTW | corporate | 2 |  |
-| Howden | corporate | 2 |  |
-| Beazley | corporate | 2 |  |
-| Hiscox | corporate | 2 |  |
-| Aviva | corporate | 2 |  |
 | Phoenix Group | corporate | 2 |  |
 | Prudential | corporate | 2 |  |
 | Allianz | corporate | 2 | London, Luxembourg, Milan |
@@ -92,7 +74,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Vodafone | corporate | 2 | London, Luxembourg, Milan |
 | Sky | corporate | 2 | London, Milan |
 | RELX | corporate | 2 |  |
 | Burberry | corporate | 2 |  |
@@ -137,7 +118,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| ALFI | corporate | 2 | Luxembourg fund industry association |
 | ABBL | corporate | 2 | Luxembourg bankers' association |
 | Consob | corporate | 2 | Rome, Milan |
 | Banca d'Italia | bank | 2 | Rome, Milan |
@@ -573,3 +553,23 @@ registry" means it was there before.
 | Banca Mediolanum | 2026-12-25 | manual (bancamediolanum.it answers 403) |
 | BT Group | 2026-12-25 | live (sitemap, 148 postings, 0 in scope) |
 | Luxembourg Chamber of Commerce | 2026-12-25 | manual (no vacancy list or ATS) |
+| Checkout.com | 2026-12-26 | live (ashby checkout.com, 133 postings, 6 in scope) |
+| Stripe | 2026-12-26 | live (greenhouse stripe, 721 postings, 0 in scope) |
+| PayPal | 2026-12-26 | live (sitemap over Eightfold, London/Luxembourg/Milan URLs only, 19 postings, 0 in scope) |
+| Lloyd's of London | 2026-12-26 | live (workday lloyds, 9 postings, 0 in scope) |
+| Marsh McLennan | 2026-12-26 | live (custom phenom, UK/LU/IT filter, 192 postings, 3 in scope) |
+| WTW | 2026-12-26 | live (sitemap, London/Luxembourg/Milan URLs only, 47 postings, 0 in scope) |
+| Howden | 2026-12-26 | live (workday hyperiongrp, 288 postings, 2 in scope) |
+| Hiscox | 2026-12-26 | live (workday hiscox, 99 postings, 1 in scope) |
+| FinecoBank | 2026-12-26 | manual (only a LinkedIn link, no own job list) |
+| Banca Generali | 2026-12-26 | manual (no careers page found) |
+| illimity Bank | 2026-12-26 | manual (illimity.com answers 403) |
+| Crédit Agricole Italia | 2026-12-26 | manual (no careers page or job list found) |
+| Cassa Depositi e Prestiti | 2026-12-26 | manual (Radware bot captcha) |
+| Nexi | 2026-12-26 | manual (site resets connection, no readable job list) |
+| Bitstamp | 2026-12-26 | manual (Incapsula bot wall, no ATS found) |
+| Beazley | 2026-12-26 | manual (no job list, careers.beazley.com resets connection) |
+| Aviva | 2026-12-26 | manual (careers.aviva.co.uk answers 403) |
+| Aon | 2026-12-26 | manual (JavaScript app, no readable feed) |
+| Vodafone | 2026-12-26 | manual (WordPress careers site, wp-sitemap answers 403) |
+| ALFI | 2026-12-26 | manual (no careers page found) |
