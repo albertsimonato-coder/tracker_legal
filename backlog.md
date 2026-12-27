@@ -47,25 +47,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Phoenix Group | corporate | 2 |  |
-| Prudential | corporate | 2 |  |
-| Allianz | corporate | 2 | London, Luxembourg, Milan |
-| AXA XL | corporate | 2 |  |
-| Zurich Insurance | corporate | 2 | London, Milan |
-| Swiss Re | corporate | 2 | London, Luxembourg |
-| Generali | corporate | 2 | Milan |
-| AIG | corporate | 2 | London, Luxembourg |
-| Chubb | corporate | 2 |  |
-| Tokio Marine HCC | corporate | 2 | London, Luxembourg |
-| Lombard International Assurance | corporate | 2 | Luxembourg |
-| Foyer | corporate | 2 | Luxembourg |
-| Swiss Life (Luxembourg) | corporate | 2 |  |
-| Cardif Lux Vie | corporate | 2 |  |
-| Cboe Europe | exchange | 2 |  |
-| Euroclear | exchange | 2 | London |
-| Tradeweb | exchange | 2 |  |
-| MarketAxess | exchange | 2 |  |
-| Bloomberg | corporate | 2 | London |
 | Moody's | corporate | 2 | London, Milan |
 | Fitch Ratings | corporate | 2 | London, Milan |
 | MSCI | corporate | 2 | London, Milan |
@@ -74,7 +55,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Sky | corporate | 2 | London, Milan |
 | RELX | corporate | 2 |  |
 | Burberry | corporate | 2 |  |
 | CBRE | corporate | 2 | London, Milan |
@@ -118,7 +98,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| ABBL | corporate | 2 | Luxembourg bankers' association |
 | Consob | corporate | 2 | Rome, Milan |
 | Banca d'Italia | bank | 2 | Rome, Milan |
 | Camera Arbitrale di Milano | corporate | 2 |  |
@@ -162,6 +141,8 @@ Rows whose site could not be reached from the sandbox (connection reset, proxy e
 | Loconte & Partners | law_firm | 1 | 2026-12-22 | loconte.it: TLS handshake failure on every attempt |
 | Columbia Threadneedle | asset_manager | 2 | 2026-12-24 | jobs.ameriprise.com (careers portal) gives no connection from the sandbox on every attempt; columbiathreadneedle.com itself has no careers page |
 | AXA Investment Managers | asset_manager | 2 | 2026-12-24 | careers.axa-im.com: proxy 502 on every attempt over several minutes; axa-im.com now redirects to bnpparibas-am.com (BNP Paribas AM) |
+| AXA XL | corporate | 2 | 2026-12-27 | careers.axa.com resets the connection and axaxl.com/careers answers 404; no job list seen |
+| Cardif Lux Vie | corporate | 2 | 2026-12-27 | cardif.lu gives proxy 502 on every attempt; cardifluxvie.lu has no careers link |
 
 ## Processed
 
@@ -573,3 +554,24 @@ registry" means it was there before.
 | Aon | 2026-12-26 | manual (JavaScript app, no readable feed) |
 | Vodafone | 2026-12-26 | manual (WordPress careers site, wp-sitemap answers 403) |
 | ALFI | 2026-12-26 | manual (no careers page found) |
+| Phoenix Group | 2026-12-27 | live (custom oracle, 18 read, 0 in scope) |
+| Prudential | 2026-12-27 | live (workday, 42 read, 0 in scope) |
+| Allianz | 2026-12-27 | already in registry (Allianz Global Investors entry) |
+| AXA XL | 2026-12-27 | moved to retry table |
+| Zurich Insurance | 2026-12-27 | manual (blocked (incapsula bot wall)) |
+| Swiss Re | 2026-12-27 | live (sitemap, 18 read, 1 in scope) |
+| Generali | 2026-12-27 | manual (javascript portal, no readable feed) |
+| AIG | 2026-12-27 | live (workday, 368 read, 0 in scope) |
+| Chubb | 2026-12-27 | live (custom oracle, 750 read, 0 in scope) |
+| Tokio Marine HCC | 2026-12-27 | live (workday, 119 read, 0 in scope) |
+| Lombard International Assurance | 2026-12-27 | manual (blocked (expired certificate)) |
+| Foyer | 2026-12-27 | manual (needs adapter work (title in h1)) |
+| Swiss Life (Luxembourg) | 2026-12-27 | manual (blocked (403)) |
+| Cardif Lux Vie | 2026-12-27 | moved to retry table |
+| Cboe Europe | 2026-12-27 | live (custom phenom, 85 read, 0 in scope) |
+| Euroclear | 2026-12-27 | manual (blocked (403)) |
+| Tradeweb | 2026-12-27 | manual (no feed found) |
+| MarketAxess | 2026-12-27 | manual (javascript listing, no readable feed) |
+| Bloomberg | 2026-12-27 | manual (blocked (403)) |
+| Sky | 2026-12-27 | live (workday, 3 read, 0 in scope) |
+| ABBL | 2026-12-27 | manual (no vacancies page) |

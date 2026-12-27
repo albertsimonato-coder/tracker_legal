@@ -5819,3 +5819,184 @@
   careers_url: https://www.alfi.lu/
   active: true
   notes: "No careers or vacancies page found on alfi.lu (candidate paths answer 404)."
+
+# ---- Evening routine 2026-12-27: backlog batch
+- name: Phoenix Group
+  priority: 2
+  group: corporate
+  ats: custom
+  config:
+    kind: oracle
+    host: fa-enor-saasfaprod1.fa.ocs.oraclecloud.com
+    site: CX
+  careers_url: https://www.thephoenixgroup.com/careers
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (fa-enor-saasfaprod1.fa.ocs.oraclecloud.com, site CX) linked from the group careers page (Standard Life / Phoenix), read through its public REST API."
+
+- name: Prudential
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: prudential
+    wd: wd3
+    site: prudential
+    search_text: legal
+  careers_url: https://www.prudentialplc.com/en/careers/overview/
+  active: true
+  notes: "Prudential plc (Asia and Africa insurer, London head office), not M&G. Workday site prudential linked from prudentialplc.com/en/careers; search text legal narrows it."
+
+- name: AIG
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: aig
+    wd: wd1
+    site: aig
+    search_text: legal
+  careers_url: https://www.aig.com/careers
+  active: true
+  notes: "Workday site aig (wd1) linked from aig.com/careers; search text legal narrows the worldwide board."
+
+- name: Chubb
+  priority: 2
+  group: corporate
+  ats: custom
+  config:
+    kind: oracle
+    host: fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com
+    site: CX_2001
+  careers_url: https://www.chubb.com/uk-en/careers.html
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com, site CX_2001) linked from chubb.com careers, read through its public REST API; worldwide board."
+
+- name: Tokio Marine HCC
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: tmhcc
+    wd: wd108
+    site: External
+  careers_url: https://www.tmhcc.com/en-us/careers
+  active: true
+  notes: "Workday site External (tenant tmhcc, wd108) linked from tmhcc.com/en-us/careers; ~54 roles worldwide, small enough to read whole."
+
+- name: Cboe Europe
+  priority: 2
+  group: exchange
+  ats: custom
+  config:
+    kind: phenom
+    host: careers.cboe.com
+    lang: en_us
+    country: us
+  careers_url: https://careers.cboe.com/us/en
+  active: true
+  notes: "Cboe Global Markets Phenom People site (careers.cboe.com), which also carries the Cboe Europe roles; whole board read, scope filter keeps London, Luxembourg and Milan."
+
+- name: Swiss Re
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.swissre.com/sitemap.xml
+    job_url_pattern: "careers\\.swissre\\.com/job/(London|Luxembourg|Milan|Milano)-"
+    max_new_pages: 40
+  careers_url: https://careers.swissre.com/
+  active: true
+  notes: "SuccessFactors career site (careers.swissre.com, ~185 jobs worldwide, linked from swissre.com/careers); the job URL slug starts with the city, so only London, Luxembourg and Milan pages are opened."
+
+- name: Sky
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: sky
+    wd: wd3
+    site: sky_careers
+    search_text: legal
+  careers_url: https://careers.sky.com/jobs
+  active: true
+  notes: "careers.sky.com is a Next.js front end whose job links go to Workday site sky_careers (sky.wd3.myworkdayjobs.com); search text legal narrows it."
+
+- name: Zurich Insurance
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.zurich.com/careers
+  active: true
+  notes: "zurich.com/careers answers only an Incapsula bot-challenge stub (212 bytes) to plain HTTP clients; careers host jobs.zurich.com gives a proxy 502 from here, so no feed was seen."
+
+- name: Generali
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.generali.com/work-with-us/join-us/job-search
+  active: true
+  notes: "generali.com answers the careers and job-search paths with a malformed reply (duplicate Transfer-Encoding headers) or 404; the group portal gogenerali.com is a JavaScript app (see Generali Investments). Milan roles are posted there only."
+
+- name: Lombard International Assurance
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.lombardinternational.com/careers
+  active: true
+  notes: "lombardinternational.com serves an expired TLS certificate (verification not disabled); lombard-international.com resets the connection, so no job list was read."
+
+- name: Foyer
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://groupe.foyer.lu/fr/jobs/postes-vacants
+  active: true
+  notes: "groupe.foyer.lu lists ~10 vacancy pages (/fr/jobs/postes-vacants/<id>) but they have no JSON-LD and every page carries the same og:title; the real title is only in an h1, so the sitemap adapter would need a title selector option."
+
+- name: Swiss Life (Luxembourg)
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.swisslife.com/en/home/careers.html
+  active: true
+  notes: "swisslife.com and swisslife.lu answer 403 to plain HTTP clients."
+
+- name: Euroclear
+  priority: 2
+  group: exchange
+  ats: manual
+  careers_url: https://www.euroclear.com/about/en/careers.html
+  active: true
+  notes: "euroclear.com answers 403 (careers page and sitemap.xml)."
+
+- name: Tradeweb
+  priority: 2
+  group: exchange
+  ats: manual
+  careers_url: https://www.tradeweb.com/who-we-are/careers/
+  active: true
+  notes: "Careers page has no job list or ATS link; sitemap.xml has no job pages; no Greenhouse, Lever or SmartRecruiters board under the obvious slugs and no Workday site found."
+
+- name: MarketAxess
+  priority: 2
+  group: exchange
+  ats: manual
+  careers_url: https://www.marketaxess.com/careers/current-openings
+  active: true
+  notes: "Current-openings page renders its list client-side (no ATS link in the HTML); no Greenhouse, Lever or SmartRecruiters board under the obvious slugs; sitemap.xml has no job pages."
+
+- name: Bloomberg
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.bloomberg.com/company/careers
+  active: true
+  notes: "bloomberg.com/company/careers and careers.bloomberg.com answer 403 to plain HTTP clients."
+
+- name: ABBL
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.abbl.lu/consumers/careers/
+  active: true
+  notes: "The careers pages are advice for jobseekers in Luxembourg finance; no ABBL vacancies list or ATS link found."

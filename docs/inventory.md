@@ -957,3 +957,33 @@ Already in registry: Santander UK (the Santander group Workday board `SantanderC
 | Aon | JavaScript app, no readable feed | Needs a bespoke adapter (JavaScript app) |
 | Vodafone | WordPress careers site, wp-sitemap answers 403 | Blocked (403 on wp-sitemap) |
 | ALFI | no careers page found | No vacancies page |
+
+## Added on 2026-12-27 (evening routine)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Phoenix Group | custom oracle | `fa-enor-saasfaprod1` / site CX | 18 | 0 | Standard Life / Phoenix Oracle HCM. |
+| Prudential | workday | `prudential` / wd3 / `prudential`, search legal | 42 | 0 | Prudential plc, not M&G. |
+| AIG | workday | `aig` / wd1 / `aig`, search legal | 368 | 0 |  |
+| Chubb | custom oracle | `fa-ewgu-saasfaprod1` / site CX_2001 | 750 | 0 | Worldwide board. |
+| Tokio Marine HCC | workday | `tmhcc` / wd108 / `External` | 119 | 0 |  |
+| Cboe Europe | custom phenom | careers.cboe.com, US locale | 85 | 0 | Cboe Global Markets board. |
+| Swiss Re | sitemap | SuccessFactors sitemap, URL pattern London/Luxembourg/Milan | 18 | 1 | Kept row: Legal Counsel, London. |
+| Sky | workday | `sky` / wd3 / `sky_careers`, search legal | 3 | 0 |  |
+
+### Manual
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Zurich Insurance | zurich.com/careers answers only an Incapsula bot-challenge stub (212 bytes) to plain HTTP clients; careers host jobs.zurich.com gives a proxy 502 from here, so no feed was seen. | Blocked (Incapsula bot wall) |
+| Generali | generali.com answers the careers and job-search paths with a malformed reply (duplicate Transfer-Encoding headers) or 404; the group portal gogenerali.com is a JavaScript app (see Generali Investments). Milan roles are posted there only. | JavaScript portal, no readable feed |
+| Lombard International Assurance | lombardinternational.com serves an expired TLS certificate (verification not disabled); lombard-international.com resets the connection, so no job list was read. | Blocked (expired certificate) |
+| Foyer | groupe.foyer.lu lists ~10 vacancy pages (/fr/jobs/postes-vacants/<id>) but they have no JSON-LD and every page carries the same og:title; the real title is only in an h1, so the sitemap adapter would need a title selector option. | Needs adapter work (title in h1) |
+| Swiss Life (Luxembourg) | swisslife.com and swisslife.lu answer 403 to plain HTTP clients. | Blocked (403) |
+| Euroclear | euroclear.com answers 403 (careers page and sitemap.xml). | Blocked (403) |
+| Tradeweb | Careers page has no job list or ATS link; sitemap.xml has no job pages; no Greenhouse, Lever or SmartRecruiters board under the obvious slugs and no Workday site found. | No feed found |
+| MarketAxess | Current-openings page renders its list client-side (no ATS link in the HTML); no Greenhouse, Lever or SmartRecruiters board under the obvious slugs; sitemap.xml has no job pages. | JavaScript listing, no readable feed |
+| Bloomberg | bloomberg.com/company/careers and careers.bloomberg.com answer 403 to plain HTTP clients. | Blocked (403) |
+| ABBL | The careers pages are advice for jobseekers in Luxembourg finance; no ABBL vacancies list or ATS link found. | No vacancies page |
+
+Also: Allianz was already in the registry (Allianz Global Investors entry reads the whole group's Phenom site). AXA XL and Cardif Lux Vie were moved to the retry table of `backlog.md` (connection reset / proxy 502 from the sandbox).
