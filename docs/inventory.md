@@ -987,3 +987,32 @@ Already in registry: Santander UK (the Santander group Workday board `SantanderC
 | ABBL | The careers pages are advice for jobseekers in Luxembourg finance; no ABBL vacancies list or ATS link found. | No vacancies page |
 
 Also: Allianz was already in the registry (Allianz Global Investors entry reads the whole group's Phenom site). AXA XL and Cardif Lux Vie were moved to the retry table of `backlog.md` (connection reset / proxy 502 from the sandbox).
+
+## Added on 2026-12-28 (evening routine)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Moody's | sitemap | careers.moodys.com sitemap, URL pattern London/Milan/Luxembourg | 57 | 0 | Radancy/TMP site. |
+| Eni | custom oracle | `fa-evkm-saasfaprod1` / site CX_1004 | 105 | 2 | Kept rows: Legal Counsel (London), Expert Assistenza Legale M&A (Milan). |
+| Prysmian | workday | `prysmiangroup` / wd3 / `Careers`, search legal | 34 | 0 |  |
+| Accenture | workday | `accenture` / wd103 / `AccentureCareers`, search legal | 1996 | 0 | Worldwide board; adapter read cap is 2000. |
+| JLL | workday | `jll` / wd1 / `jllcareers`, search legal | 2000 | 0 | Worldwide board; adapter read cap is 2000. |
+| Fitch Ratings | sitemap | careers.fitch.group sitemap, URL pattern London/Milan/Luxembourg | 35 | 0 | SuccessFactors. |
+| Snam | sitemap | wd103.myworkdaysite.com/recruiting/snam/Carriere siteMap.xml | 61 | 0 | Workday via sitemap, mostly Milan area. |
+| Italgas | sitemap | carriere.italgas.it sitemap, URL pattern Milano | 5 | 0 | SuccessFactors. |
+| Pirelli | sitemap | jobs.pirelli.com sitemap, URL pattern Milan/Milano | 49 | 0 | SuccessFactors; Corporate Affairs internships exist but do not carry "legal" in the title. |
+
+### Manual
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| A2A | Oracle HCM site hdeh.fa.em3.oraclecloud.com (CX_1) answers 403 "Blocked by WAF4SaaS" to the public REST API. | Blocked (WAF 403) |
+| Microsoft | careers.microsoft.com redirects to the Eightfold site apply.careers.microsoft.com; its /api/pcsx/search JSON answers plain HTTP but needs a new adapter (single employer tonight), and its sitemap URLs carry no city or title. | Needs adapter work (Eightfold pcsx JSON) |
+| Google | google.com/about/careers/applications is a JavaScript app (job data embedded in a 1 MB script payload, no JSON-LD or feed); no ATS host or sitemap of jobs found. | JavaScript portal, no readable feed |
+| Meta | metacareers.com answers 400 to plain HTTP clients (including /sitemap.xml); jobs load through a GraphQL app. | Blocked (400) / JavaScript GraphQL app |
+| Burberry | burberryplc.com answers 403 (careers page and sitemap.xml); careers.burberry.com gives no connection. | Blocked (403) |
+| CBRE | careers.cbre.com answers an empty 202 bot challenge (also /sitemap.xml); www.cbre.com/careers answers 403. | Blocked (bot challenge) |
+| Saipem | saipem.com/en/careers answers 403 and the join-our-company page has no ATS link or job list; sitemap.xml is a Drupal index of site pages only. | Blocked (403), no job list |
+| Consob | Public-sector regulator: staff are hired through public competitions (concorsi) announced as PDFs on consob.it and applied for via the InPA portal; no job list or feed, and Consob is based in Rome with a Milan office. | No vacancies feed (concorsi via InPA) |
+
+Also: RELX was already in the registry (LexisNexis entry). MSCI (careers.msci.com is an Algolia JS search and its iCIMS hosts give proxy 502), Plenitude (proxy 502) and Edison (TLS issuer error) were moved to the retry table of `backlog.md`. Eni and Pirelli-style Oracle/SuccessFactors boards are the same kinds as existing entries; Foyer-style and Eightfold pcsx JSON (Microsoft) would need adapter work.

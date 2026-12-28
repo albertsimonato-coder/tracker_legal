@@ -47,31 +47,11 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Moody's | corporate | 2 | London, Milan |
-| Fitch Ratings | corporate | 2 | London, Milan |
-| MSCI | corporate | 2 | London, Milan |
 
 ## Tier 6: in-house legal teams at corporates
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| RELX | corporate | 2 |  |
-| Burberry | corporate | 2 |  |
-| CBRE | corporate | 2 | London, Milan |
-| JLL | corporate | 2 | London, Milan |
-| Google | corporate | 2 | London, Milan |
-| Meta | corporate | 2 | London |
-| Microsoft | corporate | 2 | London, Luxembourg, Milan |
-| Accenture | corporate | 2 | London, Milan |
-| Eni | corporate | 2 | Milan, Rome, London |
-| Plenitude | corporate | 2 | Milan |
-| Edison | corporate | 2 | Milan |
-| A2A | corporate | 2 | Milan |
-| Snam | corporate | 2 | Milan |
-| Saipem | corporate | 2 | Milan |
-| Italgas | corporate | 2 | Milan |
-| Pirelli | corporate | 2 | Milan |
-| Prysmian | corporate | 2 | Milan |
 | Prada | corporate | 2 | Milan |
 | Giorgio Armani | corporate | 2 | Milan |
 | EssilorLuxottica | corporate | 2 | Milan |
@@ -98,7 +78,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Consob | corporate | 2 | Rome, Milan |
 | Banca d'Italia | bank | 2 | Rome, Milan |
 | Camera Arbitrale di Milano | corporate | 2 |  |
 | Assogestioni | corporate | 2 | Milan |
@@ -143,6 +122,9 @@ Rows whose site could not be reached from the sandbox (connection reset, proxy e
 | AXA Investment Managers | asset_manager | 2 | 2026-12-24 | careers.axa-im.com: proxy 502 on every attempt over several minutes; axa-im.com now redirects to bnpparibas-am.com (BNP Paribas AM) |
 | AXA XL | corporate | 2 | 2026-12-27 | careers.axa.com resets the connection and axaxl.com/careers answers 404; no job list seen |
 | Cardif Lux Vie | corporate | 2 | 2026-12-27 | cardif.lu gives proxy 502 on every attempt; cardifluxvie.lu has no careers link |
+| MSCI | corporate | 2 | 2026-12-28 | careers.msci.com is a JavaScript (Algolia) search; its iCIMS hosts (globalcareers-msci.icims.com etc.) give proxy 502 on every attempt |
+| Plenitude | corporate | 2 | 2026-12-28 | plenitude.com and careers.plenitude.com give proxy 502 on every attempt |
+| Edison | corporate | 2 | 2026-12-28 | edison.it and edison.join-us.it fail with TLS 'unable to get local issuer certificate' from the sandbox |
 
 ## Processed
 
@@ -575,3 +557,24 @@ registry" means it was there before.
 | Bloomberg | 2026-12-27 | manual (blocked (403)) |
 | Sky | 2026-12-27 | live (workday, 3 read, 0 in scope) |
 | ABBL | 2026-12-27 | manual (no vacancies page) |
+| Moody's | 2026-12-28 | live (sitemap, 57 read, 0 in scope) |
+| Fitch Ratings | 2026-12-28 | live (sitemap, 35 read, 0 in scope) |
+| RELX | 2026-12-28 | already in registry (LexisNexis) |
+| Burberry | 2026-12-28 | manual (blocked (403)) |
+| CBRE | 2026-12-28 | manual (blocked (bot challenge)) |
+| JLL | 2026-12-28 | live (workday, 2000 read, 0 in scope) |
+| Google | 2026-12-28 | manual (JavaScript portal, no readable feed) |
+| Meta | 2026-12-28 | manual (blocked (400) / JavaScript app) |
+| Microsoft | 2026-12-28 | manual (needs Eightfold pcsx adapter) |
+| Accenture | 2026-12-28 | live (workday, 1996 read, 0 in scope) |
+| Eni | 2026-12-28 | live (oracle, 105 read, 2 in scope) |
+| A2A | 2026-12-28 | manual (WAF 403 on Oracle API) |
+| Snam | 2026-12-28 | live (sitemap, 61 read, 0 in scope) |
+| Saipem | 2026-12-28 | manual (blocked (403)) |
+| Italgas | 2026-12-28 | live (sitemap, 5 read, 0 in scope) |
+| Pirelli | 2026-12-28 | live (sitemap, 49 read, 0 in scope) |
+| Prysmian | 2026-12-28 | live (workday, 34 read, 0 in scope) |
+| Consob | 2026-12-28 | manual (no vacancies feed; concorsi via InPA) |
+| MSCI | 2026-12-28 | moved to retry table (site unreachable from sandbox) |
+| Plenitude | 2026-12-28 | moved to retry table (site unreachable from sandbox) |
+| Edison | 2026-12-28 | moved to retry table (site unreachable from sandbox) |

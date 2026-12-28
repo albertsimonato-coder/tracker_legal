@@ -6000,3 +6000,179 @@
   careers_url: https://www.abbl.lu/consumers/careers/
   active: true
   notes: "The careers pages are advice for jobseekers in Luxembourg finance; no ABBL vacancies list or ATS link found."
+
+# ---- Evening routine 2026-12-28: backlog batch ----------------------------
+- name: Moody's
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.moodys.com/en/sitemap.xml
+    job_url_pattern: "careers\\.moodys\\.com/en/job/(london|milan|luxembourg)/"
+    max_new_pages: 60
+  careers_url: https://careers.moodys.com/en
+  active: true
+  notes: "Radancy/TMP careers site; the sitemap lists every job page (/en/job/<city>/...), so only London, Milan and Luxembourg pages are opened."
+
+- name: Eni
+  priority: 2
+  group: corporate
+  ats: custom
+  config:
+    kind: oracle
+    host: fa-evkm-saasfaprod1.fa.ocs.oraclecloud.com
+    site: CX_1004
+  careers_url: https://www.eni.com/en-IT/careers.html
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (site CX_1004) linked from eni.com/en-IT/careers.html, read through its public REST API; Italy-focused board."
+
+- name: A2A
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.gruppoa2a.it/en/careers
+  active: true
+  notes: "Careers page links the Oracle HCM site hdeh.fa.em3.oraclecloud.com (site CX_1), but its public REST API answers 403 'Blocked by WAF4SaaS' to plain HTTP clients, so no job list was read."
+
+- name: Prysmian
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: prysmiangroup
+    wd: wd3
+    site: Careers
+    search_text: legal
+  careers_url: https://www.prysmian.com/en/people-and-careers
+  active: true
+  notes: "Workday tenant prysmiangroup, site Careers, linked from prysmian.com; narrowed by search text legal."
+
+- name: Accenture
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: accenture
+    wd: wd103
+    site: AccentureCareers
+    search_text: legal
+  careers_url: https://www.accenture.com/gb-en/careers
+  active: true
+  notes: "Workday tenant accenture on wd103, site AccentureCareers, linked from accenture.com/gb-en/careers; worldwide board narrowed by search text legal."
+
+- name: JLL
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: jll
+    wd: wd1
+    site: jllcareers
+    search_text: legal
+  careers_url: https://www.jll.com/en-gb/careers
+  active: true
+  notes: "Workday tenant jll on wd1, site jllcareers, linked from jll.com careers; worldwide board narrowed by search text legal."
+
+- name: Fitch Ratings
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.fitch.group/sitemap.xml
+    job_url_pattern: "careers\\.fitch\\.group/job/(London|Milan|Milano|Luxembourg)-"
+    max_new_pages: 60
+  careers_url: https://careers.fitch.group
+  active: true
+  notes: "Fitch Group SuccessFactors career site (careers.fitch.group); sitemap.xml lists every job, the URL slug starts with the city, so only London, Milan and Luxembourg pages are opened."
+
+- name: Snam
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://wd103.myworkdaysite.com/recruiting/snam/Carriere/siteMap.xml
+    job_url_pattern: "myworkdaysite\\.com/recruiting/snam/Carriere/job/"
+    max_new_pages: 80
+  careers_url: https://carriere.snam.it/
+  active: true
+  notes: "carriere.snam.it redirects to the Workday site wd103.myworkdaysite.com/recruiting/snam/Carriere; read through its siteMap.xml (~60 roles, mostly Milan area) and the JSON-LD on each page."
+
+- name: Italgas
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://carriere.italgas.it/sitemap.xml
+    job_url_pattern: "carriere\\.italgas\\.it/job/(Milano|Milan)-"
+    max_new_pages: 60
+  careers_url: https://carriere.italgas.it/
+  active: true
+  notes: "SuccessFactors career site carriere.italgas.it (linked from italgas.it/en/people); sitemap.xml lists every job with the city first in the URL, so only Milan pages are opened."
+
+- name: Pirelli
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://jobs.pirelli.com/sitemap.xml
+    job_url_pattern: "jobs\\.pirelli\\.com/.*job/(Milano|Milan)-"
+    max_new_pages: 60
+  careers_url: https://jobs.pirelli.com/
+  active: true
+  notes: "SuccessFactors career site jobs.pirelli.com (linked from corporate.pirelli.com careers); sitemap.xml lists every job with the city first in the slug, so only Milan pages are opened."
+
+- name: Microsoft
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://careers.microsoft.com/
+  active: true
+  notes: "careers.microsoft.com redirects to the Eightfold site apply.careers.microsoft.com; its /api/pcsx/search JSON answers plain HTTP but needs a new adapter (single employer tonight), and its sitemap URLs carry no city or title."
+
+- name: Google
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.google.com/about/careers/applications/
+  active: true
+  notes: "google.com/about/careers/applications is a JavaScript app (job data embedded in a 1 MB script payload, no JSON-LD or feed); no ATS host or sitemap of jobs found."
+
+- name: Meta
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.metacareers.com/jobs
+  active: true
+  notes: "metacareers.com answers 400 to plain HTTP clients (including /sitemap.xml); jobs load through a GraphQL app."
+
+- name: Burberry
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.burberryplc.com/careers
+  active: true
+  notes: "burberryplc.com answers 403 (careers page and sitemap.xml); careers.burberry.com gives no connection."
+
+- name: CBRE
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://careers.cbre.com/
+  active: true
+  notes: "careers.cbre.com answers an empty 202 bot challenge (also /sitemap.xml); www.cbre.com/careers answers 403."
+
+- name: Saipem
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.saipem.com/en/saipem-people/join-our-company
+  active: true
+  notes: "saipem.com/en/careers answers 403 and the join-our-company page has no ATS link or job list; sitemap.xml is a Drupal index of site pages only."
+
+- name: Consob
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.consob.it/web/consob/lavorare-in-consob
+  active: true
+  notes: "Public-sector regulator: staff are hired through public competitions (concorsi) announced as PDFs on consob.it and applied for via the InPA portal; no job list or feed, and Consob is based in Rome with a Milan office."
