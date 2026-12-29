@@ -6176,3 +6176,195 @@
   careers_url: https://www.consob.it/web/consob/lavorare-in-consob
   active: true
   notes: "Public-sector regulator: staff are hired through public competitions (concorsi) announced as PDFs on consob.it and applied for via the InPA portal; no job list or feed, and Consob is based in Rome with a Milan office."
+
+
+# ---- Evening routine 2026-12-29: backlog batch
+
+- name: Prada
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://jobs.1913group.com/xml/sitemap.xml
+    job_url_pattern: "jobs\\.1913group\\.com/job/(Milano|Milan|London)-"
+    max_new_pages: 60
+  careers_url: https://jobs.pradagroup.com/
+  active: true
+  notes: "Backlog row Prada (Prada Group, now trading as 1913 Group). SuccessFactors site jobs.pradagroup.com redirects to jobs.1913group.com; sitemap.xml lists every job with the city first in the slug, so only Milan and London pages are opened."
+
+- name: EssilorLuxottica
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    rss_url: https://careers.essilorluxottica.com/sitemap.xml
+    job_url_pattern: "careers\\.essilorluxottica\\.com/job/"
+  careers_url: https://careers.essilorluxottica.com/
+  active: true
+  notes: "SuccessFactors; its sitemap.xml is a Google-Jobs RSS feed of ~2300 openings worldwide with a location per item, read directly in one request."
+
+- name: Recordati
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.recordati.com/sitemap.xml
+    job_url_pattern: "careers\\.recordati\\.com/job/(Milano|Milan|London)-"
+    max_new_pages: 60
+  careers_url: https://careers.recordati.com/
+  active: true
+  notes: "SuccessFactors career site careers.recordati.com (linked from recordati.com/careers); sitemap.xml lists every job with the city first in the slug, so only Milan and London pages are opened."
+
+- name: Bracco
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: bracco
+    wd: wd103
+    site: BraccoCareers
+    search_text: legal
+  careers_url: https://bracco.wd103.myworkdayjobs.com/en-US/BraccoCareers
+  active: true
+  notes: "Workday site linked from bracco.com/careers; worldwide board of ~140 postings, searched for legal."
+
+- name: Avolta
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.avoltaworld.com/sitemap.xml
+    job_url_pattern: "careers\\.avoltaworld\\.com/job/"
+    max_new_pages: 150
+  careers_url: https://careers.avoltaworld.com/
+  active: true
+  notes: "Backlog row Avolta (Autogrill). SuccessFactors site careers.avoltaworld.com linked from avoltaworld.com/en/careers; sitemap.xml lists ~265 jobs worldwide with no city in the URL (none for Milan or London on 2026-12-29), so job pages are read in batches of 150 per run and the scope filter keeps Milan and London."
+
+- name: Webuild
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://jobs.webuildgroup.com/sitemap.xml
+    job_url_pattern: "jobs\\.webuildgroup\\.com/job/(Milano|Milan|Rho|London)-"
+    max_new_pages: 60
+  careers_url: https://jobs.webuildgroup.com/
+  active: true
+  notes: "SuccessFactors career site jobs.webuildgroup.com linked from webuildgroup.com/en/careers; sitemap.xml lists every job with the city first in the slug, so only Milan, Rho (head office) and London pages are opened."
+
+- name: Mondadori
+  priority: 2
+  group: corporate
+  ats: custom
+  config:
+    kind: oracle
+    host: eizj.fa.em2.oraclecloud.com
+    site: CX
+  careers_url: https://www.gruppomondadori.it/lavora-con-noi
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (site CX) linked from gruppomondadori.it/lavora-con-noi, read through its public REST API."
+
+- name: Amplifon
+  priority: 2
+  group: corporate
+  ats: custom
+  config:
+    kind: oracle
+    host: efuf.fa.em2.oraclecloud.com
+    site: CX_1
+  careers_url: https://careers.amplifon.com/
+  active: true
+  notes: "Oracle HCM Cloud recruiting site (site CX_1) behind careers.amplifon.com, read through its public REST API; worldwide board, scope filter keeps Milan and London."
+
+- name: Fastweb + Vodafone
+  priority: 2
+  group: corporate
+  ats: workday
+  config:
+    tenant: swisscom
+    wd: wd103
+    site: FWVFJOBExternal
+    search_text: legal
+  careers_url: https://swisscom.wd103.myworkdayjobs.com/it-IT/FWVFJOBExternal
+  active: true
+  notes: "Workday site FWVFJOBExternal (tenant swisscom, Fastweb + Vodafone Italia) linked from fastweb.it/corporate/lavorare-in-fastweb/lavora-con-noi; searched for legal."
+
+- name: Moncler
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.moncler.com/en-it/careers
+  active: true
+  notes: "moncler.com/en-it/careers answers 403 to plain HTTP clients; group.moncler.com does not resolve from the sandbox; no ATS host seen."
+
+- name: Kering
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://careers.kering.com/
+  active: true
+  notes: "careers.kering.com is an Eightfold site (job pages at /careers/R<id>); the sitemap.xml answers 404 and listing needs the Eightfold pcsx JSON search, which needs a new adapter (same kind as Microsoft, which is also manual)."
+
+- name: LVMH
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.lvmh.com/en/join-us/our-job-offers
+  active: true
+  notes: "lvmh.com/en/join-us/our-job-offers is a 2.4 MB JavaScript page with no ATS host or job list in the HTML; careers.lvmh.com and jobs.lvmh.com give proxy 502; /talents is 404."
+
+- name: Campari Group
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.camparigroup.com/en/page/careers
+  active: true
+  notes: "camparigroup.com answers 403 (home page and careers page) to plain HTTP clients."
+
+- name: MFE-MediaForeurope
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://careers.mfemediaforeurope.com/MediasetItalia
+  active: true
+  notes: "Backlog row MFE-MediaForEurope (Mediaset). SuccessFactors site careers.mfemediaforeurope.com: its sitemap lists only 4 Spanish (Mediaset Espana) jobs, and the MediasetItalia page renders no list in HTML; the old careers.mediaset.it does not resolve."
+
+- name: RCS MediaGroup
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.rcsmediagroup.it/
+  active: true
+  notes: "rcsmediagroup.it has no careers link on the home page, /lavora-con-noi/ is 404 and lavoraconnoi.rcsmediagroup.it does not resolve; no ATS host found."
+
+- name: TIM
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.gruppotim.it/it/lavora-con-noi.html
+  active: true
+  notes: "gruppotim.it/lavora-con-noi is a content page with an application form; no job list, ATS link or job URLs in its sitemap (it.sitemap.xml), careers.gruppotim.it does not resolve."
+
+- name: WindTre
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.windtre.it/lavora-con-noi/
+  active: true
+  notes: "windtre.it/lavora-con-noi redirects to a Radware bot-challenge page for plain HTTP clients."
+
+- name: Banca d'Italia
+  priority: 2
+  group: bank
+  ats: manual
+  careers_url: https://www.bancaditalia.it/chi-siamo/lavorare-bi/informazioni-concorsi/bandi/index.html
+  active: true
+  notes: "Public-sector central bank: staff (including lawyers) are hired through public competitions (concorsi) published as notices on bancaditalia.it and the Gazzetta Ufficiale, applied for online; no job list or feed. Rome head office, Milan branch."
+
+- name: Giorgio Armani
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://armani.careerpuck.com/careers/giorgio-armani
+  active: true
+  notes: "Careers links on giorgioarmani.com lead to a CareerPuck single-page app (armani.careerpuck.com, JavaScript, sitemap lists no jobs) and a SuccessFactors career5 company login page (company 3397177P) with no readable list; careers.armani.com and armanigroup.com do not resolve."

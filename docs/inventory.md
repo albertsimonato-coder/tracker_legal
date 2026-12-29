@@ -1016,3 +1016,34 @@ Also: Allianz was already in the registry (Allianz Global Investors entry reads 
 | Consob | Public-sector regulator: staff are hired through public competitions (concorsi) announced as PDFs on consob.it and applied for via the InPA portal; no job list or feed, and Consob is based in Rome with a Milan office. | No vacancies feed (concorsi via InPA) |
 
 Also: RELX was already in the registry (LexisNexis entry). MSCI (careers.msci.com is an Algolia JS search and its iCIMS hosts give proxy 502), Plenitude (proxy 502) and Edison (TLS issuer error) were moved to the retry table of `backlog.md`. Eni and Pirelli-style Oracle/SuccessFactors boards are the same kinds as existing entries; Foyer-style and Eightfold pcsx JSON (Microsoft) would need adapter work.
+
+## Added on 2026-12-29 (evening routine)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Prada | sitemap | jobs.1913group.com sitemap, URL pattern Milano/Milan/London | 52 | 0 | SuccessFactors; jobs.pradagroup.com redirects to the 1913 Group site. |
+| EssilorLuxottica | sitemap (RSS) | careers.essilorluxottica.com/sitemap.xml (a Google-Jobs RSS feed) | 3787 | 0 | SuccessFactors; worldwide feed, one request. |
+| Recordati | sitemap | careers.recordati.com sitemap, URL pattern Milano/Milan/London | 14 | 1 | SuccessFactors. Kept row: Intellectual Property Counsel, Milan. |
+| Bracco | workday | `bracco` / wd103 / `BraccoCareers`, search legal | 19 | 0 | |
+| Avolta | sitemap | careers.avoltaworld.com sitemap, all job URLs | 265 | 0 | SuccessFactors; no city in URLs, 150 pages read per run (the rest on the next run). |
+| Webuild | sitemap | jobs.webuildgroup.com sitemap, URL pattern Milano/Milan/Rho/London | 40 | 0 | SuccessFactors. |
+| Mondadori | oracle | `eizj.fa.em2.oraclecloud.com` / site CX | 8 | 0 | |
+| Amplifon | oracle | `efuf.fa.em2.oraclecloud.com` / site CX_1 | 688 | 0 | Worldwide board. |
+| Fastweb + Vodafone | workday | `swisscom` / wd103 / `FWVFJOBExternal`, search legal | 20 | 0 | Found via the Fastweb lavora-con-noi page. |
+
+### Manual
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Giorgio Armani | Careers links lead to a CareerPuck JS app (armani.careerpuck.com) and a SuccessFactors login page; careers.armani.com does not resolve. | JavaScript portal, no readable feed |
+| Moncler | moncler.com careers page answers 403; group.moncler.com does not resolve. | Blocked (403) |
+| Kering | careers.kering.com is Eightfold; sitemap 404; needs the pcsx JSON adapter (same as Microsoft). | Needs adapter work (Eightfold pcsx JSON) |
+| LVMH | lvmh.com job-offers page is a JavaScript app, no ATS host; careers.lvmh.com gives proxy 502. | JavaScript portal, no readable feed |
+| Campari Group | camparigroup.com answers 403. | Blocked (403) |
+| MFE-MediaForEurope | SuccessFactors site lists only 4 Spanish jobs; Italian site renders no list. | No feed for Italy |
+| RCS MediaGroup | No careers link on the home page; /lavora-con-noi/ is 404. | No careers page found |
+| TIM | Application form only; no job list or ATS link; careers host does not resolve. | No vacancies list |
+| WindTre | Radware bot-challenge redirect. | Blocked (bot challenge) |
+| Banca d'Italia | Hires lawyers through public competitions (notices, online application); no feed. | No vacancies feed (concorsi) |
+
+Also: Esselunga was moved to the retry table of `backlog.md` (no connection from the sandbox). The tier 1 to 5 queues and the wishlist were empty, so tier 6 took 19 rows and tier 7 one. Kering is the same Eightfold kind as Microsoft (manual since last night).

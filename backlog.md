@@ -52,25 +52,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Prada | corporate | 2 | Milan |
-| Giorgio Armani | corporate | 2 | Milan |
-| EssilorLuxottica | corporate | 2 | Milan |
-| Moncler | corporate | 2 | Milan |
-| Kering | corporate | 2 | Milan, London |
-| LVMH | corporate | 2 | Milan, London |
-| Campari Group | corporate | 2 | Milan |
-| MFE-MediaForEurope (Mediaset) | corporate | 2 | Milan |
-| RCS MediaGroup | corporate | 2 | Milan |
-| Mondadori | corporate | 2 | Milan |
-| TIM | corporate | 2 | Milan, Rome |
-| Fastweb + Vodafone | corporate | 2 | Milan |
-| WindTre | corporate | 2 | Milan |
-| Amplifon | corporate | 2 | Milan |
-| Recordati | corporate | 2 | Milan |
-| Bracco | corporate | 2 | Milan |
-| Esselunga | corporate | 2 | Milan |
-| Avolta (Autogrill) | corporate | 2 | Milan |
-| Webuild | corporate | 2 | Milan |
 | SEA Aeroporti di Milano | corporate | 2 |  |
 | Coima | corporate | 2 | Milan real estate |
 
@@ -78,7 +59,6 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Banca d'Italia | bank | 2 | Rome, Milan |
 | Camera Arbitrale di Milano | corporate | 2 |  |
 | Assogestioni | corporate | 2 | Milan |
 | Deloitte UK | advisory | 2 | Deloitte Legal |
@@ -125,6 +105,7 @@ Rows whose site could not be reached from the sandbox (connection reset, proxy e
 | MSCI | corporate | 2 | 2026-12-28 | careers.msci.com is a JavaScript (Algolia) search; its iCIMS hosts (globalcareers-msci.icims.com etc.) give proxy 502 on every attempt |
 | Plenitude | corporate | 2 | 2026-12-28 | plenitude.com and careers.plenitude.com give proxy 502 on every attempt |
 | Edison | corporate | 2 | 2026-12-28 | edison.it and edison.join-us.it fail with TLS 'unable to get local issuer certificate' from the sandbox |
+| Esselunga | corporate | 2 | 2026-12-29 | esselunga.it (and /it-it/lavora-con-noi.html) gives no connection / proxy failure on every attempt |
 
 ## Processed
 
@@ -578,3 +559,23 @@ registry" means it was there before.
 | MSCI | 2026-12-28 | moved to retry table (site unreachable from sandbox) |
 | Plenitude | 2026-12-28 | moved to retry table (site unreachable from sandbox) |
 | Edison | 2026-12-28 | moved to retry table (site unreachable from sandbox) |
+| Prada | 2026-12-29 | live (sitemap, 52 read, 0 kept) |
+| Giorgio Armani | 2026-12-29 | manual (CareerPuck JS app, SuccessFactors login only) |
+| EssilorLuxottica | 2026-12-29 | live (RSS feed, 3787 read, 0 kept) |
+| Moncler | 2026-12-29 | manual (403) |
+| Kering | 2026-12-29 | manual (Eightfold, needs adapter) |
+| LVMH | 2026-12-29 | manual (JS page, no feed) |
+| Campari Group | 2026-12-29 | manual (403) |
+| MFE-MediaForEurope (Mediaset) | 2026-12-29 | manual (no Italian job list; Spanish SuccessFactors site only) |
+| RCS MediaGroup | 2026-12-29 | manual (no careers page found) |
+| Mondadori | 2026-12-29 | live (Oracle HCM, 8 read, 0 kept) |
+| TIM | 2026-12-29 | manual (application form, no job list) |
+| Fastweb + Vodafone | 2026-12-29 | live (Workday swisscom/FWVFJOBExternal, 20 read, 0 kept) |
+| WindTre | 2026-12-29 | manual (Radware bot challenge) |
+| Amplifon | 2026-12-29 | live (Oracle HCM, 688 read, 0 kept) |
+| Recordati | 2026-12-29 | live (sitemap, 14 read, 1 kept) |
+| Bracco | 2026-12-29 | live (Workday, 19 read, 0 kept) |
+| Avolta (Autogrill) | 2026-12-29 | live as Avolta (sitemap, 265 read, 0 kept so far; 150 pages per run) |
+| Webuild | 2026-12-29 | live (sitemap, 40 read, 0 kept) |
+| Banca d'Italia | 2026-12-29 | manual (public competitions, no feed) |
+| Esselunga | 2026-12-29 | moved to retry table (site unreachable from sandbox) |
