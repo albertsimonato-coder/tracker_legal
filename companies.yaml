@@ -6368,3 +6368,137 @@
   careers_url: https://armani.careerpuck.com/careers/giorgio-armani
   active: true
   notes: "Careers links on giorgioarmani.com lead to a CareerPuck single-page app (armani.careerpuck.com, JavaScript, sitemap lists no jobs) and a SuccessFactors career5 company login page (company 3397177P) with no readable list; careers.armani.com and armanigroup.com do not resolve."
+
+# ---- Evening routine 2026-12-30: backlog batch
+- name: Deloitte UK
+  priority: 2
+  group: advisory
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - "https://apply.deloitte.co.uk/UKCareers/SearchJobs/lawyer?jobRecordsPerPage=12&jobOffset=0"
+      - "https://apply.deloitte.co.uk/UKCareers/SearchJobs/lawyer?jobRecordsPerPage=12&jobOffset=12"
+      - "https://apply.deloitte.co.uk/UKCareers/SearchJobs/lawyer?jobRecordsPerPage=12&jobOffset=24"
+      - "https://apply.deloitte.co.uk/UKCareers/SearchJobs/solicitor?jobRecordsPerPage=12&jobOffset=0"
+      - "https://apply.deloitte.co.uk/UKCareers/SearchJobs/solicitor?jobRecordsPerPage=12&jobOffset=12"
+      - "https://apply.deloitte.co.uk/UKCareers/SearchJobs/paralegal?jobRecordsPerPage=12&jobOffset=0"
+      - "https://apply.deloitte.co.uk/UKCareers/SearchJobs/legal%20counsel?jobRecordsPerPage=12&jobOffset=0"
+      - "https://apply.deloitte.co.uk/UKCareers/SearchJobs/legal?jobRecordsPerPage=12&jobOffset=0"
+      - "https://apply.deloitte.co.uk/UKCareers/SearchJobs/legal?jobRecordsPerPage=12&jobOffset=12"
+      - "https://apply.deloitte.co.uk/UKCareers/SearchJobs/legal?jobRecordsPerPage=12&jobOffset=24"
+    index_item_split: '<article class="article article--result">'
+    index_item_regex: 'href="(?P<url>https://apply\.deloitte\.co\.uk/UKCareers/JobDetail/[^"]+)"> ?(?P<title>[^<]+?) ?</a>.*?subtitle"> <span> ?(?P<location>[^<]+?) ?</span>(?: <span> ?(?P<department>[^<]+?) ?</span>)?(?: <span> ?Posted: (?P<posted>[^<]+?) ?</span>)?'
+    fetch_pages: false
+    job_url_pattern: "apply\\.deloitte\\.co\\.uk/UKCareers/JobDetail/"
+  careers_url: https://apply.deloitte.co.uk/UKCareers
+  active: true
+  notes: "Backlog row Deloitte UK (incl. Deloitte Legal). Avature portal apply.deloitte.co.uk/UKCareers (~530 jobs mention legal), 12 per listing page; title, city, service line and posting date read from keyword search pages (lawyer, solicitor, paralegal, legal counsel, first three pages of legal); the search is full text so non-legal rows are dropped by the scope filter. Early careers (graduate, internships) sit on the same portal."
+
+- name: PwC UK
+  priority: 2
+  group: advisory
+  ats: custom
+  config:
+    kind: phenom
+    host: jobs.pwc.co.uk
+    lang: en_gb
+    country: uk
+  careers_url: https://jobs.pwc.co.uk/uk/en
+  active: true
+  notes: "Backlog row PwC UK (legal business solutions). Phenom People site jobs.pwc.co.uk/uk/en (~370 jobs in the sitemap, experienced / early careers / contractors share it); the whole board is read through the widgets API and the scope filter keeps London legal roles."
+
+- name: Deloitte Luxembourg
+  priority: 2
+  group: advisory
+  ats: sitemap
+  config:
+    sitemap_url: https://jobs.deloitte.lu/sitemap.xml
+    job_url_pattern: "jobs\\.deloitte\\.lu/job/"
+    default_location: Luxembourg
+    max_new_pages: 100
+  careers_url: https://jobs.deloitte.lu/
+  active: true
+  notes: "Backlog row Deloitte Luxembourg. SuccessFactors career site jobs.deloitte.lu (~85 jobs, all Luxembourg), sitemap.xml lists every job with JSON-LD on the page; juniors, trainees and experienced hires share one board."
+
+- name: KPMG Luxembourg
+  priority: 2
+  group: advisory
+  ats: sitemap
+  config:
+    sitemap_url: https://careers.kpmg.lu/sitemap.xml
+    job_url_pattern: "careers\\.kpmg\\.lu/job/"
+    default_location: Luxembourg
+    max_new_pages: 100
+  careers_url: https://careers.kpmg.lu/search/
+  active: true
+  notes: "Backlog row KPMG Luxembourg. SuccessFactors career site careers.kpmg.lu (~65 jobs, Luxembourg), sitemap.xml lists every job with JSON-LD on the page; includes KPMG Luxembourg's law and paralegal roles."
+
+- name: KPMG UK
+  priority: 2
+  group: advisory
+  ats: sitemap
+  config:
+    sitemap_url: none
+    index_urls:
+      - "https://www.kpmgcareers.co.uk/search/vacancies/?searchText=lawyer"
+      - "https://www.kpmgcareers.co.uk/search/vacancies/?searchText=solicitor"
+      - "https://www.kpmgcareers.co.uk/search/vacancies/?searchText=paralegal"
+      - "https://www.kpmgcareers.co.uk/search/vacancies/?searchText=counsel"
+      - "https://www.kpmgcareers.co.uk/search/vacancies/?searchText=legal&page=1"
+      - "https://www.kpmgcareers.co.uk/search/vacancies/?searchText=legal&page=2"
+      - "https://www.kpmgcareers.co.uk/search/vacancies/?searchText=legal&page=3"
+      - "https://www.kpmgcareers.co.uk/search/vacancies/?searchText=legal&page=4"
+    index_item_split: '<div class="row vacancy-result[^"]*"'
+    index_item_regex: '<h3>(?P<title>[^<]+?)</h3>.*?vacancy-location">Location: <b>(?P<location>[^<]+?)</b>.*?Business Area: <b>(?P<department>[^<]+?)</b>.*?href="(?P<url>/Vacancies/[A-Za-z0-9]+/[^"]+)"'
+    fetch_pages: false
+    job_url_pattern: "kpmgcareers\\.co\\.uk/Vacancies/"
+  careers_url: https://www.kpmgcareers.co.uk/search/vacancies/
+  active: true
+  notes: "Backlog row KPMG UK (KPMG Law). Server-rendered vacancy search at kpmgcareers.co.uk/search/vacancies (~245 jobs, 6 per page, ?searchText= keyword and ?page=); title, location and business area read from the keyword result pages (lawyer, solicitor, paralegal, counsel, first four pages of legal). Many roles say 'Multiple locations' or a regional city and are dropped by the scope filter. Graduate and apprenticeship roles are on the same site. No posting date."
+
+- name: SEA Aeroporti di Milano
+  priority: 2
+  group: corporate
+  ats: sitemap
+  config:
+    sitemap_url: https://app.ncoreplat.com/sitemap.xml
+    job_url_pattern: "app\\.ncoreplat\\.com/jobposition/\\d+/[^/]+/sea-milan-airports$"
+    default_location: Milan
+    max_new_pages: 30
+    title_strip: "\\s*-?\\s*IT\\s*\\|\\s*SEA Milan Airports$"
+  careers_url: https://milanairports.com/it/persone/lavora-con-noi
+  active: true
+  notes: "Backlog row SEA Aeroporti di Milano (Linate and Malpensa). milanairports.com/it/persone/lavora-con-noi links to the Ncore recruiting platform (app.ncoreplat.com, slug sea-milan-airports); its shared sitemap.xml (235 KB, all Ncore clients) is filtered to SEA's job URLs (~10 jobs). Job pages have no JSON-LD, so title comes from the page title; all SEA jobs are Milan area."
+
+- name: Coima
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://coima.it/en/work-with-us
+  active: true
+  notes: "Backlog row Coima (Milan real estate). coima.it / coimasgr.com 'Work with us' pages are text with an HR e-mail address for spontaneous applications and an 'Open positions' link; no ATS host (workable, teamtailor, personio ...) appears in the page source, no sitemap on coimasgr.com (404), coimares.com has no careers page."
+
+- name: Camera Arbitrale di Milano
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.camera-arbitrale.it/lavora-con-noi/
+  active: true
+  notes: "camera-arbitrale.it/lavora-con-noi is a WordPress content page: stage instructions (PDF), one current collaboration call (mediation secretariat, not legal) and selection rules; no job list, ATS link or per-job URLs to read."
+
+- name: Assogestioni
+  priority: 2
+  group: corporate
+  ats: manual
+  careers_url: https://www.assogestioni.it/
+  active: true
+  notes: "Milan asset-management trade association. No careers or lavora-con-noi page found: the likely paths answer 404, the WordPress sitemaps (sitemaps.xml index, page-sitemap1.xml) list no vacancies page and the home page has no job link."
+
+- name: PwC Luxembourg
+  priority: 2
+  group: advisory
+  ats: manual
+  careers_url: https://www.pwc.lu/en/careers.html
+  active: true
+  notes: "Backlog row PwC Luxembourg (PwC Legal). pwc.lu and pwc.com/lu answer 403 (small block page) to plain HTTP clients on every path including robots.txt and sitemap.xml; guessed job hosts (careers.pwc.lu, jobs.pwc.lu) do not resolve. UK counterpart is read through Phenom (see PwC UK)."

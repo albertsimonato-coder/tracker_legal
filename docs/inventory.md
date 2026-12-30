@@ -1047,3 +1047,25 @@ Also: RELX was already in the registry (LexisNexis entry). MSCI (careers.msci.co
 | Banca d'Italia | Hires lawyers through public competitions (notices, online application); no feed. | No vacancies feed (concorsi) |
 
 Also: Esselunga was moved to the retry table of `backlog.md` (no connection from the sandbox). The tier 1 to 5 queues and the wishlist were empty, so tier 6 took 19 rows and tier 7 one. Kering is the same Eightfold kind as Microsoft (manual since last night).
+
+## Added on 2026-12-30 (evening routine)
+
+| Company | ATS | Config | Postings | In scope | Notes |
+|---|---|---|---|---|---|
+| Deloitte UK | sitemap (listing pages) | apply.deloitte.co.uk Avature, keyword searches lawyer / solicitor / paralegal / counsel / legal | 58 | 13 | Title, city, service line and date read from the listing. Includes Deloitte Legal. |
+| PwC UK | custom phenom | `jobs.pwc.co.uk`, en_gb / uk | 352 | 3 | Whole board read. Kept: Legal Tax Disputes Director, Legal Transformation - Manager, Litigation Manager. |
+| Deloitte Luxembourg | sitemap | jobs.deloitte.lu sitemap, default location Luxembourg | 85 | 2 | SuccessFactors. |
+| KPMG Luxembourg | sitemap | careers.kpmg.lu sitemap, default location Luxembourg | 66 | 2 | SuccessFactors. Kept: Corporate M&A Lawyer, Paralegal Assistant. |
+| KPMG UK | sitemap (listing pages) | kpmgcareers.co.uk search/vacancies, ?searchText= keywords | 30 | 2 | Server-rendered search, 6 per page. Both kept rows say "Multiple locations", so the city stays empty. |
+| SEA Aeroporti di Milano | sitemap | app.ncoreplat.com sitemap filtered to slug sea-milan-airports, default location Milan | 10 | 0 | Ncore recruiting platform; no legal vacancy tonight. |
+
+### Manual
+
+| Company | What was found | Difficulty |
+|---|---|---|
+| Coima | Work-with-us pages with an HR e-mail and an "Open positions" link; no ATS host in the source, no sitemap. | No readable feed |
+| Camera Arbitrale di Milano | WordPress content page: stage instructions (PDF) and one non-legal collaboration call; no job list. | No vacancies feed |
+| Assogestioni | No careers page found (likely paths 404, sitemaps list none). | No careers page found |
+| PwC Luxembourg | pwc.lu and pwc.com/lu answer 403 on every path; job hosts do not resolve. | Blocked (403) |
+
+Also: the tier 1 to 5 queues and the wishlist were empty, so only the 10 rows left in tiers 6 and 7 were processed. Non-legal titles kept by the classifier: Deloitte UK "Director, Legal Sector Strategy", "Assistant Director, Legal Strategy", "Manager, Contracting Operations, Deloitte Legal", "Manager, Legal Management Consulting"; PwC UK "Litigation Manager" (arguable). No new adapter was needed.

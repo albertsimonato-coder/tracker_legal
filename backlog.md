@@ -52,21 +52,11 @@ what it actually finds.
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| SEA Aeroporti di Milano | corporate | 2 |  |
-| Coima | corporate | 2 | Milan real estate |
 
 ## Tier 7: regulators, institutions, Big Four legal arms
 
 | Company | Group | Priority | Hint |
 |---|---|---|---|
-| Camera Arbitrale di Milano | corporate | 2 |  |
-| Assogestioni | corporate | 2 | Milan |
-| Deloitte UK | advisory | 2 | Deloitte Legal |
-| PwC UK | advisory | 2 | legal business solutions |
-| KPMG UK | advisory | 2 | KPMG Law |
-| Deloitte Luxembourg | advisory | 2 |  |
-| PwC Luxembourg | advisory | 2 | PwC Legal |
-| KPMG Luxembourg | advisory | 2 |  |
 
 ## Retry from another network
 
@@ -579,3 +569,13 @@ registry" means it was there before.
 | Webuild | 2026-12-29 | live (sitemap, 40 read, 0 kept) |
 | Banca d'Italia | 2026-12-29 | manual (public competitions, no feed) |
 | Esselunga | 2026-12-29 | moved to retry table (site unreachable from sandbox) |
+| SEA Aeroporti di Milano | 2026-12-30 | live (sitemap over the Ncore platform, 10 postings, 0 in scope) |
+| Coima | 2026-12-30 | manual (no ATS or job list, HR e-mail only) |
+| Camera Arbitrale di Milano | 2026-12-30 | manual (content page, no job list) |
+| Assogestioni | 2026-12-30 | manual (no careers page found) |
+| Deloitte UK | 2026-12-30 | live (sitemap over the Avature search pages, 58 postings, 13 in scope) |
+| PwC UK | 2026-12-30 | live (custom phenom, 352 postings, 3 in scope) |
+| KPMG UK | 2026-12-30 | live (sitemap over the vacancy search pages, 30 postings, 2 in scope) |
+| Deloitte Luxembourg | 2026-12-30 | live (sitemap, 85 postings, 2 in scope) |
+| PwC Luxembourg | 2026-12-30 | manual (pwc.lu answers 403) |
+| KPMG Luxembourg | 2026-12-30 | live (sitemap, 66 postings, 2 in scope) |
